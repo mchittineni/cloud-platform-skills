@@ -6,5 +6,10 @@
   "homepage": "https://github.com/mchittineni/cloud-platform-skills",
   "repository": "https://github.com/mchittineni/cloud-platform-skills",
   "license": "MIT",
-  "skills": "./"
+  "skills": [
+    "./",
+    "./junior-foundation",
+    "./mid-level-automation",
+    "./senior-staff-architect"
+  ]
 }

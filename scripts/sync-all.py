@@ -355,6 +355,9 @@ def gen_plugins(w: Writer, skills: list[dict]) -> None:
         group = [s for s in skills if s["domain"] == domain]
         if not group:
             continue
+        # Claude Code discovers only immediate children of each listed directory.
+        roots = sorted({s["dir"].parent.relative_to(SKILLS / domain).as_posix() for s in group})
+        paths = ["./" if root == "." else f"./{root}" for root in roots]
         desc = f"{title}: {len(group)} production-grade skills ({', '.join(s['name'] for s in group[:3])}{'...' if len(group) > 3 else ''})"
         w.file(
             SKILLS / domain / ".claude-plugin" / "plugin.json",
@@ -367,7 +370,7 @@ def gen_plugins(w: Writer, skills: list[dict]) -> None:
                     "homepage": REPO,
                     "repository": REPO,
                     "license": "MIT",
-                    "skills": "./",
+                    "skills": paths[0] if len(paths) == 1 else paths,
                 },
                 indent=2,
             )
