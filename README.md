@@ -58,6 +58,19 @@ read its `## When to Use This Skill` block first, and follow the "Route elsewher
 bulk-load the library — these skills are written for progressive disclosure and lose accuracy when
 concatenated into always-on context.
 
+### Verify Claude Code plugin discovery
+
+After installing the plugin, run `claude plugin details devops-core@cloud-platform-skills`.
+The inventory should list all 15 skills. If it shows only six, Claude Code found the top-level
+skills but missed the nine grouped by experience level. Claude Code searches one directory
+below each configured root, so the generator lists the domain root and each nested directory
+that directly contains skills.
+
+After moving or adding skills, regenerate the manifests with
+`python3 scripts/sync-all.py --only plugins` and run `python3 scripts/test_plugin_discovery.py`.
+The test checks each plugin against its source files and advertised count, including duplicate
+entries. It runs without Claude Code and does not verify marketplace installation.
+
 ## Skill index
 
 ### DevOps Core Progression (15)
