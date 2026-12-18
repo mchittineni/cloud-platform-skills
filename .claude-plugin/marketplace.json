@@ -38,7 +38,7 @@
     {
       "name": "platform-engineering",
       "source": "./skills/platform-engineering",
-      "description": "Platform Engineering: 4 production-grade skills (api-gateway-service-mesh, cloud-native-microservices-patterns, internal-developer-portal-backstage...)"
+      "description": "Platform Engineering: 5 production-grade skills (api-gateway-service-mesh, cloud-native-microservices-patterns, internal-developer-portal-backstage...)"
     },
     {
       "name": "finops-cloud-economics",
