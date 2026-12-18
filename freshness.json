@@ -1,0 +1,47 @@
+{
+  "$comment": "Versions the skills tell readers to use. scripts/check-freshness.py compares each entry with endoflife.date (https://endoflife.date/docs/api) once a month and opens or updates one issue. product is the endoflife.date product slug; version is the release cycle as endoflife.date names it. Add an entry whenever a skill pins a version.",
+  "entries": [
+    {
+      "product": "azure-kubernetes-service",
+      "version": "1.29",
+      "skill": "azure-aks-enterprise-landing-zones",
+      "where": "kubernetes_version in the AKS Terraform example"
+    },
+    {
+      "product": "kubernetes",
+      "version": "1.34",
+      "skill": "policy-as-code-opa-kyverno",
+      "where": "pod-security.kubernetes.io/enforce-version label"
+    },
+    {
+      "product": "go",
+      "version": "1.22",
+      "skill": "docker-containerization-basics",
+      "where": "golang:1.22-alpine build stage"
+    },
+    {
+      "product": "nodejs",
+      "version": "20",
+      "skill": "cicd-pipeline-design",
+      "where": "GitLab CI test:node20 job image"
+    },
+    {
+      "product": "nodejs",
+      "version": "22",
+      "skill": "cicd-pipeline-design",
+      "where": "GitLab CI test:node22 job image"
+    },
+    {
+      "product": "python",
+      "version": "3.11",
+      "skill": "cicd-pipeline-design",
+      "where": "actions/setup-python python-version"
+    },
+    {
+      "product": "terraform",
+      "version": "1.9",
+      "skill": "terraform-iac-modules",
+      "where": "required_version ~> 1.9"
+    }
+  ]
+}
