@@ -25,6 +25,7 @@
 - Enforcing cluster-level guardrails on the workload -> `policy-as-code-opa-kyverno`
 - Handling a confirmed compromise or leaked credential -> `secops-incident-triage-forensics`
 - Scoping the IAM role the agent assumes -> `aws-iam-zero-trust-policies`
+- Hosting, scaling and costing the model itself on GPUs -> `llm-inference-platform-kubernetes`
 
 ## 1. The threat model is inverted: instructions are the attack surface
 

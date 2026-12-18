@@ -1,6 +1,6 @@
 # Cloud & Platform Engineering Skills
 
-46 production-grade skills for Cloud, Platform, SRE, Security and FinOps engineering — portable across Claude Code, Antigravity/Gemini CLI, Codex, Cursor and GitHub Copilot.
+47 production-grade skills for Cloud, Platform, SRE, Security and FinOps engineering — portable across Claude Code, Antigravity/Gemini CLI, Codex, Cursor and GitHub Copilot.
 
 Each skill states its own activation triggers and, critically, when to route elsewhere. Load one skill, never the library.
 
@@ -81,6 +81,7 @@ Each skill states its own activation triggers and, critically, when to route els
 | [api-gateway-service-mesh](platform-engineering/api-gateway-service-mesh.md) | senior | Use when configuring ingress routing, enforcing zero-trust service-to-service traffic, or debugging mesh routing and mTLS failures." |
 | [cloud-native-microservices-patterns](platform-engineering/cloud-native-microservices-patterns.md) | senior | Use when pods are killed during a deploy and drop in-flight requests, when Kubernetes restarts a container that is merely slow to start, or when refactoring a service to run correctly on Kubernetes." |
 | [internal-developer-portal-backstage](platform-engineering/internal-developer-portal-backstage.md) | staff | Use when building self-service so developers can create a new production-ready service in one click, defining golden paths, onboarding services into a catalog, or measuring platform adoption." |
+| [llm-inference-platform-kubernetes](platform-engineering/llm-inference-platform-kubernetes.md) | senior | Use when GPU nodes sit idle at night or overnight, when model pods keep restarting while weights load, or when deciding whether to host an open-weights model or pay per token." |
 | [serverless-event-driven-architecture](platform-engineering/serverless-event-driven-architecture.md) | senior | Use when designing event-driven flows, choosing FIFO versus standard for per-customer ordering at high throughput, or when events are lost, duplicated or throttled." |
 
 ## FinOps
