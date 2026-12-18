@@ -19,12 +19,6 @@ All notable changes to this repository. Versioning follows `CONTRIBUTING.md`.
 - **devops-core**: expose nested skill directories to Claude Code
 - **skills**: replace removed APIs and broken examples
 
-## [Unreleased]
-
-### Fixed
-
-- **devops-core**: include nested skill directories so Claude Code discovers all 15 skills.
-
 ## [1.1.0] - 2026-09-09
 
 ### Added
