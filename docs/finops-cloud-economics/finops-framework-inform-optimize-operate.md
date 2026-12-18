@@ -21,6 +21,7 @@
 - Capacity and autoscaling design -> `scalability-high-availability-patterns`
 - Cluster-level node efficiency -> `aws-eks-enterprise-patterns` / `gcp-gke-autopilot-multi-tenant`
 - Efficiency vs delivery-throughput metrics -> `devops-metrics-dora-kpis`
+- GPU serving cost, self-hosted model versus per-token API -> `llm-inference-platform-kubernetes`
 
 ## 1. The FinOps 3-Phase Lifecycle
 
