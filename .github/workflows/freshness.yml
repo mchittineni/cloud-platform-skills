@@ -1,0 +1,78 @@
+name: Version freshness
+
+# Monthly, and on demand: compare the versions the skills pin (freshness.json) with endoflife.date
+# and keep ONE issue up to date. Deliberately not a push or pull_request workflow: an outside
+# service must never be able to block a merge.
+on:
+  schedule:
+    - cron: "23 5 1 * *" # 05:23 UTC on the 1st of each month
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: freshness-${{ github.workflow }}
+  cancel-in-progress: false
+
+jobs:
+  check:
+    name: Check pinned versions against endoflife.date
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      issues: write
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      ISSUE_TITLE: "Versions used in skills are out of support"
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+
+      - name: Compare with endoflife.date
+        id: check
+        run: |
+          set -uo pipefail
+          python3 scripts/check-freshness.py --window-days 90 --out report.md
+          code=$?
+          if [ "$code" -eq 2 ]; then
+            echo "::error::endoflife.date could not be reached or answered unexpectedly; nothing was checked"
+            exit 1
+          fi
+          echo "due=$([ "$code" -eq 1 ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
+          cat report.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Open or update the single tracking issue
+        env:
+          DUE: ${{ steps.check.outputs.due }}
+        run: |
+          set -euo pipefail
+          number="$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --search "in:title \"${ISSUE_TITLE}\"" \
+            --json number,title --jq "map(select(.title == env.ISSUE_TITLE)) | .[0].number // empty")"
+          {
+            cat report.md
+            echo
+            echo "_Updated by the [Version freshness workflow](${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}). This issue is edited in place each month; close it once the table is empty._"
+          } > body.md
+          if [ "$DUE" = "true" ]; then
+            if [ -n "$number" ]; then
+              gh issue edit "$number" --repo "$GITHUB_REPOSITORY" --body-file body.md
+              echo "updated issue #${number}"
+            else
+              gh issue create --repo "$GITHUB_REPOSITORY" --title "$ISSUE_TITLE" --body-file body.md
+            fi
+          elif [ -n "$number" ]; then
+            gh issue comment "$number" --repo "$GITHUB_REPOSITORY" --body-file body.md
+            gh issue close "$number" --repo "$GITHUB_REPOSITORY" --reason completed
+            echo "closed issue #${number}: every version is supported again"
+          else
+            echo "nothing out of support; no issue needed"
+          fi
