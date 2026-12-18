@@ -144,6 +144,17 @@ GOOD  `terminationGracePeriodSeconds` must exceed preStop + drain deadline — o
 **[gated by markdownlint MD040]**, and must be runnable as written — no `<your-value-here>` inside
 otherwise-valid YAML unless it is obviously a placeholder.
 
+JSON, YAML, Bash and Python blocks must parse **[gated: `scripts/check-examples.py`]**, and no block
+may use an API version that upstream has removed (the deny list lives in that script). A block that
+is incomplete on purpose (a Helm template, a snippet with `<placeholders>`) is marked on the line
+directly above its opening fence:
+
+```markdown
+<!-- example: fragment -->
+```
+
+The mark skips the syntax check only; a removed API version still fails.
+
 **Annotate the risky line, not every line.**
 
 ```yaml
@@ -269,6 +280,7 @@ make check
 | Routing quality, content coverage | `scripts/run-evals.py --min-pass-rate 95` |
 | Agent safety, secrets, description accuracy, assets | `scripts/compliance-check.py` |
 | Index tables agree with the frontmatter they describe | `scripts/validate-skills.py --check-sync` |
+| Code blocks parse; no removed API versions | `scripts/check-examples.py` (`--require-yaml` in CI) |
 | Markdown structure, JSON/YAML formatting, Python lint | `make lint` (markdownlint-cli2 + prettier + ruff) — **blocking in CI** |
 
 A rule that is not gated is a rule that erodes. If you add a rule to this document, add the check —
