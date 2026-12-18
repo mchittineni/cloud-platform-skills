@@ -115,3 +115,45 @@ jobs:
           cache: npm
       - name: Markdown, JSON/YAML and Python lint
         run: make lint
+
+  install:
+    name: Install one skill into an empty project
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      # The third-party installer documented in INSTALLATION.md; keep this in step with the docs.
+      SKILLS_CLI_VERSION: "1.11.0"
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+
+      - name: Installer finds every skill and installs one for Codex, Cursor and Claude Code
+        run: |
+          set -euo pipefail
+          expected="$(find skills -name SKILL.md | wc -l | tr -d ' ')"
+          project="$(mktemp -d)"
+          cd "$project"
+          git init -q
+          strip() { sed 's/\x1b\[[0-9;]*[A-Za-z]//g'; }
+
+          npx --yes "skills@${SKILLS_CLI_VERSION}" add "$GITHUB_WORKSPACE" --list 2>&1 | strip | tee list.txt
+          found="$(sed -n 's/.*Found \([0-9][0-9]*\) skills\{0,1\}.*/\1/p' list.txt | head -n1)"
+          if [ "${found:-0}" -lt "$expected" ]; then
+            echo "::error::installer found ${found:-0} skills, skills/ contains ${expected}"
+            exit 1
+          fi
+
+          npx --yes "skills@${SKILLS_CLI_VERSION}" add "$GITHUB_WORKSPACE" \
+            --skill terraform-iac-modules --agent codex cursor claude-code -y 2>&1 | strip
+          for dir in .agents/skills .claude/skills; do
+            test -f "$dir/terraform-iac-modules/SKILL.md" \
+              || { echo "::error::$dir/terraform-iac-modules/SKILL.md was not installed"; exit 1; }
+          done
+          echo "installer found ${found} of ${expected} skills; terraform-iac-modules installed"
