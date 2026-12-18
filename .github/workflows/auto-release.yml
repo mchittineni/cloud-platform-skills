@@ -161,6 +161,8 @@ jobs:
     timeout-minutes: 20
     permissions:
       contents: write
+      id-token: write # artifact attestations sign with the job's OIDC identity
+      attestations: write
     env:
       VERSION: ${{ needs.decide.outputs.version }}
 
@@ -187,6 +189,20 @@ jobs:
           python3 scripts/check-release.py --version "$VERSION"
           python3 scripts/check-release.py --manifest skills-manifest.json
 
+      - name: Build release assets (one zip per plugin, manifest, SHA256SUMS)
+        run: |
+          set -euo pipefail
+          python3 scripts/build-release-assets.py --version "$VERSION" --out dist --verify
+          (cd dist && sha256sum --check SHA256SUMS)
+
+      - name: Attest release assets
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-path: |
+            dist/*.zip
+            dist/skills-manifest.json
+            dist/SHA256SUMS
+
       - name: Tag and publish
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -196,7 +212,8 @@ jobs:
           gh release create "v${VERSION}" \
             --target "$GITHUB_SHA" \
             --title "v${VERSION}" \
-            --notes-file release-notes.md
+            --notes-file release-notes.md \
+            dist/*.zip dist/skills-manifest.json dist/SHA256SUMS
 
       - name: Upload release evidence
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
