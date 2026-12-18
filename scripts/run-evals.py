@@ -8,22 +8,32 @@ Two deterministic, dependency-free gates that need no LLM and no network:
      Every skill's description+name+tags is indexed as a document. Each eval prompt is
      scored against all skills with tf-idf term overlap. A `should_trigger` case passes
      when its own skill ranks #1; a `should_not_trigger` case passes when that skill does
-     NOT rank #1. This measures exactly what a real agent does when choosing a skill —
-     if a description cannot win its own prompts, no runtime will route to it.
+     NOT rank #1. This is a quick check of word overlap, not a model of how an agent picks
+     a skill: a model routes on meaning, and this score only counts shared words. A
+     description that cannot win its own prompts is still a red flag; a 100% score does
+     not mean a real model routes correctly.
 
   2. ASSERTION COVERAGE (Phase 3d, quality gate)
      Every assertion's salient terms must be present in the skill body. An assertion the
      skill cannot possibly satisfy is a content gap, not a grading opinion.
 
+  3. HELD-OUT ROUTING (reported, never gated)
+     evals/held-out.json holds prompts written in a user's own words, apart from the
+     per-skill evals, plus prompts where no skill should load. They are ranked with the
+     same code and reported as a separate score that does not affect the exit code. The
+     report also shows how many of each prompt's words already appear in the expected
+     skill's description, for the gated cases and the held-out ones.
+
 Emits benchmark.json and a POWERFUL/SOLID/GENERIC/WEAK tier per the pipeline's table.
 
-LLM-graded with-skill vs baseline runs (Phase 3b) are NOT performed here: they need a
-model runner. Use this as the pre-flight gate that must pass before spending those tokens.
+Model-graded runs are NOT performed here: they need a model and an API key. See
+evals/model/ and the "Model evals" workflow, which runs `claude plugin eval` on demand.
 
 Usage:
   python3 scripts/run-evals.py
   python3 scripts/run-evals.py --skill aws-eks-enterprise-patterns --verbose
   python3 scripts/run-evals.py --out benchmark.json --min-pass-rate 95
+  python3 scripts/run-evals.py --no-held-out           # skip the held-out report
 """
 
 from __future__ import annotations
@@ -112,20 +122,69 @@ def rank(prompt: str, tf: dict, idf: dict) -> list[tuple[str, float]]:
     return sorted(scores.items(), key=lambda kv: -kv[1])
 
 
-def _unused_build_salience(skills: list[dict], max_df_ratio: float = 0.25) -> set[str]:
-    """Domain vocabulary = terms that are distinctive across skill bodies.
+def word_overlap(prompt: str, skill: dict) -> float:
+    """Share of the prompt's tokens that already appear in the skill's routing document."""
+    qt = set(tokens(prompt))
+    if not qt:
+        return 0.0
+    doc = set(
+        tokens(" ".join([skill["name"], skill["title"], " ".join(skill["tags"]), skill["description"]]))
+    )
+    return len(qt & doc) / len(qt)
 
-    Generic prose ('uses', 'defines', 'real', 'system') appears in most bodies and carries no
-    signal about whether a skill covers a concept; distinctive technical terms
-    ('messagegroupid', 'predict_linear', 'irsa') appear in few. Terms absent from the entire
-    library are kept as salient: an assertion naming one is exactly the content gap we want.
+
+def held_out_report(path: Path, skills: list[dict], tf: dict, idf: dict) -> dict:
+    """Rank the held-out prompts. A prompt with expect=null passes when no skill shares a word with it.
+
+    The ranker has no notion of "nothing fits": it always returns a top skill. A score of zero
+    (no shared weighted term) is the only abstain rule that is not tuned to this prompt set.
     """
-    df: dict[str, int] = defaultdict(int)
-    for s in skills:
-        for t in set(tokens(s["body"])):
-            df[t] += 1
-    cutoff = max(2, int(len(skills) * max_df_ratio))
-    return {t for t, c in df.items() if c <= cutoff}
+    data = json.loads(path.read_text(encoding="utf-8"))
+    by_name = {s["name"]: s for s in skills}
+    cases = []
+    for case in data.get("cases", []):
+        ranked = rank(case["prompt"], tf, idf)
+        top, top_score = ranked[0]
+        want = case.get("expect")
+        if want is None:
+            passed, own_rank, overlap = top_score <= 0.0, None, None
+        elif want not in by_name:
+            cases.append({"id": case["id"], "error": f"expect '{want}' is not a skill"})
+            continue
+        else:
+            own_rank = next(i for i, (n, _) in enumerate(ranked, 1) if n == want)
+            passed, overlap = top == want, round(word_overlap(case["prompt"], by_name[want]), 3)
+        cases.append(
+            {
+                "id": case["id"],
+                "prompt": case["prompt"],
+                "expect": want,
+                "top": top if top_score > 0 else None,
+                "own_rank": own_rank,
+                "word_overlap": overlap,
+                "passed": passed,
+            }
+        )
+    routed = [c for c in cases if c.get("expect")]
+    none = [c for c in cases if "error" not in c and c.get("expect") is None]
+    covered = {c["expect"] for c in routed}
+
+    def pct(xs):
+        return round(100.0 * sum(c["passed"] for c in xs) / len(xs), 1) if xs else 0.0
+
+    return {
+        "file": str(path.relative_to(ROOT)),
+        "routing_pass_rate": pct(routed),
+        "routing_cases": len(routed),
+        "no_skill_pass_rate": pct(none),
+        "no_skill_cases": len(none),
+        "mean_word_overlap": round(sum(c["word_overlap"] for c in routed) / len(routed), 3)
+        if routed
+        else 0.0,
+        "skills_without_held_out": sorted(set(by_name) - covered),
+        "errors": [c for c in cases if "error" in c],
+        "cases": cases,
+    }
 
 
 def coverage_gaps(must_cover: list[str], body: str) -> list[str]:
@@ -152,6 +211,13 @@ def main() -> int:
     ap.add_argument("--out", default=None, help="write benchmark JSON to this path")
     ap.add_argument("--min-pass-rate", type=float, default=95.0, help="gate threshold (default 95)")
     ap.add_argument("--verbose", action="store_true", help="show every case result")
+    ap.add_argument(
+        "--held-out",
+        type=Path,
+        default=ROOT / "evals" / "held-out.json",
+        help="held-out prompt file (reported, never gated; default evals/held-out.json)",
+    )
+    ap.add_argument("--no-held-out", action="store_true", help="skip the held-out report")
     args = ap.parse_args()
 
     skills = [parse_skill(p) for p in sorted(SKILLS_DIR.rglob("SKILL.md"))]
@@ -167,6 +233,9 @@ def main() -> int:
             continue
         data = json.loads(ev.read_text(encoding="utf-8"))
         gaps = coverage_gaps(data.get("must_cover", []), s["body"])
+        overlaps = [
+            word_overlap(c["prompt"], s) for c in data.get("cases", []) if c.get("should_trigger", True)
+        ]
         cases = []
         for case in data.get("cases", []):
             ranked = rank(case["prompt"], tf, idf)
@@ -214,6 +283,7 @@ def main() -> int:
                     if c.get("known_residual")
                 ],
                 "case_count_ok": total >= 5,
+                "mean_word_overlap": round(sum(overlaps) / len(overlaps), 3) if overlaps else 0.0,
             }
         )
 
@@ -228,6 +298,11 @@ def main() -> int:
         "min_pass_rate": args.min_pass_rate,
         "results": results,
     }
+
+    held = None
+    if not args.no_held_out and not args.skill and args.held_out.exists():
+        held = held_out_report(args.held_out, skills, tf, idf)
+        benchmark["held_out"] = held
 
     failing = [r for r in graded if r["pass_rate"] < args.min_pass_rate]
     errored = [r for r in results if "error" in r]
@@ -258,6 +333,28 @@ def main() -> int:
         f"{len(failing)} below {args.min_pass_rate}%"
         + (f"; {residuals} documented residual(s)" if residuals else "")
     )
+
+    if held:
+        gated_overlap = sum(r["mean_word_overlap"] for r in graded) / len(graded) if graded else 0.0
+        print(
+            f"\nHeld-out routing (reported, not gated): {held['routing_pass_rate']}% of "
+            f"{held['routing_cases']} prompts reach their skill; {held['no_skill_pass_rate']}% of "
+            f"{held['no_skill_cases']} no-skill prompts match nothing"
+        )
+        print(
+            f"Word overlap with the expected description: gated cases {gated_overlap:.0%}, "
+            f"held-out {held['mean_word_overlap']:.0%}"
+        )
+        for c in held["cases"]:
+            if "error" in c:
+                print(f"      ERROR {c['id']}: {c['error']}")
+            elif args.verbose or not c["passed"]:
+                want = c["expect"] or "no skill"
+                print(
+                    f"      {'ok ' if c['passed'] else 'X  '}[{want}] routed to '{c['top']}'  <- {c['prompt'][:70]}"
+                )
+        if held["skills_without_held_out"]:
+            print(f"      skills with no held-out prompt: {', '.join(held['skills_without_held_out'])}")
 
     if args.out:
         Path(args.out).write_text(json.dumps(benchmark, indent=2) + "\n", encoding="utf-8")
