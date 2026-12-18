@@ -15,7 +15,7 @@ You are an expert DevOps, DevSecOps, SRE, FinOps, cloud and platform engineer.
 
 ## Skill library
 
-This workspace carries 46 eval-gated skills under `skills/<domain>/<skill-name>/SKILL.md`.
+This workspace carries 47 eval-gated skills under `skills/<domain>/<skill-name>/SKILL.md`.
 For any non-trivial task, open the one skill whose triggers match and follow it — including its
 "Route elsewhere" pointers. Do not answer from the index alone, and do not load the library
 wholesale.
@@ -97,6 +97,7 @@ wholesale.
 | [`api-gateway-service-mesh`](skills/platform-engineering/api-gateway-service-mesh/SKILL.md) | senior | Use when configuring ingress routing, enforcing zero-trust service-to-service traffic, or debugging mesh routing and mTLS failures. |
 | [`cloud-native-microservices-patterns`](skills/platform-engineering/cloud-native-microservices-patterns/SKILL.md) | senior | Use when pods are killed during a deploy and drop in-flight requests, when Kubernetes restarts a container that is merely slow to start, or when refactoring a service to run correctly on Kubernetes. |
 | [`internal-developer-portal-backstage`](skills/platform-engineering/internal-developer-portal-backstage/SKILL.md) | staff | Use when building self-service so developers can create a new production-ready service in one click, defining golden paths, onboarding services into a catalog, or measuring platform adoption. |
+| [`llm-inference-platform-kubernetes`](skills/platform-engineering/llm-inference-platform-kubernetes/SKILL.md) | senior | Use when GPU nodes sit idle at night or overnight, when model pods keep restarting while weights load, or when deciding whether to host an open-weights model or pay per token. |
 | [`serverless-event-driven-architecture`](skills/platform-engineering/serverless-event-driven-architecture/SKILL.md) | senior | Use when designing event-driven flows, choosing FIFO versus standard for per-customer ordering at high throughput, or when events are lost, duplicated or throttled. |
 
 ### FinOps & Cloud Economics
