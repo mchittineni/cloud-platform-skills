@@ -25,7 +25,7 @@
 ## 1. Karpenter NodePool & EC2NodeClass Specification
 
 ```yaml
-apiVersion: karpenter.sh/v1beta1
+apiVersion: karpenter.sh/v1
 kind: NodePool
 metadata:
   name: general-compute
@@ -43,20 +43,24 @@ spec:
           operator: Gt
           values: ["5"]
       nodeClassRef:
+        group: karpenter.k8s.aws # v1 requires group + kind, not just name
+        kind: EC2NodeClass
         name: default-ec2-class
+      expireAfter: 720h # 30-day node recycling; moved under template.spec in v1
   limits:
     cpu: "500"
     memory: 1000Gi
   disruption:
-    consolidationPolicy: WhenUnderutilized
-    expireAfter: 720h # 30 days node recycling
+    consolidationPolicy: WhenEmptyOrUnderutilized
+    consolidateAfter: 1m
 ---
-apiVersion: karpenter.k8s.aws/v1beta1
+apiVersion: karpenter.k8s.aws/v1
 kind: EC2NodeClass
 metadata:
   name: default-ec2-class
 spec:
-  amiFamily: AL2023
+  amiSelectorTerms:
+    - alias: al2023@latest # pin a tested version (al2023@vYYYYMMDD) in production
   role: "KarpenterNodeRole-Production"
   subnetSelectorTerms:
     - tags:
