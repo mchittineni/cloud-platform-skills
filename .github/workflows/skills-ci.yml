@@ -203,7 +203,9 @@ jobs:
             echo "$out"
             # Issue #23: every manifest still has "author" as a string. Until it is fixed that one
             # error is reported as a warning; any other validation error fails the job.
-            errors="$(printf '%s\n' "$out" | grep -E '^ *❯ ' || true)"
+            # Only the validation section counts: the "Plugin directory checks" that newer CLIs print
+            # after it (README, icon) are advisory and do not change the result.
+            errors="$(printf '%s\n' "$out" | sed '/Plugin directory checks/,$d' | grep -E '^ *❯ ' || true)"
             if [ -n "$errors" ] && ! printf '%s\n' "$errors" | grep -qv 'author: Invalid input: expected object, received string'; then
               known_23=$((known_23 + 1))
               continue
