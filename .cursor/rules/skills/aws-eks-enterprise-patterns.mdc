@@ -75,3 +75,13 @@ spec:
 - **EKS Pod Identity / IRSA**: Never attach IAM policies directly to EC2 Worker Node IAM roles; use IAM Roles for Service Accounts (IRSA) or AWS EKS Pod Identity.
 - **VPC CNI Prefix Delegation**: Enable `ENABLE_PREFIX_DELEGATION=true` to allow large pod densities per node without exhausting VPC subnets.
 - **Control Plane Logging**: Send API, Audit, and Authenticator logs to Amazon CloudWatch with 30-day retention policies.
+
+## Sources
+
+Last checked: 2026-12-18
+
+- [Amazon EKS Best Practices Guide](https://docs.aws.amazon.com/eks/latest/best-practices/introduction.html) — hardening, networking and scaling guidance
+- [Assign more IP addresses to Amazon EKS nodes with prefixes](https://docs.aws.amazon.com/eks/latest/userguide/cni-increase-ip-addresses.html) — VPC CNI prefix delegation
+- [Learn how EKS Pod Identity grants pods access to AWS services](https://docs.aws.amazon.com/eks/latest/userguide/pod-identities.html) — Pod Identity versus IRSA
+- [Karpenter: NodePools](https://karpenter.sh/docs/concepts/nodepools/) — `karpenter.sh/v1` NodePool fields, disruption and `expireAfter`
+- [Karpenter: NodeClasses](https://karpenter.sh/docs/concepts/nodeclasses/) — `EC2NodeClass` and `amiSelectorTerms` aliases

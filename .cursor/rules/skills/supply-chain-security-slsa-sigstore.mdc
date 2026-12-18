@@ -180,3 +180,11 @@ Docker socket is a false claim an auditor will find.
   than at 03:00 during a rollout.
 - **Skip the revocation story.** Decide in advance how a bad-but-signed artifact is blocked — an
   explicit deny list keyed by digest, plus a tested rebuild-and-resign path.
+
+## Sources
+
+Last checked: 2026-12-18
+
+- [SLSA v1.0: security levels](https://slsa.dev/spec/v1.0/levels) — what each Build level requires
+- [Sigstore: signing containers with cosign](https://docs.sigstore.dev/cosign/signing/signing_with_containers/) — keyless signing and verification
+- [GitHub: use artifact attestations](https://docs.github.com/en/actions/how-tos/secure-your-work/use-artifact-attestations/use-artifact-attestations) — build provenance from GitHub Actions
