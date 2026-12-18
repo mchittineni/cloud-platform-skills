@@ -21,6 +21,7 @@
 - Detecting existing over-permissive access at scale -> `cloud-security-posture-cspm-cis`
 - Application secret storage and rotation -> `secrets-management-vault-kms`
 - Pod-level AWS access on EKS -> `aws-eks-enterprise-patterns`
+- Account and OU structure, Control Tower and network foundation -> `aws-landing-zone-networking`
 
 ## 1. Enterprise Service Control Policy (SCP) - Guardrail Baseline
 
