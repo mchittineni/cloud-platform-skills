@@ -84,7 +84,7 @@ narrowing the rule, never by disabling it.
   exceptions:
     - name: ci_test_runner
       fields: [k8s.ns.name, proc.name]
-      comps: [=, =]
+      comps: ["=", "="]
       values: [[ci-runners, sh]]
 ```
 
