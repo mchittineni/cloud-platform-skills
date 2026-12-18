@@ -2,6 +2,23 @@
 
 All notable changes to this repository. Versioning follows `CONTRIBUTING.md`.
 
+## [1.2.0] - 2026-12-18
+
+### Added
+
+- **scripts**: syntax-check code examples in skills
+- **evals**: report held-out routing apart from the gate
+- **scripts**: validate skill sources sections
+- **scripts**: report versions past end of support
+- **scripts**: build reproducible release assets
+- **skills**: add AWS, Azure and GCP identity and landing zone skills
+- **skills**: add LLM inference on Kubernetes skill
+
+### Fixed
+
+- **devops-core**: expose nested skill directories to Claude Code
+- **skills**: replace removed APIs and broken examples
+
 ## [Unreleased]
 
 ### Fixed
