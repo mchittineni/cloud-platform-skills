@@ -1,0 +1,84 @@
+name: Model evals
+
+# Real-model routing and answer-quality evals (evals/model/), with and without each plugin.
+# Manual only: it spends API credit, so it never runs on push or pull_request.
+on:
+  workflow_dispatch:
+    inputs:
+      max_cost_usd:
+        description: "Hard cost ceiling per plugin, in USD"
+        required: true
+        default: "5"
+      model:
+        description: "Model under test"
+        required: true
+        default: "claude-sonnet-5-5"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: model-evals
+  cancel-in-progress: false
+
+jobs:
+  eval:
+    name: claude plugin eval (with vs without plugin)
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      # Pinned so two runs of the same commit grade the same way. plugin eval needs 2.1.269+.
+      CLAUDE_CODE_VERSION: "2.1.352"
+      JUDGE_MODEL: "claude-haiku-5-5"
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "24"
+
+      - name: Run every plugin's model eval cases
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          MAX_COST_USD: ${{ inputs.max_cost_usd }}
+          MODEL: ${{ inputs.model }}
+        run: |
+          set -uo pipefail
+          test -n "${ANTHROPIC_API_KEY:-}" || { echo "::error::add an ANTHROPIC_API_KEY repository secret"; exit 1; }
+          [[ "$MAX_COST_USD" =~ ^[0-9]+(\.[0-9]+)?$ ]] || { echo "::error::max_cost_usd must be a number"; exit 1; }
+          [[ "$MODEL" =~ ^[a-z0-9.-]+$ ]] || { echo "::error::model must be a model id"; exit 1; }
+          mkdir -p model-eval-results
+          status=0
+          for dir in evals/model/*/; do
+            plugin="$(basename "$dir")"
+            echo "::group::${plugin}"
+            npx --yes "@anthropic-ai/claude-code@${CLAUDE_CODE_VERSION}" plugin eval "skills/${plugin}" \
+              --eval-dir "${GITHUB_WORKSPACE}/${dir}" --ablation with-without --trust-plugin --no-publish \
+              --model "$MODEL" --judge-model "$JUDGE_MODEL" --max-cost-usd "$MAX_COST_USD" \
+              --threshold 0 --output-dir "model-eval-results/${plugin}" --json "model-eval-results/${plugin}.json"
+            rc=$?
+            echo "::endgroup::"
+            if [ "$rc" -ne 0 ]; then status=$rc; echo "::warning::${plugin}: claude plugin eval exited ${rc}"; fi
+          done
+          {
+            echo "| Plugin | Score with plugin | Delta vs without | Cases passed | Cost (USD) |"
+            echo "| --- | --- | --- | --- | --- |"
+            for f in model-eval-results/*.json; do
+              jq -r --arg p "$(basename "$f" .json)" \
+                '"| \($p) | \(.aggregates.overallScore) | \(.aggregates.meanDelta) | \(.aggregates.casesPassed)/\(.aggregates.casesTotal) | \(.costUsd) |"' "$f"
+            done
+          } >> "$GITHUB_STEP_SUMMARY"
+          exit "$status"
+
+      - name: Upload results
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: model-eval-results
+          path: model-eval-results/
+          retention-days: 90
+          if-no-files-found: warn
