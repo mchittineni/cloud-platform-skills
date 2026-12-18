@@ -38,6 +38,9 @@ bash scripts/gemini-install.sh --global   # Gemini CLI / Antigravity
 # Codex CLI / OpenClaw / Amp / Jules: AGENTS.md is read automatically
 # Cursor: .cursor/rules/ is picked up automatically
 # Copilot: .github/copilot-instructions.md is picked up automatically
+
+# Or add one skill to your own repository (Codex, Cursor, Copilot, Claude Code):
+npx skills@1.11.0 add mchittineni/cloud-platform-skills --skill terraform-iac-modules --agent codex cursor claude-code -y
 ```
 
 ## What makes these different
