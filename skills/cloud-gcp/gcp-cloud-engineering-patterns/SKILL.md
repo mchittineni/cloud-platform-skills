@@ -20,6 +20,7 @@ compatible_runtimes: [antigravity, claude, codex, cursor]
 
 - GKE cluster and tenancy design -> `gcp-gke-autopilot-multi-tenant`
 - Cross-cloud posture benchmarks -> `cloud-security-posture-cspm-cis`
+- IAM deny policies, identity org policy constraints, service account keys -> `gcp-iam-organization-guardrails`
 
 ## 1. GCP Organization Resource Hierarchy (Terraform)
 

@@ -1,0 +1,62 @@
+{
+  "$schema": "../../../../templates/eval-schema.json",
+  "skill": "aws-landing-zone-networking",
+  "version": "1.0.0",
+  "must_cover": ["Control Tower", "Transit Gateway", "IPAM", "Cloud WAN", "Network Firewall", "Log Archive"],
+  "cases": [
+    {
+      "id": "aws-landing-zone-networking-t1",
+      "prompt": "We're setting up a fresh AWS organization with Control Tower. Which OUs and accounts should we create first, and where do logs and security tooling go?",
+      "should_trigger": true,
+      "files": [],
+      "assertions": [
+        "Recommends Security and Infrastructure OUs with dedicated Log Archive and Security Tooling (Audit) accounts separate from workloads",
+        "Keeps workloads out of the management account because SCPs do not apply to it",
+        "Separates prod and non-prod workloads into different accounts under a Workloads OU"
+      ]
+    },
+    {
+      "id": "aws-landing-zone-networking-t2",
+      "prompt": "Half our VPCs are 10.0.0.0/16 and now we can't connect them through a transit gateway. How should we plan address space across 60 accounts so this never happens again?",
+      "should_trigger": true,
+      "files": [],
+      "assertions": [
+        "Uses VPC IPAM with a hierarchy of pools (org, Region, environment) delegated to a network account",
+        "Has VPCs allocate CIDRs from shared IPAM pools instead of hand-picked cidr_block values",
+        "Reserves ranges for on-premises, additional Regions and future growth before carving pools"
+      ]
+    },
+    {
+      "id": "aws-landing-zone-networking-t3",
+      "prompt": "Every account runs its own NAT gateways and nobody inspects outbound traffic. Should we centralize egress with a transit gateway and Network Firewall, or move to Cloud WAN?",
+      "should_trigger": true,
+      "files": [],
+      "assertions": [
+        "Designs an egress VPC with Network Firewall endpoints before NAT gateways in every AZ, reached through Transit Gateway route tables",
+        "Uses separate TGW route tables with default association/propagation disabled and a blackhole route to stop spoke-to-spoke traffic",
+        "Compares Transit Gateway and Cloud WAN on Region count, segments and policy-driven operation, and weighs TGW data processing cost against NAT savings"
+      ]
+    },
+    {
+      "id": "aws-landing-zone-networking-n1",
+      "prompt": "Write an SCP that blocks member accounts from leaving the organization or turning off GuardDuty.",
+      "should_trigger": false,
+      "files": [],
+      "assertions": []
+    },
+    {
+      "id": "aws-landing-zone-networking-n2",
+      "prompt": "Our EKS pods are stuck pending because the subnets ran out of IP addresses. How do we fix the VPC CNI?",
+      "should_trigger": false,
+      "files": [],
+      "assertions": []
+    },
+    {
+      "id": "aws-landing-zone-networking-n3",
+      "prompt": "Plan the waves for migrating 200 on-prem VMs to AWS — which ones do we rehost versus replatform?",
+      "should_trigger": false,
+      "files": [],
+      "assertions": []
+    }
+  ]
+}
