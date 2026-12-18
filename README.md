@@ -45,12 +45,13 @@ the anti-patterns that cause incidents.
 | --- | --- | --- |
 | **Claude Code / Desktop** | `.claude/skills/<name>/SKILL.md`, auto-discovered | Clone the repo, or `/plugin marketplace add mchittineni/cloud-platform-skills` then `/plugin install <domain>` |
 | **Google Antigravity / Gemini CLI** | `.agents/skills/`, `.agents/rules/GEMINI.md` | `bash scripts/gemini-install.sh --global` |
-| **OpenAI Codex CLI** | `AGENTS.md` routing table | Clone the repo; Codex reads `AGENTS.md` automatically |
-| **Cursor** | `.cursor/rules/00-index.mdc` (always applied) + `.cursor/rules/skills/*.mdc` (fetched on request) | Clone the repo |
-| **GitHub Copilot** | `.github/copilot-instructions.md` | Clone the repo |
+| **OpenAI Codex CLI** | `SKILL.md` folders in `.agents/skills/`; `AGENTS.md` routing table | In your own repo: `npx skills@1.11.0 add mchittineni/cloud-platform-skills --skill <name> --agent codex`; or clone this repo |
+| **Cursor** | `SKILL.md` folders in `.agents/skills/` or `.cursor/skills/`; `.cursor/rules/` in this repo | In your own repo: `npx skills@1.11.0 add mchittineni/cloud-platform-skills --skill <name> --agent cursor`; or clone this repo |
+| **GitHub Copilot** | `SKILL.md` folders in `.github/skills/`, `.claude/skills/` or `.agents/skills/`; `.github/copilot-instructions.md` | In your own repo: copy the skill folder (see [INSTALLATION.md](INSTALLATION.md#use-the-skills-in-your-own-project)); or clone this repo |
 | **OpenClaw / Amp / Jules** | `AGENTS.md` + YAML frontmatter triggers | Clone the repo |
 
-Full per-runtime steps, verification prompts and uninstall instructions are in
+Full per-runtime steps, a manual copy command for people without Node, release downloads with
+checksums and attestations, verification prompts and uninstall instructions are in
 [INSTALLATION.md](INSTALLATION.md). Regenerate every target after editing a skill:
 
 ```bash

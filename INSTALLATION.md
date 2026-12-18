@@ -66,6 +66,50 @@ python3 scripts/sync-all.py --only claude    # or: bash scripts/export-to-claude
 ln -s "$PWD/.claude/skills" ~/.claude/skills # machine-wide; symlink tracks later edits
 ```
 
+## Use the skills in your own project
+
+The sections below for Codex, Cursor and Copilot describe working **inside a clone of this
+repository**. To use a skill in your own Terraform or Kubernetes repository, copy it into a folder
+your agent reads. Codex, Cursor and Copilot all load `SKILL.md` folders directly:
+
+| Tool | Project folder it reads | Docs |
+| --- | --- | --- |
+| Codex | `.agents/skills/` | [Codex skills](https://developers.openai.com/codex/skills) |
+| Cursor | `.agents/skills/` or `.cursor/skills/` | [Cursor skills](https://cursor.com/docs/skills) |
+| GitHub Copilot | `.github/skills/`, `.claude/skills/` or `.agents/skills/` | [Copilot agent skills](https://docs.github.com/en/copilot/concepts/agents/about-agent-skills) |
+| Claude Code | `.claude/skills/` | [Claude Code skills](https://code.claude.com/docs/en/skills) |
+
+### With Node.js: the `skills` installer
+
+Run this from the root of your own repository. It copies one skill into `.agents/skills/` (read by
+Codex, Cursor and Copilot) and links it into `.claude/skills/` for Claude Code:
+
+```bash
+npx skills@1.11.0 add mchittineni/cloud-platform-skills --skill terraform-iac-modules --agent codex cursor claude-code -y
+```
+
+List every skill the installer can see with `npx skills@1.11.0 add mchittineni/cloud-platform-skills --list`.
+The [installer](https://github.com/vercel-labs/skills) is a third-party tool: pin its version, as
+above, and read what it wrote before you commit it. CI installs one skill into an empty project with
+this exact version on every pull request, and fails if the installer lists fewer skills than
+`skills/` contains.
+
+### Without Node.js: copy the folder
+
+```bash
+git clone --depth 1 https://github.com/mchittineni/cloud-platform-skills "$HOME/src/cloud-platform-skills"
+mkdir -p .agents/skills
+cp -R "$HOME/src/cloud-platform-skills/.agents/skills/terraform-iac-modules" .agents/skills/
+```
+
+Use `.claude/skills/` (or `.github/skills/`) as the destination instead when that is the folder your
+tool reads. Copy only the skills your repository needs: the agent reads every installed
+description when it picks a skill, so unrelated skills cost context and routing accuracy.
+
+To update, run the same command again (or `git -C "$HOME/src/cloud-platform-skills" pull` before
+the copy). To pin a version, check out a release tag in the clone, or use a release download from
+[Download a release and verify it](#download-a-release-and-verify-it).
+
 ## Google Antigravity and Gemini CLI
 
 ```bash
@@ -151,3 +195,4 @@ make hooks     # install the same gates as pre-commit hooks
 | Gemini / Antigravity | delete `~/.gemini/skills/` (and the clone for `.agents/`) |
 | Cursor | delete `.cursor/rules/00-index.mdc` and `.cursor/rules/skills/` |
 | Codex / Copilot | delete the cloned repository |
+| Your own project | delete the skill's folder from `.agents/skills/`, `.claude/skills/` or `.github/skills/` |
