@@ -21,6 +21,7 @@ compatible_runtimes: [antigravity, claude, codex, cursor]
 - Hub-spoke networking and platform services -> `azure-cloud-engineering-patterns`
 - Chart authoring -> `helm-kubernetes-deployment`
 - Multi-cluster reconciliation -> `gitops-multi-cluster-argo-flux`
+- Entra roles, PIM and Conditional Access for cluster admins -> `azure-entra-identity-governance`
 
 ## 1. Enterprise Terraform AKS Landing Zone Configuration
 
