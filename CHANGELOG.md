@@ -2,6 +2,12 @@
 
 All notable changes to this repository. Versioning follows `CONTRIBUTING.md`.
 
+## [1.1.1] - 2026-12-18
+
+### Fixed
+
+- **devops-core**: expose nested skill directories to Claude Code
+
 ## [Unreleased]
 
 ### Fixed
