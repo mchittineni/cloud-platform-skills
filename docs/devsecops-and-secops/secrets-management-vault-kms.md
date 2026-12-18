@@ -105,3 +105,11 @@ aws iam update-access-key --status Inactive --access-key-id AKIA...   # static k
 Rotate on a schedule **and** on every role change or team departure; a rotation procedure that
 has never been executed under time pressure is not yet a control. Static secrets that cannot be
 made dynamic get a documented owner, a maximum age, and an alert when that age is exceeded.
+
+## Sources
+
+Last checked: 2026-12-18
+
+- [Vault Kubernetes auth method](https://developer.hashicorp.com/vault/docs/auth/kubernetes) — `vault write auth/kubernetes/role/...` and service account binding
+- [Vault database secrets engine](https://developer.hashicorp.com/vault/docs/secrets/databases) — dynamic credentials and lease revocation
+- [External Secrets Operator: HashiCorp Vault provider](https://external-secrets.io/latest/provider/hashicorp-vault/) — `SecretStore` and `ExternalSecret` on `external-secrets.io/v1`
