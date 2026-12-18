@@ -53,6 +53,11 @@ jobs:
       - name: Generated documentation is up to date
         run: python3 scripts/generate-docs.py --check
 
+      - name: Code examples parse (JSON, YAML, Bash, Python) and use no removed API versions
+        run: |
+          python3 -m pip install --quiet -r requirements-examples.txt
+          python3 scripts/check-examples.py --require-yaml
+
       - name: Bundled scripts compile
         run: |
           python3 -m compileall -q scripts
