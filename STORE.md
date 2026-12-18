@@ -1,6 +1,6 @@
 # Marketplace listing — cloud-platform-skills
 
-> 43 evaluated, compliance-gated engineering skills for Cloud, Platform, SRE, Security and FinOps.
+> 47 evaluated, compliance-gated engineering skills for Cloud, Platform, SRE, Security and FinOps.
 > Portable across Claude Code, Antigravity/Gemini CLI, Codex, Cursor and GitHub Copilot.
 
 ## Install
@@ -21,10 +21,10 @@ carry the FinOps or Azure catalogue in context.
 | `devops-core` | 15 | Linux, Git, Docker, CI/CD, Terraform, Helm, GitOps, progressive delivery, DR, DORA, load testing |
 | `devsecops-and-secops` | 9 | SAST/SCA/SBOM, Vault & KMS, Falco runtime detection, CSPM/CIS, incident forensics, AI/LLM agent security, detection engineering, policy-as-code, SLSA supply chain |
 | `sre-slo-sla-observability` | 5 | SLI/SLO/error budgets, OpenTelemetry, host monitoring, incident command, chaos engineering |
-| `cloud-aws` | 4 | EKS, IAM zero-trust, migration 6Rs, scalability & HA |
-| `cloud-azure` | 2 | AKS landing zones, CAF platform architecture |
-| `cloud-gcp` | 2 | Org hierarchy & keyless CI, GKE multi-tenancy |
-| `platform-engineering` | 4 | Service mesh, 12-factor services, Backstage IDP, serverless/event-driven |
+| `cloud-aws` | 5 | Landing zone and network foundation, EKS, IAM zero-trust, migration 6Rs, scalability & HA |
+| `cloud-azure` | 3 | AKS landing zones, CAF platform architecture, Entra ID and PIM governance |
+| `cloud-gcp` | 3 | Org hierarchy & keyless CI, IAM deny policies and org guardrails, GKE multi-tenancy |
+| `platform-engineering` | 5 | Service mesh, 12-factor services, Backstage IDP, AWS serverless/event-driven, LLM inference on Kubernetes |
 | `finops-cloud-economics` | 1 | FinOps lifecycle, allocation, commitments, unit economics |
 | `productivity` | 1 | Skill authoring meta-skill |
 
@@ -45,8 +45,9 @@ npx skills@1.11.0 add mchittineni/cloud-platform-skills --skill terraform-iac-mo
 
 ## What makes these different
 
-- **Evaluated, not asserted.** 190 eval cases; a skill only ships if its own description wins its
-  own trigger prompts against all 37 siblings.
+- **Evaluated, not asserted.** 240 eval cases; a skill only ships if its own description wins its
+  own trigger prompts against all 46 siblings in an offline word-overlap check. Held-out prompts in
+  plain user words are scored separately, so the gate's 100% is not mistaken for real-model routing.
 - **Compliance-gated.** Every skill passes an 8-point inspection covering destructive commands,
   credential leakage, description accuracy, and **agent-directed harm** — the risk that matters
   when an agent executes instructions with your credentials.

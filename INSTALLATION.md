@@ -37,10 +37,10 @@ carry the FinOps or Azure catalogue in context.
 | `devops-core` | 15 |
 | `devsecops-and-secops` | 9 |
 | `sre-slo-sla-observability` | 5 |
-| `cloud-aws` | 4 |
-| `cloud-azure` | 2 |
-| `cloud-gcp` | 2 |
-| `platform-engineering` | 4 |
+| `cloud-aws` | 5 |
+| `cloud-azure` | 3 |
+| `cloud-gcp` | 3 |
+| `platform-engineering` | 5 |
 | `finops-cloud-economics` | 1 |
 | `productivity` | 1 |
 

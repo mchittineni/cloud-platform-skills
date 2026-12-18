@@ -1,7 +1,7 @@
 # Cloud & Platform Engineering Skills (`cloud-platform-skills`)
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Skills](https://img.shields.io/badge/Skills-43-blue.svg)](#skill-index)
+[![Skills](https://img.shields.io/badge/Skills-47-blue.svg)](#skill-index)
 [![Quality tier](https://img.shields.io/badge/Quality-POWERFUL%20100%2F100-brightgreen.svg)](#quality-gates)
 [![Eval pass rate](https://img.shields.io/badge/Routing%20evals-100%25%20(2%20documented%20residuals)-brightgreen.svg)](#quality-gates)
 [![Runtimes](https://img.shields.io/badge/Runtimes-Claude%20%7C%20Antigravity%20%7C%20Codex%20%7C%20Cursor%20%7C%20Copilot-purple.svg)](#use-it-in-your-agent)
@@ -11,7 +11,7 @@
 [![Buy me a coffee](https://img.shields.io/badge/Buy%20me%20a%20coffee-FFDD00?style=for-the-badge&logo=buymeacoffee&logoColor=000000)](https://buymeacoffee.com/mchittineni)
 [![GitHub Sponsors](https://img.shields.io/badge/Sponsor-24292F?style=for-the-badge&logo=githubsponsors&logoColor=EA4AAA)](https://github.com/sponsors/mchittineni)
 
-43 production-grade, evaluated engineering skills for **Cloud, Platform, SRE, Security and
+47 production-grade, evaluated engineering skills for **Cloud, Platform, SRE, Security and
 FinOps** work — portable across every major AI coding agent, and usable by humans as runbooks,
 ADRs and SOPs.
 
@@ -32,7 +32,7 @@ the anti-patterns that cause incidents.
 - **Every skill is compliance-gated.** A deterministic 8-point inspection covers destructive
   commands, credential leaks, description accuracy, stdlib-only scripts, frontmatter validity,
   reference resolution, line budget, and eval completeness. Average score: **100/100**, all
-  38 at POWERFUL tier.
+  47 at POWERFUL tier.
 - **Progressive disclosure is enforced.** Generated context files carry an index, never full skill
   bodies. Every `SKILL.md` is at most 200 lines. A few skills (`write-a-skill`,
   `policy-as-code-opa-kyverno`) move extra depth into a `references/` folder; most fit in one file.
@@ -169,6 +169,7 @@ question from another cloud's skill, so check this table before trusting an answ
 | [`api-gateway-service-mesh`](skills/platform-engineering/api-gateway-service-mesh/SKILL.md) | senior | Use when configuring ingress routing, enforcing zero-trust service-to-service traffic, or debugging mesh routing and mTLS failures. |
 | [`cloud-native-microservices-patterns`](skills/platform-engineering/cloud-native-microservices-patterns/SKILL.md) | senior | Use when pods are killed during a deploy and drop in-flight requests, when Kubernetes restarts a container that is merely slow to start, or when refactoring a service to run correctly on Kubernetes. |
 | [`internal-developer-portal-backstage`](skills/platform-engineering/internal-developer-portal-backstage/SKILL.md) | staff | Use when building self-service so developers can create a new production-ready service in one click, defining golden paths, onboarding services into a catalog, or measuring platform adoption. |
+| [`llm-inference-platform-kubernetes`](skills/platform-engineering/llm-inference-platform-kubernetes/SKILL.md) | senior | Use when GPU nodes sit idle at night or overnight, when model pods keep restarting while weights load, or when deciding whether to host an open-weights model or pay per token. |
 | [`serverless-event-driven-architecture`](skills/platform-engineering/serverless-event-driven-architecture/SKILL.md) | senior | Use when designing event-driven flows, choosing FIFO versus standard for per-customer ordering at high throughput, or when events are lost, duplicated or throttled. |
 
 ### FinOps & Cloud Economics (1)
@@ -204,8 +205,8 @@ python3 scripts/check-release.py --version X.Y.Z           # release consistency
 
 | Gate | Current result |
 | --- | --- |
-| Structure, frontmatter, mirror sync | 38 passed, 0 failed, 0 warnings |
-| Compliance (8-point) | 38/38 POWERFUL, average **100.0**, 0 blockers |
+| Structure, frontmatter, mirror sync | 47 passed, 0 failed, 0 warnings |
+| Compliance (8-point) | 47/47 POWERFUL, average **100.0**, 0 blockers |
 | Routing + coverage evals | overall **100.0%** POWERFUL, 2 documented residuals |
 | Held-out routing (reported, not gated) | 42.6% of 94 plain-words prompts reach their skill; 5 of 10 no-skill prompts match nothing |
 | Code examples | 92 blocks checked (JSON, YAML, Bash, Python), 0 findings |
