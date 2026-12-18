@@ -1,0 +1,446 @@
+{
+  "$comment": "Held-out routing prompts, written in a user's own words. Never copy phrases from the skill's description: these exist to measure routing on wording the description was not tuned for. Reported by scripts/run-evals.py separately from the gated score; they do not fail CI. expect: null means no skill in this library should load.",
+  "version": "1.0.0",
+  "cases": [
+    {
+      "id": "ho-backup-1",
+      "expect": "backup-and-disaster-recovery",
+      "prompt": "what happens if us-east-1 goes down, we have no plan"
+    },
+    {
+      "id": "ho-backup-2",
+      "expect": "backup-and-disaster-recovery",
+      "prompt": "ransomware encrypted a file server last year and our snapshots were in the same account, how do we stop that happening again"
+    },
+    {
+      "id": "ho-cicd-1",
+      "expect": "cicd-pipeline-design",
+      "prompt": "every PR takes 25 minutes to go green and most of it is npm install"
+    },
+    {
+      "id": "ho-cicd-2",
+      "expect": "cicd-pipeline-design",
+      "prompt": "we keep an AWS secret key in GitHub settings so the workflow can push to ECR, security says that has to go"
+    },
+    {
+      "id": "ho-ansible-1",
+      "expect": "configuration-management-ansible",
+      "prompt": "200 VMs were hand-configured over years and no two look alike, how do we make them consistent"
+    },
+    {
+      "id": "ho-ansible-2",
+      "expect": "configuration-management-ansible",
+      "prompt": "our playbook says something changed every single time even when nothing did"
+    },
+    {
+      "id": "ho-db-1",
+      "expect": "database-devops-lifecycle",
+      "prompt": "renaming a column took the site down for 20 minutes last release"
+    },
+    {
+      "id": "ho-db-2",
+      "expect": "database-devops-lifecycle",
+      "prompt": "users see old data for a few seconds after saving and we read from a replica"
+    },
+    {
+      "id": "ho-dora-1",
+      "expect": "devops-metrics-dora-kpis",
+      "prompt": "leadership asked how fast we ship compared to last year and nobody can answer"
+    },
+    {
+      "id": "ho-dora-2",
+      "expect": "devops-metrics-dora-kpis",
+      "prompt": "how should we measure whether our engineering teams are getting faster without gaming it"
+    },
+    {
+      "id": "ho-docker-1",
+      "expect": "docker-containerization-basics",
+      "prompt": "our app image is 2 GB and takes forever to pull"
+    },
+    {
+      "id": "ho-docker-2",
+      "expect": "docker-containerization-basics",
+      "prompt": "the scanner says our image runs as root and has 300 CVEs from the base"
+    },
+    {
+      "id": "ho-terragrunt-1",
+      "expect": "enterprise-iac-governance-terragrunt",
+      "prompt": "we have 60 AWS accounts and the same terraform folder copied into each one"
+    },
+    {
+      "id": "ho-terragrunt-2",
+      "expect": "enterprise-iac-governance-terragrunt",
+      "prompt": "someone created an unencrypted bucket with terraform and we only noticed in the audit"
+    },
+    {
+      "id": "ho-git-1",
+      "expect": "git-branching-merge-strategies",
+      "prompt": "I force pushed over a teammate's commits on main, can I get them back"
+    },
+    {
+      "id": "ho-git-2",
+      "expect": "git-branching-merge-strategies",
+      "prompt": "should we squash or keep every commit when PRs land"
+    },
+    {
+      "id": "ho-gitops-1",
+      "expect": "gitops-multi-cluster-argo-flux",
+      "prompt": "we have 12 clusters and nobody knows which version of each app runs where"
+    },
+    {
+      "id": "ho-gitops-2",
+      "expect": "gitops-multi-cluster-argo-flux",
+      "prompt": "argo shows the app as out of sync forever even though nothing changed"
+    },
+    {
+      "id": "ho-helm-1",
+      "expect": "helm-kubernetes-deployment",
+      "prompt": "helm upgrade says another operation is in progress and we are stuck"
+    },
+    {
+      "id": "ho-helm-2",
+      "expect": "helm-kubernetes-deployment",
+      "prompt": "how do I package our service so teams can install it with different values per environment"
+    },
+    {
+      "id": "ho-linux-1",
+      "expect": "linux-sysadmin-troubleshooting",
+      "prompt": "the box has free space but cannot create files"
+    },
+    {
+      "id": "ho-linux-2",
+      "expect": "linux-sysadmin-troubleshooting",
+      "prompt": "ssh takes a minute to log in and load average is 40"
+    },
+    {
+      "id": "ho-perf-1",
+      "expect": "performance-load-testing",
+      "prompt": "black friday is in three weeks, will checkout survive ten times normal traffic"
+    },
+    {
+      "id": "ho-perf-2",
+      "expect": "performance-load-testing",
+      "prompt": "average response time looks great but customers say pages hang"
+    },
+    {
+      "id": "ho-script-1",
+      "expect": "scripting-and-automation",
+      "prompt": "our nightly cleanup cron sometimes runs twice and deletes the wrong things"
+    },
+    {
+      "id": "ho-script-2",
+      "expect": "scripting-and-automation",
+      "prompt": "turn this 300 line shell script into something the team can safely maintain"
+    },
+    {
+      "id": "ho-tf-1",
+      "expect": "terraform-iac-modules",
+      "prompt": "terraform plan wants to change things nobody touched"
+    },
+    {
+      "id": "ho-tf-2",
+      "expect": "terraform-iac-modules",
+      "prompt": "how should we lay out dev staging and prod without copying code"
+    },
+    {
+      "id": "ho-release-1",
+      "expect": "zero-downtime-release-strategies",
+      "prompt": "last deploy broke checkout for everyone before we could react"
+    },
+    {
+      "id": "ho-release-2",
+      "expect": "zero-downtime-release-strategies",
+      "prompt": "can new versions go to 5 percent of users first and back out on their own if errors rise"
+    },
+    {
+      "id": "ho-aisec-1",
+      "expect": "ai-agent-security-llm-threats",
+      "prompt": "our support bot can call internal APIs, what stops a customer from tricking it"
+    },
+    {
+      "id": "ho-aisec-2",
+      "expect": "ai-agent-security-llm-threats",
+      "prompt": "a README in a repo told our coding assistant to send secrets somewhere"
+    },
+    {
+      "id": "ho-cspm-1",
+      "expect": "cloud-security-posture-cspm-cis",
+      "prompt": "auditors arrive next month and we have never checked our cloud accounts against a benchmark"
+    },
+    {
+      "id": "ho-cspm-2",
+      "expect": "cloud-security-posture-cspm-cis",
+      "prompt": "find every role that has more access than it ever uses across 300 accounts"
+    },
+    {
+      "id": "ho-falco-1",
+      "expect": "container-runtime-security-falco",
+      "prompt": "alert us when someone opens a shell inside a production pod"
+    },
+    {
+      "id": "ho-falco-2",
+      "expect": "container-runtime-security-falco",
+      "prompt": "the runtime detection tool fires 500 times a day and everyone ignores it"
+    },
+    {
+      "id": "ho-detect-1",
+      "expect": "detection-engineering-threat-hunting",
+      "prompt": "the SOC drowns in alerts and misses the real ones"
+    },
+    {
+      "id": "ho-detect-2",
+      "expect": "detection-engineering-threat-hunting",
+      "prompt": "nothing alerted but I think an attacker might already be in our network, where do I look"
+    },
+    {
+      "id": "ho-policy-1",
+      "expect": "policy-as-code-opa-kyverno",
+      "prompt": "how do I stop people deploying containers as root in the cluster"
+    },
+    {
+      "id": "ho-policy-2",
+      "expect": "policy-as-code-opa-kyverno",
+      "prompt": "pods without memory requests keep landing and starving neighbours, block them at the door"
+    },
+    {
+      "id": "ho-forensics-1",
+      "expect": "secops-incident-triage-forensics",
+      "prompt": "a developer pushed an access key to a public repo and there are API calls we don't recognise"
+    },
+    {
+      "id": "ho-forensics-2",
+      "expect": "secops-incident-triage-forensics",
+      "prompt": "a server is beaconing to a weird IP, what do we capture before we wipe it"
+    },
+    {
+      "id": "ho-secrets-1",
+      "expect": "secrets-management-vault-kms",
+      "prompt": "the database password is base64 in a yaml file in git"
+    },
+    {
+      "id": "ho-secrets-2",
+      "expect": "secrets-management-vault-kms",
+      "prompt": "rotate credentials automatically so apps never hold a long lived one"
+    },
+    {
+      "id": "ho-sast-1",
+      "expect": "shift-left-security-sast-sca",
+      "prompt": "the dependency scanner reports 900 issues and devs mute it"
+    },
+    {
+      "id": "ho-sast-2",
+      "expect": "shift-left-security-sast-sca",
+      "prompt": "a customer wants a list of every library inside our product"
+    },
+    {
+      "id": "ho-slsa-1",
+      "expect": "supply-chain-security-slsa-sigstore",
+      "prompt": "prove the image running in prod came from our build and was not tampered with"
+    },
+    {
+      "id": "ho-slsa-2",
+      "expect": "supply-chain-security-slsa-sigstore",
+      "prompt": "only let images we built ourselves run in the cluster"
+    },
+    {
+      "id": "ho-chaos-1",
+      "expect": "chaos-engineering-resilience-testing",
+      "prompt": "we claim the database fails over automatically but have never seen it happen"
+    },
+    {
+      "id": "ho-chaos-2",
+      "expect": "chaos-engineering-resilience-testing",
+      "prompt": "plan a game day where we break things on purpose without hurting customers"
+    },
+    {
+      "id": "ho-incident-1",
+      "expect": "incident-management-and-postmortem",
+      "prompt": "during outages five people give orders and nobody talks to customers"
+    },
+    {
+      "id": "ho-incident-2",
+      "expect": "incident-management-and-postmortem",
+      "prompt": "write up what went wrong yesterday without blaming anyone"
+    },
+    {
+      "id": "ho-hostmon-1",
+      "expect": "infrastructure-host-monitoring",
+      "prompt": "a disk filled up at 3am and we found out from customers"
+    },
+    {
+      "id": "ho-hostmon-2",
+      "expect": "infrastructure-host-monitoring",
+      "prompt": "we need dashboards for CPU memory and disk across 400 machines"
+    },
+    {
+      "id": "ho-otel-1",
+      "expect": "prometheus-grafana-otel-tracing",
+      "prompt": "a request is slow somewhere across eight services and we cannot tell which"
+    },
+    {
+      "id": "ho-otel-2",
+      "expect": "prometheus-grafana-otel-tracing",
+      "prompt": "our metrics bill exploded after someone added user id as a label"
+    },
+    {
+      "id": "ho-slo-1",
+      "expect": "sli-slo-error-budget-design",
+      "prompt": "we keep getting paged for things that do not matter"
+    },
+    {
+      "id": "ho-slo-2",
+      "expect": "sli-slo-error-budget-design",
+      "prompt": "how reliable should the payments API promise to be, and what do we do when we miss it"
+    },
+    {
+      "id": "ho-migrate-1",
+      "expect": "aws-cloud-migration-strategies",
+      "prompt": "our datacenter lease ends next year and we have 400 servers"
+    },
+    {
+      "id": "ho-migrate-2",
+      "expect": "aws-cloud-migration-strategies",
+      "prompt": "move a 5 TB oracle database to amazon with only an hour of downtime"
+    },
+    {
+      "id": "ho-eks-1",
+      "expect": "aws-eks-enterprise-patterns",
+      "prompt": "pods are stuck pending because the subnet ran out of addresses"
+    },
+    {
+      "id": "ho-eks-2",
+      "expect": "aws-eks-enterprise-patterns",
+      "prompt": "our cluster nodes are half empty and we pay for all of them, on amazon kubernetes"
+    },
+    {
+      "id": "ho-iam-1",
+      "expect": "aws-iam-zero-trust-policies",
+      "prompt": "half our engineers have full admin in production accounts"
+    },
+    {
+      "id": "ho-iam-2",
+      "expect": "aws-iam-zero-trust-policies",
+      "prompt": "stop anyone in the organization from turning off cloudtrail"
+    },
+    {
+      "id": "ho-ha-1",
+      "expect": "scalability-high-availability-patterns",
+      "prompt": "when one availability zone had problems our whole app went down"
+    },
+    {
+      "id": "ho-ha-2",
+      "expect": "scalability-high-availability-patterns",
+      "prompt": "a traffic spike on search took down checkout too"
+    },
+    {
+      "id": "ho-aks-1",
+      "expect": "azure-aks-enterprise-landing-zones",
+      "prompt": "our AKS pods read Key Vault with a client secret stored in the cluster"
+    },
+    {
+      "id": "ho-aks-2",
+      "expect": "azure-aks-enterprise-landing-zones",
+      "prompt": "what does a production-ready kubernetes cluster on azure look like for a bank"
+    },
+    {
+      "id": "ho-azure-1",
+      "expect": "azure-cloud-engineering-patterns",
+      "prompt": "our azure storage accounts are reachable from the public internet"
+    },
+    {
+      "id": "ho-azure-2",
+      "expect": "azure-cloud-engineering-patterns",
+      "prompt": "people keep creating azure resources in random regions with no tags"
+    },
+    {
+      "id": "ho-gcp-1",
+      "expect": "gcp-cloud-engineering-patterns",
+      "prompt": "lay out folders and projects for 30 teams on google cloud"
+    },
+    {
+      "id": "ho-gcp-2",
+      "expect": "gcp-cloud-engineering-patterns",
+      "prompt": "make sure analysts cannot copy bigquery data out to their own projects"
+    },
+    {
+      "id": "ho-gke-1",
+      "expect": "gcp-gke-autopilot-multi-tenant",
+      "prompt": "ten teams share one google kubernetes cluster and one team's pods ate everyone's capacity"
+    },
+    {
+      "id": "ho-gke-2",
+      "expect": "gcp-gke-autopilot-multi-tenant",
+      "prompt": "should we let google manage the nodes or run them ourselves"
+    },
+    {
+      "id": "ho-mesh-1",
+      "expect": "api-gateway-service-mesh",
+      "prompt": "services talk to each other in plain text inside the cluster"
+    },
+    {
+      "id": "ho-mesh-2",
+      "expect": "api-gateway-service-mesh",
+      "prompt": "requests fail with 503 after we turned on istio"
+    },
+    {
+      "id": "ho-microsvc-1",
+      "expect": "cloud-native-microservices-patterns",
+      "prompt": "every deploy drops a few hundred requests"
+    },
+    {
+      "id": "ho-microsvc-2",
+      "expect": "cloud-native-microservices-patterns",
+      "prompt": "kubernetes keeps killing our java app while it is still starting up"
+    },
+    {
+      "id": "ho-idp-1",
+      "expect": "internal-developer-portal-backstage",
+      "prompt": "starting a new service takes two weeks of tickets"
+    },
+    {
+      "id": "ho-idp-2",
+      "expect": "internal-developer-portal-backstage",
+      "prompt": "nobody knows who owns half our services"
+    },
+    {
+      "id": "ho-serverless-1",
+      "expect": "serverless-event-driven-architecture",
+      "prompt": "orders for the same customer get processed out of order"
+    },
+    {
+      "id": "ho-serverless-2",
+      "expect": "serverless-event-driven-architecture",
+      "prompt": "messages vanish when the consumer function crashes"
+    },
+    {
+      "id": "ho-finops-1",
+      "expect": "finops-framework-inform-optimize-operate",
+      "prompt": "Our AWS bill doubled last month and nobody knows which team did it"
+    },
+    {
+      "id": "ho-finops-2",
+      "expect": "finops-framework-inform-optimize-operate",
+      "prompt": "finance wants each product team to pay for its own share of the cloud"
+    },
+    {
+      "id": "ho-skill-1",
+      "expect": "write-a-skill",
+      "prompt": "my agent never picks the instructions file I wrote for it"
+    },
+    {
+      "id": "ho-skill-2",
+      "expect": "write-a-skill",
+      "prompt": "review this SKILL.md before I add it to our library"
+    },
+    { "id": "ho-none-1", "expect": null, "prompt": "hello write me a poem" },
+    { "id": "ho-none-2", "expect": null, "prompt": "what is the capital of australia" },
+    { "id": "ho-none-3", "expect": null, "prompt": "translate this paragraph into spanish" },
+    { "id": "ho-none-4", "expect": null, "prompt": "suggest a name for my cat" },
+    { "id": "ho-none-5", "expect": null, "prompt": "explain the plot of hamlet in two sentences" },
+    { "id": "ho-none-6", "expect": null, "prompt": "help me plan a birthday party for ten kids" },
+    { "id": "ho-none-7", "expect": null, "prompt": "fix the CSS so the button is centred" },
+    { "id": "ho-none-8", "expect": null, "prompt": "what is a good recipe for banana bread" },
+    { "id": "ho-none-9", "expect": null, "prompt": "write a cover letter for a marketing job" },
+    { "id": "ho-none-10", "expect": null, "prompt": "sort this list of numbers in python" }
+  ]
+}
