@@ -34,7 +34,8 @@ the anti-patterns that cause incidents.
   reference resolution, line budget, and eval completeness. Average score: **100/100**, all
   38 at POWERFUL tier.
 - **Progressive disclosure is enforced.** Generated context files carry an index, never full skill
-  bodies. Every `SKILL.md` is under 200 lines with depth pushed into `references/`.
+  bodies. Every `SKILL.md` is at most 200 lines. A few skills (`write-a-skill`,
+  `policy-as-code-opa-kyverno`) move extra depth into a `references/` folder; most fit in one file.
 - **One source of truth.** `skills/` is authoritative; every runtime target is generated and
   CI-verified as fresh.
 
@@ -230,7 +231,7 @@ cloud-platform-skills/
 ├── skills/<domain>/<skill-name>/     # SOURCE OF TRUTH
 │   ├── SKILL.md                      # < 200 lines, frontmatter + routing block + expert body
 │   ├── evals/evals.json              # 5 eval cases + must_cover anchors
-│   ├── references/                   # depth loaded on demand
+│   ├── references/                   # optional: depth loaded on demand
 │   ├── scripts/                      # stdlib-only Python CLI tools
 │   └── assets/                       # templates, fixtures, expected output
 ├── scripts/                          # validate · run-evals · compliance-check · sync-all · generate-docs

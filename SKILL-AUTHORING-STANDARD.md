@@ -170,6 +170,31 @@ dry-run first, confirmation, or a scoped target.
 **No real credentials — ever** **[gated: compliance point 2]**. Placeholders must be obviously fake
 (`AKIAIOSFODNN7EXAMPLE`, `${VAULT_TOKEN}`, `<account-id>`).
 
+### 4.1 Sources
+
+End the skill with a `## Sources` section: 2–5 links to official sources, and the date they were
+last checked. A reader can then check a claim, and an agent can open the link to look for newer
+advice.
+
+```markdown
+## Sources
+
+Last checked: 2026-12-18
+
+- [Karpenter: NodePools](https://karpenter.sh/docs/concepts/nodepools/) — v1 NodePool fields
+```
+
+An **official source** is published by whoever owns the thing the claim is about: the vendor's or
+project's own documentation, specification, release notes or API reference (`docs.aws.amazon.com`,
+`learn.microsoft.com`, `cloud.google.com`, `kubernetes.io`, `developer.hashicorp.com`, a project's
+own site), or the standards body for a standard (SLSA, OWASP, NIST, MITRE). Blog posts, tutorials,
+vendor marketing about a competitor, and AI-generated summaries are not official sources.
+
+When present, the section must have a `Last checked: YYYY-MM-DD` line and at least one `https`
+link **[gated]**. A skill without the section is listed as advisory by `validate-skills.py`; it
+does not fail `--strict` yet, because most skills predate the rule. Update the date whenever you
+re-check the links against the body.
+
 ---
 
 ## 5. Agent safety **[gated]**
