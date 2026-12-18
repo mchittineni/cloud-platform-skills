@@ -23,22 +23,22 @@
     {
       "name": "cloud-aws",
       "source": "./skills/cloud-aws",
-      "description": "AWS Cloud Architecture: 4 production-grade skills (aws-cloud-migration-strategies, aws-eks-enterprise-patterns, aws-iam-zero-trust-policies...)"
+      "description": "AWS Cloud Architecture: 5 production-grade skills (aws-cloud-migration-strategies, aws-eks-enterprise-patterns, aws-iam-zero-trust-policies...)"
     },
     {
       "name": "cloud-azure",
       "source": "./skills/cloud-azure",
-      "description": "Azure Cloud Architecture: 2 production-grade skills (azure-aks-enterprise-landing-zones, azure-cloud-engineering-patterns)"
+      "description": "Azure Cloud Architecture: 3 production-grade skills (azure-aks-enterprise-landing-zones, azure-cloud-engineering-patterns, azure-entra-identity-governance)"
     },
     {
       "name": "cloud-gcp",
       "source": "./skills/cloud-gcp",
-      "description": "GCP Cloud Architecture: 2 production-grade skills (gcp-cloud-engineering-patterns, gcp-gke-autopilot-multi-tenant)"
+      "description": "GCP Cloud Architecture: 3 production-grade skills (gcp-cloud-engineering-patterns, gcp-gke-autopilot-multi-tenant, gcp-iam-organization-guardrails)"
     },
     {
       "name": "platform-engineering",
       "source": "./skills/platform-engineering",
-      "description": "Platform Engineering: 4 production-grade skills (api-gateway-service-mesh, cloud-native-microservices-patterns, internal-developer-portal-backstage...)"
+      "description": "Platform Engineering: 5 production-grade skills (api-gateway-service-mesh, cloud-native-microservices-patterns, internal-developer-portal-backstage...)"
     },
     {
       "name": "finops-cloud-economics",

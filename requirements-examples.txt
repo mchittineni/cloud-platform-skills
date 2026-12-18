@@ -1,0 +1,3 @@
+# YAML parser for scripts/check-examples.py. Optional locally (YAML blocks are skipped with a
+# notice without it); CI installs this pin and runs the check with --require-yaml.
+PyYAML==6.0.3

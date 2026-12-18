@@ -144,6 +144,17 @@ GOOD  `terminationGracePeriodSeconds` must exceed preStop + drain deadline — o
 **[gated by markdownlint MD040]**, and must be runnable as written — no `<your-value-here>` inside
 otherwise-valid YAML unless it is obviously a placeholder.
 
+JSON, YAML, Bash and Python blocks must parse **[gated: `scripts/check-examples.py`]**, and no block
+may use an API version that upstream has removed (the deny list lives in that script). A block that
+is incomplete on purpose (a Helm template, a snippet with `<placeholders>`) is marked on the line
+directly above its opening fence:
+
+```markdown
+<!-- example: fragment -->
+```
+
+The mark skips the syntax check only; a removed API version still fails.
+
 **Annotate the risky line, not every line.**
 
 ```yaml
@@ -158,6 +169,31 @@ dry-run first, confirmation, or a scoped target.
 
 **No real credentials — ever** **[gated: compliance point 2]**. Placeholders must be obviously fake
 (`AKIAIOSFODNN7EXAMPLE`, `${VAULT_TOKEN}`, `<account-id>`).
+
+### 4.1 Sources
+
+End the skill with a `## Sources` section: 2–5 links to official sources, and the date they were
+last checked. A reader can then check a claim, and an agent can open the link to look for newer
+advice.
+
+```markdown
+## Sources
+
+Last checked: 2026-12-18
+
+- [Karpenter: NodePools](https://karpenter.sh/docs/concepts/nodepools/) — v1 NodePool fields
+```
+
+An **official source** is published by whoever owns the thing the claim is about: the vendor's or
+project's own documentation, specification, release notes or API reference (`docs.aws.amazon.com`,
+`learn.microsoft.com`, `cloud.google.com`, `kubernetes.io`, `developer.hashicorp.com`, a project's
+own site), or the standards body for a standard (SLSA, OWASP, NIST, MITRE). Blog posts, tutorials,
+vendor marketing about a competitor, and AI-generated summaries are not official sources.
+
+When present, the section must have a `Last checked: YYYY-MM-DD` line and at least one `https`
+link **[gated]**. A skill without the section is listed as advisory by `validate-skills.py`; it
+does not fail `--strict` yet, because most skills predate the rule. Update the date whenever you
+re-check the links against the body.
 
 ---
 
@@ -214,6 +250,13 @@ Every skill ships `evals/evals.json` conforming to [`templates/eval-schema.json`
 | `assertions` | behavioural statements about a correct answer; must discriminate against a no-skill baseline |
 | `must_cover` | literal technical anchors (API fields, tool names, named patterns) the body must contain |
 
+**Write prompts in a user's words, not the description's.** A prompt that reuses the description's
+phrases tests string matching, not routing: the offline gate is a tf-idf word-overlap check, so it
+cannot tell the difference. `run-evals.py` reports how many of each prompt's words already appear
+in the description. Also add two prompts per skill to [`evals/held-out.json`](evals/held-out.json),
+written before you look at the description again. That file is scored separately and never gates
+CI; it is the honest number for how well plain wording routes.
+
 **Choosing `must_cover` anchors.** Pick the terms that make the answer _correct_, not the terms that
 make it _sound_ correct: `MessageGroupId` and `redrive`, not "reliability" and "best practices".
 Anchors are substring-matched against the body, so a missing anchor is an unambiguous content gap.
@@ -269,6 +312,7 @@ make check
 | Routing quality, content coverage | `scripts/run-evals.py --min-pass-rate 95` |
 | Agent safety, secrets, description accuracy, assets | `scripts/compliance-check.py` |
 | Index tables agree with the frontmatter they describe | `scripts/validate-skills.py --check-sync` |
+| Code blocks parse; no removed API versions | `scripts/check-examples.py` (`--require-yaml` in CI) |
 | Markdown structure, JSON/YAML formatting, Python lint | `make lint` (markdownlint-cli2 + prettier + ruff) — **blocking in CI** |
 
 A rule that is not gated is a rule that erodes. If you add a rule to this document, add the check —

@@ -21,6 +21,7 @@ compatible_runtimes: [antigravity, claude, codex, cursor]
 - Hub-spoke networking and platform services -> `azure-cloud-engineering-patterns`
 - Chart authoring -> `helm-kubernetes-deployment`
 - Multi-cluster reconciliation -> `gitops-multi-cluster-argo-flux`
+- Entra roles, PIM and Conditional Access for cluster admins -> `azure-entra-identity-governance`
 
 ## 1. Enterprise Terraform AKS Landing Zone Configuration
 
@@ -139,3 +140,11 @@ The federated subject pins the identity to one namespace **and** one ServiceAcco
 control that stops any other pod in the cluster from requesting the same token. Use the Key
 Vault CSI driver when the application must read files rather than call the SDK; avoid the
 deprecated pod-managed identity (aad-pod-identity) in new clusters.
+
+## Sources
+
+Last checked: 2026-12-18
+
+- [AKS baseline architecture](https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/containers/aks/baseline-aks) — the enterprise baseline this skill follows
+- [Microsoft Entra Workload ID with AKS](https://learn.microsoft.com/en-us/azure/aks/workload-identity-overview) — keyless pod access to Key Vault and Azure services
+- [Supported Kubernetes versions in AKS](https://learn.microsoft.com/en-us/azure/aks/supported-kubernetes-versions) — which versions are still in support

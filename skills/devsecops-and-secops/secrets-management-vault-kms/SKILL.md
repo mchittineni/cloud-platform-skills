@@ -24,7 +24,7 @@ compatible_runtimes: [antigravity, claude, codex, cursor]
 ## 1. External Secrets Operator (ESO) Pattern in Kubernetes
 
 ```yaml
-apiVersion: external-secrets.io/v1beta1
+apiVersion: external-secrets.io/v1
 kind: SecretStore
 metadata:
   name: vault-backend
@@ -40,7 +40,7 @@ spec:
           mountPath: "kubernetes"
           role: "payment-service-role"
 ---
-apiVersion: external-secrets.io/v1beta1
+apiVersion: external-secrets.io/v1
 kind: ExternalSecret
 metadata:
   name: payment-db-credentials
@@ -84,24 +84,32 @@ platform's attested identity, never a bootstrap token in an image:
 | GKE | Workload Identity | KSA→GSA binding |
 | CI (GitHub/GitLab) | OIDC job token | Role trust conditioned on repo + ref + environment |
 
-```yaml
-# Vault Kubernetes auth role — identity is the namespace + service account, not a token
-path "auth/kubernetes/role/payments" {
-  bound_service_account_names      = ["payments"]
-  bound_service_account_namespaces = ["prod-payments"]
-  token_ttl                        = "20m"      # short TTL is the point
-  token_policies                   = ["payments-read"]
-}
+```bash
+# Vault Kubernetes auth role — identity is the namespace + service account, not a token.
+# This is an auth role (vault write), not an HCL policy: the policy it grants is payments-read.
+vault write auth/kubernetes/role/payments \
+  bound_service_account_names=payments \
+  bound_service_account_namespaces=prod-payments \
+  token_policies=payments-read \
+  token_ttl=20m   # short TTL is the point
 ```
 
 **Revocation is the control that matters under compromise.** Design for it before the incident:
 
 ```bash
 vault lease revoke -prefix database/creds/payments   # kill every dynamic credential at once
-vault token revoke -accessor <accessor>              # kill one workload's session
+vault token revoke -accessor "$ACCESSOR"             # kill one workload's session
 aws iam update-access-key --status Inactive --access-key-id AKIA...   # static key: disable, then delete
 ```
 
 Rotate on a schedule **and** on every role change or team departure; a rotation procedure that
 has never been executed under time pressure is not yet a control. Static secrets that cannot be
 made dynamic get a documented owner, a maximum age, and an alert when that age is exceeded.
+
+## Sources
+
+Last checked: 2026-12-18
+
+- [Vault Kubernetes auth method](https://developer.hashicorp.com/vault/docs/auth/kubernetes) — `vault write auth/kubernetes/role/...` and service account binding
+- [Vault database secrets engine](https://developer.hashicorp.com/vault/docs/secrets/databases) — dynamic credentials and lease revocation
+- [External Secrets Operator: HashiCorp Vault provider](https://external-secrets.io/latest/provider/hashicorp-vault/) — `SecretStore` and `ExternalSecret` on `external-secrets.io/v1`

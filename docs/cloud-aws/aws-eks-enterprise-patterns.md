@@ -25,7 +25,7 @@
 ## 1. Karpenter NodePool & EC2NodeClass Specification
 
 ```yaml
-apiVersion: karpenter.sh/v1beta1
+apiVersion: karpenter.sh/v1
 kind: NodePool
 metadata:
   name: general-compute
@@ -43,20 +43,24 @@ spec:
           operator: Gt
           values: ["5"]
       nodeClassRef:
+        group: karpenter.k8s.aws # v1 requires group + kind, not just name
+        kind: EC2NodeClass
         name: default-ec2-class
+      expireAfter: 720h # 30-day node recycling; moved under template.spec in v1
   limits:
     cpu: "500"
     memory: 1000Gi
   disruption:
-    consolidationPolicy: WhenUnderutilized
-    expireAfter: 720h # 30 days node recycling
+    consolidationPolicy: WhenEmptyOrUnderutilized
+    consolidateAfter: 1m
 ---
-apiVersion: karpenter.k8s.aws/v1beta1
+apiVersion: karpenter.k8s.aws/v1
 kind: EC2NodeClass
 metadata:
   name: default-ec2-class
 spec:
-  amiFamily: AL2023
+  amiSelectorTerms:
+    - alias: al2023@latest # pin a tested version (al2023@vYYYYMMDD) in production
   role: "KarpenterNodeRole-Production"
   subnetSelectorTerms:
     - tags:
@@ -73,3 +77,13 @@ spec:
 - **EKS Pod Identity / IRSA**: Never attach IAM policies directly to EC2 Worker Node IAM roles; use IAM Roles for Service Accounts (IRSA) or AWS EKS Pod Identity.
 - **VPC CNI Prefix Delegation**: Enable `ENABLE_PREFIX_DELEGATION=true` to allow large pod densities per node without exhausting VPC subnets.
 - **Control Plane Logging**: Send API, Audit, and Authenticator logs to Amazon CloudWatch with 30-day retention policies.
+
+## Sources
+
+Last checked: 2026-12-18
+
+- [Amazon EKS Best Practices Guide](https://docs.aws.amazon.com/eks/latest/best-practices/introduction.html) — hardening, networking and scaling guidance
+- [Assign more IP addresses to Amazon EKS nodes with prefixes](https://docs.aws.amazon.com/eks/latest/userguide/cni-increase-ip-addresses.html) — VPC CNI prefix delegation
+- [Learn how EKS Pod Identity grants pods access to AWS services](https://docs.aws.amazon.com/eks/latest/userguide/pod-identities.html) — Pod Identity versus IRSA
+- [Karpenter: NodePools](https://karpenter.sh/docs/concepts/nodepools/) — `karpenter.sh/v1` NodePool fields, disruption and `expireAfter`
+- [Karpenter: NodeClasses](https://karpenter.sh/docs/concepts/nodeclasses/) — `EC2NodeClass` and `amiSelectorTerms` aliases

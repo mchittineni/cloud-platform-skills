@@ -1,0 +1,80 @@
+{
+  "$schema": "../../../../templates/eval-schema.json",
+  "skill": "gcp-iam-organization-guardrails",
+  "version": "1.0.0",
+  "must_cover": [
+    "deny policy",
+    "iam.disableServiceAccountKeyCreation",
+    "iam.managed.allowedPolicyMembers",
+    "exception_principals",
+    "roles/iam.serviceAccountTokenCreator",
+    "google.iam.policy.Recommender"
+  ],
+  "cases": [
+    {
+      "id": "gcp-iam-organization-guardrails-t1",
+      "prompt": "A contractor downloaded a JSON key for our deploy service account. How do I stop anyone in any of our Google Cloud projects from creating those keys again, and what should people use instead?",
+      "should_trigger": true,
+      "files": [],
+      "assertions": [
+        "Enforces iam.disableServiceAccountKeyCreation (or the managed variant) at the organization node with google_org_policy_policy",
+        "Replaces keys with service account impersonation via roles/iam.serviceAccountTokenCreator bound on the individual service account",
+        "Warns against granting serviceAccountUser or Token Creator at project level because it covers every service account"
+      ]
+    },
+    {
+      "id": "gcp-iam-organization-guardrails-t2",
+      "prompt": "Even project owners shouldn't be able to delete production GCP projects or edit custom roles, only the security team. How do I enforce that no matter what roles people have been given?",
+      "should_trigger": true,
+      "files": [],
+      "assertions": [
+        "Uses an IAM deny policy with denied_principals principalSet://goog/public:all and the security group in exception_principals",
+        "Writes denied permissions in the service.googleapis.com/resource.verb form and notes only supported permissions can be denied",
+        "Scopes the production rule with a denial_condition using resource.matchTag and restricts roles/iam.denyAdmin"
+      ]
+    },
+    {
+      "id": "gcp-iam-organization-guardrails-t3",
+      "prompt": "We keep finding personal gmail.com accounts with roles on our Google Cloud projects. How do I allow only identities from our own Workspace domain?",
+      "should_trigger": true,
+      "files": [],
+      "assertions": [
+        "Applies domain-restricted sharing with iam.managed.allowedPolicyMembers or the legacy iam.allowedPolicyMemberDomains constraint",
+        "Rolls the constraint out with dry_run_spec before enforcing it",
+        "Warns that the constraint can block the automatic Owner and Folder Admin grants made at project and folder creation"
+      ]
+    },
+    {
+      "id": "gcp-iam-organization-guardrails-t4",
+      "prompt": "Our on-call engineers hold permanent Owner on prod GCP projects. How do we move them to time-limited, approved access and trim the roles nobody actually uses?",
+      "should_trigger": true,
+      "files": [],
+      "assertions": [
+        "Uses Privileged Access Manager entitlements and gcloud pam grants create for just-in-time elevation",
+        "Notes IAM Conditions cannot be attached to basic roles such as Owner and Editor",
+        "Lists role recommendations with google.iam.policy.Recommender and applies them through the Terraform that owns the bindings"
+      ]
+    },
+    {
+      "id": "gcp-iam-organization-guardrails-n1",
+      "prompt": "Lay out the folder structure and Shared VPC host projects for our new Google Cloud organization",
+      "should_trigger": false,
+      "files": [],
+      "assertions": []
+    },
+    {
+      "id": "gcp-iam-organization-guardrails-n2",
+      "prompt": "How should we keep tenant namespaces apart on one shared GKE Autopilot cluster?",
+      "should_trigger": false,
+      "files": [],
+      "assertions": []
+    },
+    {
+      "id": "gcp-iam-organization-guardrails-n3",
+      "prompt": "Write an SCP that stops anyone in our AWS member accounts from disabling CloudTrail",
+      "should_trigger": false,
+      "files": [],
+      "assertions": []
+    }
+  ]
+}

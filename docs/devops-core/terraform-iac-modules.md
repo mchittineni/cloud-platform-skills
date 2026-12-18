@@ -94,3 +94,11 @@ terraform {
 Migration is mechanical (`tofu init` against existing state), but pick one binary per repository
 and pin it in CI — running `terraform` locally and `tofu` in the pipeline against shared state
 invites provider-schema drift. Never mix the two against the same state file concurrently.
+
+## Sources
+
+Last checked: 2026-12-18
+
+- [Terraform modules](https://developer.hashicorp.com/terraform/language/modules) — module structure and composition
+- [Backend type: s3](https://developer.hashicorp.com/terraform/language/backend/s3) — S3 backend, encryption and state locking options
+- [State locking](https://developer.hashicorp.com/terraform/language/state/locking) — why concurrent writes must be locked

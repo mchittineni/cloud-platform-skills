@@ -30,7 +30,10 @@
     "AGENTS.md",
     "CLAUDE.md",
     ".agents/rules/**",
-    ".github/copilot-instructions.md"
+    ".github/copilot-instructions.md",
+    // claude plugin eval cases: frontmatter plus a prompt or grader rubric, not documents.
+    "evals/model/**/prompt.md",
+    "evals/model/**/graders/**"
   ],
 
   "config": {

@@ -21,6 +21,7 @@
 - AKS-specific cluster design -> `azure-aks-enterprise-landing-zones`
 - Cross-cloud posture auditing -> `cloud-security-posture-cspm-cis`
 - Cost governance -> `finops-framework-inform-optimize-operate`
+- Entra roles, PIM, Conditional Access and managed identities -> `azure-entra-identity-governance`
 
 ## 1. Hub-and-Spoke with Azure Private Endpoints & Virtual WAN
 

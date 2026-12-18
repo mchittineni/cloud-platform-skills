@@ -53,6 +53,14 @@ jobs:
       - name: Generated documentation is up to date
         run: python3 scripts/generate-docs.py --check
 
+      - name: Unit tests for the gate scripts
+        run: python3 -m unittest discover -s scripts -p 'test_*.py'
+
+      - name: Code examples parse (JSON, YAML, Bash, Python) and use no removed API versions
+        run: |
+          python3 -m pip install --quiet -r requirements-examples.txt
+          python3 scripts/check-examples.py --require-yaml
+
       - name: Bundled scripts compile
         run: |
           python3 -m compileall -q scripts
@@ -107,3 +115,104 @@ jobs:
           cache: npm
       - name: Markdown, JSON/YAML and Python lint
         run: make lint
+
+  install:
+    name: Install one skill into an empty project
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      # The third-party installer documented in INSTALLATION.md; keep this in step with the docs.
+      SKILLS_CLI_VERSION: "1.11.0"
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+
+      - name: Installer finds every skill and installs one for Codex, Cursor and Claude Code
+        run: |
+          set -euo pipefail
+          expected="$(find skills -name SKILL.md | wc -l | tr -d ' ')"
+          project="$(mktemp -d)"
+          cd "$project"
+          git init -q
+          strip() { sed 's/\x1b\[[0-9;]*[A-Za-z]//g'; }
+
+          npx --yes "skills@${SKILLS_CLI_VERSION}" add "$GITHUB_WORKSPACE" --list 2>&1 | strip | tee list.txt
+          found="$(sed -n 's/.*Found \([0-9][0-9]*\) skills\{0,1\}.*/\1/p' list.txt | head -n1)"
+          if [ "${found:-0}" -lt "$expected" ]; then
+            echo "::error::installer found ${found:-0} skills, skills/ contains ${expected}"
+            exit 1
+          fi
+
+          npx --yes "skills@${SKILLS_CLI_VERSION}" add "$GITHUB_WORKSPACE" \
+            --skill terraform-iac-modules --agent codex cursor claude-code -y 2>&1 | strip
+          for dir in .agents/skills .claude/skills; do
+            test -f "$dir/terraform-iac-modules/SKILL.md" \
+              || { echo "::error::$dir/terraform-iac-modules/SKILL.md was not installed"; exit 1; }
+          done
+          echo "installer found ${found} of ${expected} skills; terraform-iac-modules installed"
+
+  release-assets:
+    name: Release assets build and validate as plugins
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      # Pinned so a CLI release cannot change what "valid" means between two runs of the same commit.
+      CLAUDE_CODE_VERSION: "2.1.352"
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+
+      - name: Set up Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+
+      - name: Build reproducible assets and check their checksums
+        run: |
+          set -euo pipefail
+          version="$(python3 scripts/next-version.py --current)"
+          python3 scripts/build-release-assets.py --version "$version" --out dist --verify
+          (cd dist && sha256sum --check SHA256SUMS)
+
+      - name: Unpack each plugin zip and run claude plugin validate
+        run: |
+          set -euo pipefail
+          known_23=0
+          for zip in dist/*.zip; do
+            dir="$(mktemp -d)"
+            unzip -q "$zip" -d "$dir"
+            plugin="$(find "$dir" -mindepth 1 -maxdepth 1 -type d)"
+            if out="$(npx --yes "@anthropic-ai/claude-code@${CLAUDE_CODE_VERSION}" plugin validate "$plugin" 2>&1)"; then
+              echo "ok: $(basename "$zip")"
+              continue
+            fi
+            echo "$out"
+            # Issue #23: every manifest still has "author" as a string. Until it is fixed that one
+            # error is reported as a warning; any other validation error fails the job.
+            # Only the validation section counts: the "Plugin directory checks" that newer CLIs print
+            # after it (README, icon) are advisory and do not change the result.
+            errors="$(printf '%s\n' "$out" | sed '/Plugin directory checks/,$d' | grep -E '^ *❯ ' || true)"
+            if [ -n "$errors" ] && ! printf '%s\n' "$errors" | grep -qv 'author: Invalid input: expected object, received string'; then
+              known_23=$((known_23 + 1))
+              continue
+            fi
+            echo "::error::$(basename "$zip") failed claude plugin validate"
+            exit 1
+          done
+          if [ "$known_23" -gt 0 ]; then
+            echo "::warning::${known_23} plugin(s) fail validation only on the string 'author' field (issue #23)"
+          fi

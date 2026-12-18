@@ -1,0 +1,73 @@
+{
+  "$schema": "../../../../templates/eval-schema.json",
+  "skill": "azure-entra-identity-governance",
+  "version": "1.0.0",
+  "must_cover": [
+    "Privileged Identity Management",
+    "azurerm_pim_eligible_role_assignment",
+    "azurerm_role_management_policy",
+    "Conditional Access",
+    "api://AzureADTokenExchange",
+    "access review"
+  ],
+  "cases": [
+    {
+      "id": "azure-entra-identity-governance-t1",
+      "prompt": "Half our platform engineers are permanent Owner on the production subscriptions. How do we switch them to just-in-time elevation that a manager has to approve?",
+      "should_trigger": true,
+      "files": [],
+      "assertions": [
+        "Converts standing Owner/Contributor into PIM eligible assignments granted to a group at management group or subscription scope",
+        "Configures the role management policy with approval, MFA or justification on activation and a short maximum activation duration",
+        "Keeps emergency access accounts as permanent active and limits subscription owners rather than making every assignment eligible"
+      ]
+    },
+    {
+      "id": "azure-entra-identity-governance-t2",
+      "prompt": "Our GitHub Actions deploy to Azure with a service principal secret saved in the repo settings. How do we get rid of that secret entirely?",
+      "should_trigger": true,
+      "files": [],
+      "assertions": [
+        "Replaces the client secret with workload identity federation on a user-assigned managed identity or app registration",
+        "Sets issuer to the GitHub OIDC issuer, audience api://AzureADTokenExchange, and an exact subject pinned to an environment or branch",
+        "Grants the identity a narrowly scoped role assignment and requires id-token: write in the workflow"
+      ]
+    },
+    {
+      "id": "azure-entra-identity-governance-t3",
+      "prompt": "We want every user in the tenant forced onto MFA and old IMAP/POP mail clients blocked, but I'm scared of locking every admin out. What's the safe rollout?",
+      "should_trigger": true,
+      "files": [],
+      "assertions": [
+        "Builds Conditional Access policies requiring MFA and blocking the exchangeActiveSync and other legacy client app types",
+        "Excludes a dedicated emergency access (break-glass) group from every blocking or restricting policy",
+        "Starts policies in report-only mode and reviews sign-in impact before enforcing"
+      ]
+    },
+    {
+      "id": "azure-entra-identity-governance-t4",
+      "prompt": "Auditors want proof every quarter that the people in our privileged Azure admin groups still need that access. How do we automate the recertification?",
+      "should_trigger": true,
+      "files": [],
+      "assertions": [
+        "Creates recurring Entra access reviews on the groups that hold privileged or PIM-eligible roles",
+        "Sets a default decision of Deny with auto-apply so unanswered reviews remove access",
+        "Assigns reviewers such as group owners and requires justification on approval"
+      ]
+    },
+    {
+      "id": "azure-entra-identity-governance-n1",
+      "prompt": "Our AKS pods need to read secrets from Key Vault without us storing any credential in the cluster. How should we wire that up?",
+      "should_trigger": false,
+      "files": [],
+      "assertions": []
+    },
+    {
+      "id": "azure-entra-identity-governance-n2",
+      "prompt": "How do we force a cost-center tag and allowed regions on every resource across all our Azure subscriptions?",
+      "should_trigger": false,
+      "files": [],
+      "assertions": []
+    }
+  ]
+}

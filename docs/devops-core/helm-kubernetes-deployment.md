@@ -41,6 +41,8 @@ chart/
 
 ## 2. Hardened Deployment Manifest Template (`deployment.yaml`)
 
+<!-- example: fragment -->
+
 ```yaml
 apiVersion: apps/v1
 kind: Deployment

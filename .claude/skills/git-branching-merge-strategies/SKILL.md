@@ -51,6 +51,8 @@ git rebase -i HEAD~4
 
 ### Safe Conflict Resolution
 
+<!-- example: fragment -->
+
 ```bash
 # In case of conflicts during rebase:
 git status # identify conflicting files
@@ -65,6 +67,8 @@ git rebase --abort
 ---
 
 ## 3. Emergency Git Operations Runbook
+
+<!-- example: fragment -->
 
 ```bash
 # 1. Temporarily stash uncommitted changes with untracked files

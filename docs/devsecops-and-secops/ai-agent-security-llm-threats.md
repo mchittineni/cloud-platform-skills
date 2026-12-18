@@ -25,6 +25,7 @@
 - Enforcing cluster-level guardrails on the workload -> `policy-as-code-opa-kyverno`
 - Handling a confirmed compromise or leaked credential -> `secops-incident-triage-forensics`
 - Scoping the IAM role the agent assumes -> `aws-iam-zero-trust-policies`
+- Hosting, scaling and costing the model itself on GPUs -> `llm-inference-platform-kubernetes`
 
 ## 1. The threat model is inverted: instructions are the attack surface
 
@@ -173,3 +174,11 @@ worth copying into any pipeline that ingests third-party agent content.
 - **Let an agent approve its own irreversible actions**, including its own confirmation prompts.
 - **Treat an AI incident as a separate discipline.** Route it through the same on-call, severity, and
   post-mortem process as any other production security event.
+
+## Sources
+
+Last checked: 2026-12-18
+
+- [OWASP Top 10 for LLM Applications](https://genai.owasp.org/llm-top-10/) — prompt injection, excessive agency and the other risk categories
+- [MITRE ATLAS](https://atlas.mitre.org/) — adversary techniques against AI systems
+- [NIST AI Risk Management Framework](https://www.nist.gov/itl/ai-risk-management-framework) — governance for AI features

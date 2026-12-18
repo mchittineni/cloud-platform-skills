@@ -1,7 +1,7 @@
 # Cloud & Platform Engineering Skills (`cloud-platform-skills`)
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Skills](https://img.shields.io/badge/Skills-43-blue.svg)](#skill-index)
+[![Skills](https://img.shields.io/badge/Skills-47-blue.svg)](#skill-index)
 [![Quality tier](https://img.shields.io/badge/Quality-POWERFUL%20100%2F100-brightgreen.svg)](#quality-gates)
 [![Eval pass rate](https://img.shields.io/badge/Routing%20evals-100%25%20(2%20documented%20residuals)-brightgreen.svg)](#quality-gates)
 [![Runtimes](https://img.shields.io/badge/Runtimes-Claude%20%7C%20Antigravity%20%7C%20Codex%20%7C%20Cursor%20%7C%20Copilot-purple.svg)](#use-it-in-your-agent)
@@ -11,7 +11,7 @@
 [![Buy me a coffee](https://img.shields.io/badge/Buy%20me%20a%20coffee-FFDD00?style=for-the-badge&logo=buymeacoffee&logoColor=000000)](https://buymeacoffee.com/mchittineni)
 [![GitHub Sponsors](https://img.shields.io/badge/Sponsor-24292F?style=for-the-badge&logo=githubsponsors&logoColor=EA4AAA)](https://github.com/sponsors/mchittineni)
 
-43 production-grade, evaluated engineering skills for **Cloud, Platform, SRE, Security and
+47 production-grade, evaluated engineering skills for **Cloud, Platform, SRE, Security and
 FinOps** work — portable across every major AI coding agent, and usable by humans as runbooks,
 ADRs and SOPs.
 
@@ -21,17 +21,21 @@ the anti-patterns that cause incidents.
 
 ## Why this library is different
 
-- **Every skill is evaluated, not just written.** 190 eval cases (3 should-trigger + 2
-  should-not-trigger per skill) are scored by an offline harness that reproduces what an agent
-  actually does when picking a skill. Routing pass rate: **100%**, with two near-ties between
-  sibling security skills recorded as justified residuals in the eval files themselves rather than
-  papered over by keyword-stuffing a description.
+- **Every skill is evaluated, not just written.** 240 eval cases (at least 3 should-trigger and
+  2 should-not-trigger per skill) gate CI through an offline harness. It is a quick check of word
+  overlap between a prompt and each skill's description, not a model of how an agent picks a skill:
+  gated routing is **100%**, with two near-ties between sibling security skills recorded as
+  justified residuals. A separate set of held-out prompts in plain user words
+  ([`evals/held-out.json`](evals/held-out.json)) is reported beside it and never gates; that is the
+  honest number for routing on wording the descriptions were not written for. Model-graded runs
+  live in [`evals/model/`](evals/model/).
 - **Every skill is compliance-gated.** A deterministic 8-point inspection covers destructive
   commands, credential leaks, description accuracy, stdlib-only scripts, frontmatter validity,
   reference resolution, line budget, and eval completeness. Average score: **100/100**, all
-  38 at POWERFUL tier.
+  47 at POWERFUL tier.
 - **Progressive disclosure is enforced.** Generated context files carry an index, never full skill
-  bodies. Every `SKILL.md` is under 200 lines with depth pushed into `references/`.
+  bodies. Every `SKILL.md` is at most 200 lines. A few skills (`write-a-skill`,
+  `policy-as-code-opa-kyverno`) move extra depth into a `references/` folder; most fit in one file.
 - **One source of truth.** `skills/` is authoritative; every runtime target is generated and
   CI-verified as fresh.
 
@@ -41,12 +45,13 @@ the anti-patterns that cause incidents.
 | --- | --- | --- |
 | **Claude Code / Desktop** | `.claude/skills/<name>/SKILL.md`, auto-discovered | Clone the repo, or `/plugin marketplace add mchittineni/cloud-platform-skills` then `/plugin install <domain>` |
 | **Google Antigravity / Gemini CLI** | `.agents/skills/`, `.agents/rules/GEMINI.md` | `bash scripts/gemini-install.sh --global` |
-| **OpenAI Codex CLI** | `AGENTS.md` routing table | Clone the repo; Codex reads `AGENTS.md` automatically |
-| **Cursor** | `.cursor/rules/00-index.mdc` (always applied) + `.cursor/rules/skills/*.mdc` (fetched on request) | Clone the repo |
-| **GitHub Copilot** | `.github/copilot-instructions.md` | Clone the repo |
+| **OpenAI Codex CLI** | `SKILL.md` folders in `.agents/skills/`; `AGENTS.md` routing table | In your own repo: `npx skills@1.11.0 add mchittineni/cloud-platform-skills --skill <name> --agent codex`; or clone this repo |
+| **Cursor** | `SKILL.md` folders in `.agents/skills/` or `.cursor/skills/`; `.cursor/rules/` in this repo | In your own repo: `npx skills@1.11.0 add mchittineni/cloud-platform-skills --skill <name> --agent cursor`; or clone this repo |
+| **GitHub Copilot** | `SKILL.md` folders in `.github/skills/`, `.claude/skills/` or `.agents/skills/`; `.github/copilot-instructions.md` | In your own repo: copy the skill folder (see [INSTALLATION.md](INSTALLATION.md#use-the-skills-in-your-own-project)); or clone this repo |
 | **OpenClaw / Amp / Jules** | `AGENTS.md` + YAML frontmatter triggers | Clone the repo |
 
-Full per-runtime steps, verification prompts and uninstall instructions are in
+Full per-runtime steps, a manual copy command for people without Node, release downloads with
+checksums and attestations, verification prompts and uninstall instructions are in
 [INSTALLATION.md](INSTALLATION.md). Regenerate every target after editing a skill:
 
 ```bash
@@ -83,7 +88,7 @@ entries. It runs without Claude Code and does not verify marketplace installatio
 | [`database-devops-lifecycle`](skills/devops-core/database-devops-lifecycle/SKILL.md) | senior | Use when adding, renaming or dropping a column on a large Postgres or MySQL table without downtime, running migrations from a deploy pipeline, or diagnosing read replicas lagging behind the primary and serving stale data. |
 | [`devops-metrics-dora-kpis`](skills/devops-core/devops-metrics-dora-kpis/SKILL.md) | senior | Use when measuring delivery performance, building an engineering-metrics dashboard, or diagnosing why throughput or stability is poor. |
 | [`docker-containerization-basics`](skills/devops-core/junior-foundation/docker-containerization-basics/SKILL.md) | junior | Use when writing or reviewing a Dockerfile, shrinking image size, fixing slow builds, or hardening containers before they reach a registry. |
-| [`enterprise-iac-governance-terragrunt`](skills/devops-core/senior-staff-architect/enterprise-iac-governance-terragrunt/SKILL.md) | staff | Use when Terraform has been copy-pasted across many accounts or environments, or when non-compliant resources such as unencrypted or untagged S3 buckets must be blocked in CI before apply rather than found afterwards. |
+| [`enterprise-iac-governance-terragrunt`](skills/devops-core/senior-staff-architect/enterprise-iac-governance-terragrunt/SKILL.md) | staff | Use when Terraform has been copy-pasted across many accounts or environments, or when non-compliant resources such as S3 buckets that are not encrypted or tagged must be blocked in CI before apply rather than found afterwards. |
 | [`git-branching-merge-strategies`](skills/devops-core/junior-foundation/git-branching-merge-strategies/SKILL.md) | junior | Use when choosing a branching model, defining merge/rebase rules for a team, resolving conflicts, or recovering from a bad commit, push, or revert. |
 | [`gitops-multi-cluster-argo-flux`](skills/devops-core/senior-staff-architect/gitops-multi-cluster-argo-flux/SKILL.md) | senior | Use when managing many clusters or environments declaratively, deciding how to structure repositories, branches and overlays to promote a release from staging to production, or debugging an Application stuck OutOfSync. |
 | [`helm-kubernetes-deployment`](skills/devops-core/mid-level-automation/helm-kubernetes-deployment/SKILL.md) | mid | Use when authoring or reviewing a Helm chart, templating Kubernetes manifests, or debugging a failed or stuck Helm release. |
@@ -117,36 +122,54 @@ entries. It runs without Claude Code and does not verify marketplace installatio
 | [`prometheus-grafana-otel-tracing`](skills/sre-slo-sla-observability/prometheus-grafana-otel-tracing/SKILL.md) | senior | Use when instrumenting services so a latency spike can be followed to the exact trace and log line, building the metrics-logs-traces stack, or fixing missing telemetry and cardinality blowups. |
 | [`sli-slo-error-budget-design`](skills/sre-slo-sla-observability/sli-slo-error-budget-design/SKILL.md) | senior | Use when defining reliability targets or an SLO target for a user-facing API or service, replacing noisy threshold alerts with burn-rate alerts, or governing releases against a spent budget. |
 
-### AWS Cloud Architecture (4)
+### AWS Cloud Architecture (5)
 
 | Skill | Level | Load when |
 | --- | --- | --- |
 | [`aws-cloud-migration-strategies`](skills/cloud-aws/aws-cloud-migration-strategies/SKILL.md) | senior | Use when planning a datacenter exit or lease expiry, deciding whether a legacy monolith should be rehosted or refactored, or moving a large Oracle, SQL Server or Postgres database with minimal downtime. |
 | [`aws-eks-enterprise-patterns`](skills/cloud-aws/aws-eks-enterprise-patterns/SKILL.md) | senior | Use when designing, scaling, hardening, or upgrading an EKS cluster, or fixing pod IP exhaustion and node-scaling problems. |
 | [`aws-iam-zero-trust-policies`](skills/cloud-aws/aws-iam-zero-trust-policies/SKILL.md) | senior | Use when writing or reviewing an SCP or IAM policy, scoping down a role that has AdministratorAccess, or designing multi-account guardrails and federated access. |
+| [`aws-landing-zone-networking`](skills/cloud-aws/aws-landing-zone-networking/SKILL.md) | staff | Use when an AWS estate has sprawled into dozens of unmanaged member account IDs with no OU structure, when VPCs reuse overlapping CIDRs and cannot be connected, or when every account pays for its own NAT gateways and outbound internet traffic is not inspected. |
 | [`scalability-high-availability-patterns`](skills/cloud-aws/scalability-high-availability-patterns/SKILL.md) | senior | Use when a service must survive an availability zone failure, when it collapses under traffic spikes and drags downstream services with it, or when CPU is the wrong autoscaling signal. |
 
-### Azure Cloud Architecture (2)
+### Azure Cloud Architecture (3)
 
 | Skill | Level | Load when |
 | --- | --- | --- |
 | [`azure-aks-enterprise-landing-zones`](skills/cloud-azure/azure-aks-enterprise-landing-zones/SKILL.md) | senior | Use when building or hardening AKS to an enterprise baseline, when AKS pods must authenticate to Key Vault or other Azure services without any stored secret, or when enforcing Kubernetes governance on Azure. |
 | [`azure-cloud-engineering-patterns`](skills/cloud-azure/azure-cloud-engineering-patterns/SKILL.md) | senior | Use when designing an Azure landing zone or network topology, making Storage, SQL or other PaaS unreachable from the internet, or enforcing tagging and allowed regions across every subscription. |
+| [`azure-entra-identity-governance`](skills/cloud-azure/azure-entra-identity-governance/SKILL.md) | senior | Use when engineers hold permanent Owner on production subscriptions and need just-in-time elevation with an approver, when GitHub Actions deploys to Azure with a stored service principal secret, when every user must be forced onto MFA and old IMAP/POP clients blocked without locking admins out, or when auditors ask who still has access. |
 
-### GCP Cloud Architecture (2)
+### GCP Cloud Architecture (3)
 
 | Skill | Level | Load when |
 | --- | --- | --- |
 | [`gcp-cloud-engineering-patterns`](skills/cloud-gcp/gcp-cloud-engineering-patterns/SKILL.md) | senior | Use when designing a Google Cloud resource hierarchy or network, letting GitHub Actions or another external CI deploy to GCP without a service account key, or building a data perimeter. |
 | [`gcp-gke-autopilot-multi-tenant`](skills/cloud-gcp/gcp-gke-autopilot-multi-tenant/SKILL.md) | senior | Use when designing a multi-tenant GKE platform, isolating tenant workloads, or choosing between Autopilot and Standard. |
+| [`gcp-iam-organization-guardrails`](skills/cloud-gcp/gcp-iam-organization-guardrails/SKILL.md) | senior | Use when someone downloaded a service account JSON key and keys must be blocked everywhere, when even project Owners must be unable to delete production projects or edit custom roles, when gmail.com accounts keep getting roles, or when permanent Owner grants should become time-limited, approved access. |
 
-### Platform Engineering (4)
+### Coverage by cloud
+
+The three clouds do not cover the same topics yet. A gap means an agent may answer that cloud's
+question from another cloud's skill, so check this table before trusting an answer.
+
+| Topic | AWS | Azure | GCP |
+| --- | --- | --- | --- |
+| Organization, landing zone and network foundation | `aws-landing-zone-networking` | `azure-cloud-engineering-patterns` | `gcp-cloud-engineering-patterns` |
+| Identity and access in depth | `aws-iam-zero-trust-policies` | `azure-entra-identity-governance` | `gcp-iam-organization-guardrails` |
+| Kubernetes | `aws-eks-enterprise-patterns` | `azure-aks-enterprise-landing-zones` | `gcp-gke-autopilot-multi-tenant` |
+| Moving to the cloud | `aws-cloud-migration-strategies` | Missing | Missing |
+| Serverless and events | `serverless-event-driven-architecture` | Missing | Missing |
+| High availability and scaling | `scalability-high-availability-patterns` | Missing | Missing |
+
+### Platform Engineering (5)
 
 | Skill | Level | Load when |
 | --- | --- | --- |
 | [`api-gateway-service-mesh`](skills/platform-engineering/api-gateway-service-mesh/SKILL.md) | senior | Use when configuring ingress routing, enforcing zero-trust service-to-service traffic, or debugging mesh routing and mTLS failures. |
 | [`cloud-native-microservices-patterns`](skills/platform-engineering/cloud-native-microservices-patterns/SKILL.md) | senior | Use when pods are killed during a deploy and drop in-flight requests, when Kubernetes restarts a container that is merely slow to start, or when refactoring a service to run correctly on Kubernetes. |
 | [`internal-developer-portal-backstage`](skills/platform-engineering/internal-developer-portal-backstage/SKILL.md) | staff | Use when building self-service so developers can create a new production-ready service in one click, defining golden paths, onboarding services into a catalog, or measuring platform adoption. |
+| [`llm-inference-platform-kubernetes`](skills/platform-engineering/llm-inference-platform-kubernetes/SKILL.md) | senior | Use when GPU nodes sit idle at night or overnight, when model pods keep restarting while weights load, or when deciding whether to host an open-weights model or pay per token. |
 | [`serverless-event-driven-architecture`](skills/platform-engineering/serverless-event-driven-architecture/SKILL.md) | senior | Use when designing event-driven flows, choosing FIFO versus standard for per-customer ordering at high throughput, or when events are lost, duplicated or throttled. |
 
 ### FinOps & Cloud Economics (1)
@@ -174,15 +197,20 @@ python3 scripts/compliance-check.py                        # 8-point compliance 
 python3 scripts/audit-workflows.py                         # CI least-privilege, pinning, injection
 python3 scripts/sync-all.py --check                        # generated targets are fresh
 python3 scripts/generate-docs.py --check                   # documentation site is fresh
+python3 scripts/check-examples.py                          # code blocks parse; no removed API versions
+python3 -m unittest discover -s scripts -p 'test_*.py'     # unit tests for the gate scripts
+python3 scripts/check-freshness.py                         # not a gate: versions past end of support (network)
 python3 scripts/check-release.py --version X.Y.Z           # release consistency
 ```
 
 | Gate | Current result |
 | --- | --- |
-| Structure, frontmatter, mirror sync | 38 passed, 0 failed, 0 warnings |
-| Compliance (8-point) | 38/38 POWERFUL, average **100.0**, 0 blockers |
+| Structure, frontmatter, mirror sync | 47 passed, 0 failed, 0 warnings |
+| Compliance (8-point) | 47/47 POWERFUL, average **100.0**, 0 blockers |
 | Routing + coverage evals | overall **100.0%** POWERFUL, 2 documented residuals |
-| Workflow security audit | 0 blocker, 0 major, 0 minor across 4 workflows |
+| Held-out routing (reported, not gated) | 42.6% of 94 plain-words prompts reach their skill; 5 of 10 no-skill prompts match nothing |
+| Code examples | 92 blocks checked (JSON, YAML, Bash, Python), 0 findings |
+| Workflow security audit | 0 blocker, 0 major, 0 minor across 6 workflows |
 | Release consistency | tag, 9 plugin manifests, marketplace.json and CHANGELOG agree |
 | Linters (`make lint`) | markdownlint 0 issues, prettier clean, ruff clean |
 
@@ -227,7 +255,7 @@ cloud-platform-skills/
 ├── skills/<domain>/<skill-name>/     # SOURCE OF TRUTH
 │   ├── SKILL.md                      # < 200 lines, frontmatter + routing block + expert body
 │   ├── evals/evals.json              # 5 eval cases + must_cover anchors
-│   ├── references/                   # depth loaded on demand
+│   ├── references/                   # optional: depth loaded on demand
 │   ├── scripts/                      # stdlib-only Python CLI tools
 │   └── assets/                       # templates, fixtures, expected output
 ├── scripts/                          # validate · run-evals · compliance-check · sync-all · generate-docs

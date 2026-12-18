@@ -118,28 +118,10 @@ a debugging problem nobody wants at 03:00.
 
 ## 4. Shift the same rules left: Conftest on the Terraform plan
 
-Blocking at admission is too late for infrastructure: by then the bucket exists. Gate the plan.
-
-```rego
-# policy/terraform/s3.rego
-package main
-
-deny[msg] {
-  r := input.resource_changes[_]
-  r.type == "aws_s3_bucket"
-  not r.change.after.tags.owner
-  msg := sprintf("%s: missing required tag 'owner'", [r.address])
-}
-```
-
-Inspect `r.change.actions` the same way to block _removals_ — a rule that only checks the final
-state will happily allow encryption to be deleted.
-
-```bash
-terraform plan -out=tfplan
-terraform show -json tfplan > tfplan.json
-conftest test --policy policy/terraform tfplan.json   # non-zero exit fails the pipeline
-```
+Blocking at admission is too late for infrastructure: by then the bucket exists. Gate the plan
+with Conftest on `terraform show -json` output, and check `r.change.actions` so a rule also
+blocks _removals_. The policy, the pipeline commands and the pitfalls are in
+[`references/conftest-terraform-plan.md`](references/conftest-terraform-plan.md).
 
 Test the policies themselves — a guardrail with no test is a guardrail that silently stops matching.
 `conftest verify --policy policy/terraform` runs `test_*` rules from `*_test.rego`, and
@@ -196,3 +178,12 @@ reviews.
   guardrail quietly stops covering the thing it existed for.
 - **Rely on admission alone.** It only sees create and update, so a policy added later leaves
   existing violations running — that is what `background: true` and a periodic report are for.
+
+## Sources
+
+Last checked: 2026-12-18
+
+- [Kubernetes Pod Security Standards](https://kubernetes.io/docs/concepts/security/pod-security-standards/) — the built-in baseline to start from
+- [Kyverno documentation](https://kyverno.io/docs/introduction/) — ClusterPolicy, PolicyException and `kyverno test`
+- [OPA Gatekeeper documentation](https://open-policy-agent.github.io/gatekeeper/website/docs/) — ConstraintTemplate and constraints
+- [OPA policy language](https://www.openpolicyagent.org/docs/policy-language) — Rego syntax
