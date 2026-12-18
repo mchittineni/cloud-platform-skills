@@ -152,6 +152,27 @@ bash scripts/export-to-cursor.sh   # wrapper for: python3 scripts/sync-all.py --
 Clone the repository. `.github/copilot-instructions.md` carries the principles and routing index and
 is picked up automatically for the repository.
 
+## Download a release and verify it
+
+Each GitHub release after v1.1.0 carries one zip per plugin, `skills-manifest.json` and
+`SHA256SUMS`, with a [GitHub artifact attestation](https://docs.github.com/en/actions/concepts/security/artifact-attestations)
+that proves each file was built by this repository's release workflow. Use it when you need a fixed
+version, or when your network cannot reach GitHub's git endpoints.
+
+```bash
+VERSION=1.2.0
+gh release download "v${VERSION}" --repo mchittineni/cloud-platform-skills \
+  --pattern "cloud-aws-${VERSION}.zip" --pattern SHA256SUMS
+sha256sum --check --ignore-missing SHA256SUMS
+gh attestation verify "cloud-aws-${VERSION}.zip" --repo mchittineni/cloud-platform-skills
+unzip -q "cloud-aws-${VERSION}.zip" -d cloud-aws
+```
+
+On macOS use `shasum -a 256 --check --ignore-missing SHA256SUMS`. A checksum only proves the file
+matches the list next to it; the attestation proves who built both. Each zip unpacks to a plugin
+folder with `.claude-plugin/plugin.json` and its skills, which you can add as a local Claude Code
+plugin or copy into one of the project folders above.
+
 ## Verify the installation
 
 Local gates cannot prove installation works, so check it in the agent itself. Ask a question that
