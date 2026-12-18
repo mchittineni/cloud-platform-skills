@@ -10,7 +10,7 @@ MIN_PASS_RATE ?= 95
 
 .DEFAULT_GOAL := help
 .PHONY: help check validate evals compliance workflows sync docs sync-check docs-check \
-        compile release-check manifest bump secrets-baseline scan hooks clean ci \
+        examples compile release-check manifest bump secrets-baseline scan hooks clean ci \
         lint lint-md lint-md-fix lint-py format format-check fix
 
 help: ## Show this help
@@ -19,7 +19,7 @@ help: ## Show this help
 
 ## ---------------------------------------------------------------- gates
 
-check: validate evals compliance workflows sync-check docs-check compile ## Run every gate (what CI runs)
+check: validate evals compliance workflows sync-check docs-check examples compile ## Run every gate (what CI runs)
 	@echo "note: run 'make lint' too — it needs node + ruff, which the gates deliberately do not"
 	@echo ""
 	@echo "all gates passed"
@@ -41,6 +41,9 @@ sync-check: ## Fail if generated runtime targets are stale
 
 docs-check: ## Fail if generated documentation is stale
 	$(PYTHON) scripts/generate-docs.py --check
+
+examples: ## Syntax-check code blocks in every SKILL.md (YAML needs PyYAML; CI installs it)
+	$(PYTHON) scripts/check-examples.py
 
 compile: ## Byte-compile all Python
 	$(PYTHON) -m compileall -q scripts
