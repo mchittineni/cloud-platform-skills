@@ -165,6 +165,9 @@ python3 scripts/compliance-check.py                        # 8-point compliance 
 python3 scripts/audit-workflows.py                         # CI least-privilege, pinning, injection
 python3 scripts/sync-all.py --check                        # generated targets are fresh
 python3 scripts/generate-docs.py --check                   # documentation site is fresh
+python3 scripts/check-examples.py                          # code blocks parse; no removed API versions
+python3 -m unittest discover -s scripts -p 'test_*.py'     # unit tests for the gate scripts
+python3 scripts/check-freshness.py                         # not a gate: versions past end of support (network)
 python3 scripts/check-release.py --version X.Y.Z           # release consistency
 ```
 
@@ -173,7 +176,9 @@ python3 scripts/check-release.py --version X.Y.Z           # release consistency
 | Structure, frontmatter, mirror sync | 38 passed, 0 failed, 0 warnings |
 | Compliance (8-point) | 38/38 POWERFUL, average **100.0**, 0 blockers |
 | Routing + coverage evals | overall **100.0%** POWERFUL, 2 documented residuals |
-| Workflow security audit | 0 blocker, 0 major, 0 minor across 4 workflows |
+| Held-out routing (reported, not gated) | 42.6% of 94 plain-words prompts reach their skill; 5 of 10 no-skill prompts match nothing |
+| Code examples | 92 blocks checked (JSON, YAML, Bash, Python), 0 findings |
+| Workflow security audit | 0 blocker, 0 major, 0 minor across 6 workflows |
 | Release consistency | tag, 9 plugin manifests, marketplace.json and CHANGELOG agree |
 | Linters (`make lint`) | markdownlint 0 issues, prettier clean, ruff clean |
 
