@@ -21,11 +21,14 @@ the anti-patterns that cause incidents.
 
 ## Why this library is different
 
-- **Every skill is evaluated, not just written.** 190 eval cases (3 should-trigger + 2
-  should-not-trigger per skill) are scored by an offline harness that reproduces what an agent
-  actually does when picking a skill. Routing pass rate: **100%**, with two near-ties between
-  sibling security skills recorded as justified residuals in the eval files themselves rather than
-  papered over by keyword-stuffing a description.
+- **Every skill is evaluated, not just written.** 240 eval cases (at least 3 should-trigger and
+  2 should-not-trigger per skill) gate CI through an offline harness. It is a quick check of word
+  overlap between a prompt and each skill's description, not a model of how an agent picks a skill:
+  gated routing is **100%**, with two near-ties between sibling security skills recorded as
+  justified residuals. A separate set of held-out prompts in plain user words
+  ([`evals/held-out.json`](evals/held-out.json)) is reported beside it and never gates; that is the
+  honest number for routing on wording the descriptions were not written for. Model-graded runs
+  live in [`evals/model/`](evals/model/).
 - **Every skill is compliance-gated.** A deterministic 8-point inspection covers destructive
   commands, credential leaks, description accuracy, stdlib-only scripts, frontmatter validity,
   reference resolution, line budget, and eval completeness. Average score: **100/100**, all
