@@ -62,8 +62,9 @@ This runs two offline, deterministic gates with no model and no network:
 
 1. **Routing** — every skill's `name + title + tags + description` is indexed and each prompt is
    scored tf-idf against all skills. A should-trigger case passes when its own skill ranks #1; a
-   should-not-trigger case passes when it does not. This is what an agent actually does when
-   choosing a skill: if a description cannot win its own prompts, no runtime will route to it.
+   should-not-trigger case passes when it does not. This is a quick check of word overlap, not of
+   what a model does: write prompts in a user's words, never copied from the description, and add
+   two prompts for the skill to `evals/held-out.json` (reported separately, never gated).
 2. **Coverage** — every `must_cover` anchor must appear in the body.
 
 **Quality gate: pass rate ≥ 95%.** LLM-graded with-skill vs baseline benchmarking (delta ≥ +30%

@@ -74,10 +74,17 @@ python3 scripts/run-evals.py --skill <name> --verbose
 Two deterministic gates run, with no model and no network:
 
 **1. Routing.** Every skill's `name + title + tags + description` is indexed as a routing document.
-Each prompt is scored tf-idf against all 43 skills. A should-trigger case passes only when its own
-skill ranks #1; a should-not-trigger case passes only when it does not. This reproduces what an
-agent does when choosing a skill — if a description cannot win its own prompts, no runtime will
-route to it.
+Each prompt is scored tf-idf against every skill. A should-trigger case passes only when its own
+skill ranks #1; a should-not-trigger case passes only when it does not. This is a quick check of
+word overlap, not a model of how an agent chooses: a model routes on meaning, this counts shared
+words. A description that cannot win its own prompts is a red flag, but a 100% score says little
+about prompts written in other words, so write eval prompts in a user's words, not the
+description's.
+
+**Held-out prompts (reported, never gated).** `evals/held-out.json` holds two plain-words prompts
+per skill plus prompts where no skill should load. `run-evals.py` ranks them with the same code and
+prints a separate score, and the share of each prompt's words already in the description, for the
+gated and held-out sets. Treat a drop in the held-out score as a routing regression to explain.
 
 **2. Content coverage.** Every `must_cover` anchor must appear in the body. A miss means the skill
 cannot satisfy its own assertions no matter how a grader phrases them.
@@ -85,7 +92,9 @@ cannot satisfy its own assertions no matter how a grader phrases them.
 **Quality gate: pass rate ≥ 95%.**
 
 LLM-graded with-skill vs baseline benchmarking (pass rate ≥ 85% with-skill, delta ≥ +30% on key
-assertions, variance < 20%) requires a model runner. The offline gate is the mandatory pre-flight
+assertions, variance < 20%) requires a model runner: `evals/model/` holds `claude plugin eval` cases
+and the manual **Model evals** workflow runs them with and without each plugin (see
+`evals/model/README.md`). The offline gate is the mandatory pre-flight
 that must pass **before** spending those tokens — not a substitute for them.
 
 ### Documented residuals

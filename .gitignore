@@ -47,3 +47,5 @@ node_modules/
 .venv-lint/
 npm-debug.log*
 .pnpm-store/
+evals/**/results/
+results-*.json

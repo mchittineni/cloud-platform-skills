@@ -225,6 +225,13 @@ Every skill ships `evals/evals.json` conforming to [`templates/eval-schema.json`
 | `assertions` | behavioural statements about a correct answer; must discriminate against a no-skill baseline |
 | `must_cover` | literal technical anchors (API fields, tool names, named patterns) the body must contain |
 
+**Write prompts in a user's words, not the description's.** A prompt that reuses the description's
+phrases tests string matching, not routing: the offline gate is a tf-idf word-overlap check, so it
+cannot tell the difference. `run-evals.py` reports how many of each prompt's words already appear
+in the description. Also add two prompts per skill to [`evals/held-out.json`](evals/held-out.json),
+written before you look at the description again. That file is scored separately and never gates
+CI; it is the honest number for how well plain wording routes.
+
 **Choosing `must_cover` anchors.** Pick the terms that make the answer _correct_, not the terms that
 make it _sound_ correct: `MessageGroupId` and `redrive`, not "reliability" and "best practices".
 Anchors are substring-matched against the body, so a missing anchor is an unambiguous content gap.
