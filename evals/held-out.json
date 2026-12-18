@@ -432,6 +432,36 @@
       "expect": "write-a-skill",
       "prompt": "review this SKILL.md before I add it to our library"
     },
+    {
+      "id": "ho-landing-1",
+      "expect": "aws-landing-zone-networking",
+      "prompt": "we just got acquired and have 40 AWS accounts with no structure, where do we start"
+    },
+    {
+      "id": "ho-landing-2",
+      "expect": "aws-landing-zone-networking",
+      "prompt": "how should we hook up VPCs in five regions plus our offices so they can talk to each other"
+    },
+    {
+      "id": "ho-entra-1",
+      "expect": "azure-entra-identity-governance",
+      "prompt": "an intern quit last year and still had rights over our billing tenant, how do we stop that happening again"
+    },
+    {
+      "id": "ho-entra-2",
+      "expect": "azure-entra-identity-governance",
+      "prompt": "our deploy job keeps an Azure app password that expires every year and breaks releases"
+    },
+    {
+      "id": "ho-gcpiam-1",
+      "expect": "gcp-iam-organization-guardrails",
+      "prompt": "a vendor's personal email ended up with access to our billing exports in google cloud, how do we make sure only people from our company can ever be added"
+    },
+    {
+      "id": "ho-gcpiam-2",
+      "expect": "gcp-iam-organization-guardrails",
+      "prompt": "how do I let my team run gcloud as the deploy robot account without handing them a credential file"
+    },
     { "id": "ho-none-1", "expect": null, "prompt": "hello write me a poem" },
     { "id": "ho-none-2", "expect": null, "prompt": "what is the capital of australia" },
     { "id": "ho-none-3", "expect": null, "prompt": "translate this paragraph into spanish" },
