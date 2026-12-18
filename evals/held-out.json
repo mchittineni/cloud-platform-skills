@@ -462,6 +462,16 @@
       "expect": "gcp-iam-organization-guardrails",
       "prompt": "how do I let my team run gcloud as the deploy robot account without handing them a credential file"
     },
+    {
+      "id": "ho-llm-1",
+      "expect": "llm-inference-platform-kubernetes",
+      "prompt": "the chat model takes 12 minutes to come up and the pod gets restarted halfway through"
+    },
+    {
+      "id": "ho-llm-2",
+      "expect": "llm-inference-platform-kubernetes",
+      "prompt": "is it cheaper to host Mistral on our own A100s than calling Azure OpenAI"
+    },
     { "id": "ho-none-1", "expect": null, "prompt": "hello write me a poem" },
     { "id": "ho-none-2", "expect": null, "prompt": "what is the capital of australia" },
     { "id": "ho-none-3", "expect": null, "prompt": "translate this paragraph into spanish" },
