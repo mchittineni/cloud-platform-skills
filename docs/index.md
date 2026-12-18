@@ -1,6 +1,6 @@
 # Cloud & Platform Engineering Skills
 
-43 production-grade skills for Cloud, Platform, SRE, Security and FinOps engineering — portable across Claude Code, Antigravity/Gemini CLI, Codex, Cursor and GitHub Copilot.
+46 production-grade skills for Cloud, Platform, SRE, Security and FinOps engineering — portable across Claude Code, Antigravity/Gemini CLI, Codex, Cursor and GitHub Copilot.
 
 Each skill states its own activation triggers and, critically, when to route elsewhere. Load one skill, never the library.
 
@@ -14,7 +14,7 @@ Each skill states its own activation triggers and, critically, when to route els
 | [database-devops-lifecycle](devops-core/database-devops-lifecycle.md) | senior | Use when adding, renaming or dropping a column on a large Postgres or MySQL table without downtime, running migrations from a deploy pipeline, or diagnosing read replicas lagging behind the primary and serving stale data." |
 | [devops-metrics-dora-kpis](devops-core/devops-metrics-dora-kpis.md) | senior | Use when measuring delivery performance, building an engineering-metrics dashboard, or diagnosing why throughput or stability is poor." |
 | [docker-containerization-basics](devops-core/docker-containerization-basics.md) | junior | Use when writing or reviewing a Dockerfile, shrinking image size, fixing slow builds, or hardening containers before they reach a registry." |
-| [enterprise-iac-governance-terragrunt](devops-core/enterprise-iac-governance-terragrunt.md) | staff | Use when Terraform has been copy-pasted across many accounts or environments, or when non-compliant resources such as unencrypted or untagged S3 buckets must be blocked in CI before apply rather than found afterwards." |
+| [enterprise-iac-governance-terragrunt](devops-core/enterprise-iac-governance-terragrunt.md) | staff | Use when Terraform has been copy-pasted across many accounts or environments, or when non-compliant resources such as S3 buckets that are not encrypted or tagged must be blocked in CI before apply rather than found afterwards." |
 | [git-branching-merge-strategies](devops-core/git-branching-merge-strategies.md) | junior | Use when choosing a branching model, defining merge/rebase rules for a team, resolving conflicts, or recovering from a bad commit, push, or revert. |
 | [gitops-multi-cluster-argo-flux](devops-core/gitops-multi-cluster-argo-flux.md) | senior | Use when managing many clusters or environments declaratively, deciding how to structure repositories, branches and overlays to promote a release from staging to production, or debugging an Application stuck OutOfSync." |
 | [helm-kubernetes-deployment](devops-core/helm-kubernetes-deployment.md) | mid | Use when authoring or reviewing a Helm chart, templating Kubernetes manifests, or debugging a failed or stuck Helm release." |
@@ -55,6 +55,7 @@ Each skill states its own activation triggers and, critically, when to route els
 | [aws-cloud-migration-strategies](cloud-aws/aws-cloud-migration-strategies.md) | senior | Use when planning a datacenter exit or lease expiry, deciding whether a legacy monolith should be rehosted or refactored, or moving a large Oracle, SQL Server or Postgres database with minimal downtime." |
 | [aws-eks-enterprise-patterns](cloud-aws/aws-eks-enterprise-patterns.md) | senior | Use when designing, scaling, hardening, or upgrading an EKS cluster, or fixing pod IP exhaustion and node-scaling problems." |
 | [aws-iam-zero-trust-policies](cloud-aws/aws-iam-zero-trust-policies.md) | senior | Use when writing or reviewing an SCP or IAM policy, scoping down a role that has AdministratorAccess, or designing multi-account guardrails and federated access." |
+| [aws-landing-zone-networking](cloud-aws/aws-landing-zone-networking.md) | staff | Use when an AWS estate has sprawled into dozens of unmanaged member account IDs with no OU structure, when VPCs reuse overlapping CIDRs and cannot be connected, or when every account pays for its own NAT gateways and outbound internet traffic is not inspected." |
 | [scalability-high-availability-patterns](cloud-aws/scalability-high-availability-patterns.md) | senior | Use when a service must survive an availability zone failure, when it collapses under traffic spikes and drags downstream services with it, or when CPU is the wrong autoscaling signal." |
 
 ## Azure
@@ -63,6 +64,7 @@ Each skill states its own activation triggers and, critically, when to route els
 | --- | --- | --- |
 | [azure-aks-enterprise-landing-zones](cloud-azure/azure-aks-enterprise-landing-zones.md) | senior | Use when building or hardening AKS to an enterprise baseline, when AKS pods must authenticate to Key Vault or other Azure services without any stored secret, or when enforcing Kubernetes governance on Azure." |
 | [azure-cloud-engineering-patterns](cloud-azure/azure-cloud-engineering-patterns.md) | senior | Use when designing an Azure landing zone or network topology, making Storage, SQL or other PaaS unreachable from the internet, or enforcing tagging and allowed regions across every subscription." |
+| [azure-entra-identity-governance](cloud-azure/azure-entra-identity-governance.md) | senior | Use when engineers hold permanent Owner on production subscriptions and need just-in-time elevation with an approver, when GitHub Actions deploys to Azure with a stored service principal secret, when every user must be forced onto MFA and old IMAP/POP clients blocked without locking admins out, or when auditors ask who still has access." |
 
 ## GCP
 
@@ -70,6 +72,7 @@ Each skill states its own activation triggers and, critically, when to route els
 | --- | --- | --- |
 | [gcp-cloud-engineering-patterns](cloud-gcp/gcp-cloud-engineering-patterns.md) | senior | Use when designing a Google Cloud resource hierarchy or network, letting GitHub Actions or another external CI deploy to GCP without a service account key, or building a data perimeter." |
 | [gcp-gke-autopilot-multi-tenant](cloud-gcp/gcp-gke-autopilot-multi-tenant.md) | senior | Use when designing a multi-tenant GKE platform, isolating tenant workloads, or choosing between Autopilot and Standard." |
+| [gcp-iam-organization-guardrails](cloud-gcp/gcp-iam-organization-guardrails.md) | senior | Use when someone downloaded a service account JSON key and keys must be blocked everywhere, when even project Owners must be unable to delete production projects or edit custom roles, when gmail.com accounts keep getting roles, or when permanent Owner grants should become time-limited, approved access." |
 
 ## Platform Engineering
 
