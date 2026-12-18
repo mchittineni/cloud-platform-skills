@@ -125,3 +125,11 @@ tenant its own KSA bound to its own GSA, so cloud-side authorisation follows the
 
 For untrusted or multi-customer code, namespace isolation is not a security boundary: add
 GKE Sandbox (gVisor) or separate node pools with taints, or give the tenant its own cluster.
+
+## Sources
+
+Last checked: 2026-12-18
+
+- [Autopilot overview](https://docs.cloud.google.com/kubernetes-engine/docs/concepts/autopilot-overview) — Autopilot versus Standard
+- [Cluster multi-tenancy](https://docs.cloud.google.com/kubernetes-engine/docs/concepts/multitenancy-overview) — namespace tenancy and its limits
+- [Authenticate to Google Cloud APIs from GKE workloads](https://docs.cloud.google.com/kubernetes-engine/docs/how-to/workload-identity) — Workload Identity Federation for GKE
