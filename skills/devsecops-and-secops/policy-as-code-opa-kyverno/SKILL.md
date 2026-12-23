@@ -123,7 +123,7 @@ a debugging problem nobody wants at 03:00.
 Blocking at admission is too late for infrastructure: by then the bucket exists. Gate the plan
 with Conftest on `terraform show -json` output, and check `r.change.actions` so a rule also
 blocks _removals_. The policy, the pipeline commands and the pitfalls are in
-[`references/conftest-terraform-plan.md`](references/conftest-terraform-plan.md).
+[`references/conftest-terraform-plan.md`](https://github.com/mchittineni/cloud-platform-skills/blob/main/skills/devsecops-and-secops/policy-as-code-opa-kyverno/references/conftest-terraform-plan.md).
 
 Test the policies themselves — a guardrail with no test is a guardrail that silently stops matching.
 `conftest verify --policy policy/terraform` runs `test_*` rules from `*_test.rego`, and

@@ -53,6 +53,12 @@ jobs:
       - name: Generated documentation is up to date
         run: python3 scripts/generate-docs.py --check
 
+      - name: Build documentation with link validation
+        if: matrix.python-version == '3.13'
+        run: |
+          python3 -m pip install --quiet -r requirements-dev.txt
+          mkdocs build --strict
+
       - name: Unit tests for the gate scripts
         run: python3 -m unittest discover -s scripts -p 'test_*.py'
 

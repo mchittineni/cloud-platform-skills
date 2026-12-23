@@ -24,7 +24,7 @@ compatible_runtimes: [antigravity, claude, codex, cursor]
 
 ## 1. RPO and RTO Metric Framework
 
-$$\text{RPO (Data Loss Window)} \le 15\text{ minutes} \quad | \quad \text{RTO (Downtime Recovery)} \le 30\text{ minutes}$$
+**RPO (data loss window) ≤ 15 minutes. RTO (downtime recovery) ≤ 30 minutes.**
 
 ```text
 +-------------------------------------------------------------------------------+
