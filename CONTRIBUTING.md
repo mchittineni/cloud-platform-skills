@@ -30,7 +30,7 @@ Copy `templates/skill-template/` and fill it in.
 
 ```text
 skills/<domain>/<skill-name>/
-├── SKILL.md            # < 500 lines (ideally < 200); YAML frontmatter required
+├── SKILL.md            # 500-line ceiling, 200-line comfort budget; YAML frontmatter required
 ├── scripts/            # stdlib-only Python CLI tools
 ├── references/         # expert knowledge, loaded on demand
 ├── assets/             # templates, sample data, expected output
@@ -46,7 +46,7 @@ skills/<domain>/<skill-name>/
 - The body opens with a `## When to Use This Skill` block: **Triggers** and **Route elsewhere**.
   The second list is what stops a skill being loaded for a sibling's problem.
 - Explain WHY, not only WHAT. Every recommendation carries its anti-pattern.
-- Overflow goes to `references/`, not into the body.
+- Move overflow to `references/`. Above 500 lines, add `<!-- line-budget-justified: reason -->` if the body needs the extra length.
 
 ## Phase 3 — Eval
 
