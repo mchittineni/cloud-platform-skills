@@ -3,7 +3,7 @@
 !!! info "Skill metadata"
     **Name** `zero-downtime-release-strategies` · **Level** `senior` · **Tags** `canary` `blue-green` `argo-rollouts` `service-mesh` `istio` `devops-core`
 
-    "Progressive delivery: Argo Rollouts and Flagger canaries with automated Prometheus analysis, blue-green cutover, Istio traffic shifting, and automatic rollback. Use when releasing to a small percentage of traffic first while watching error rate and latency, when a bad deploy must roll back automatically without a human, or when choosing between canary, blue-green and rolling deployment."
+    Progressive delivery: Argo Rollouts and Flagger canaries with automated Prometheus analysis, blue-green cutover, Istio traffic shifting, and automatic rollback. Use when releasing to a small percentage of traffic first while watching error rate and latency, when a bad deploy must roll back automatically without a human, or when choosing between canary, blue-green and rolling deployment.
 
     Source: [`skills/devops-core/senior-staff-architect/zero-downtime-release-strategies/SKILL.md`](https://github.com/mchittineni/cloud-platform-skills/blob/main/skills/devops-core/senior-staff-architect/zero-downtime-release-strategies/SKILL.md)
 

@@ -3,7 +3,7 @@
 !!! info "Skill metadata"
     **Name** `secrets-management-vault-kms` · **Level** `senior` · **Tags** `vault` `secrets` `kms` `kubernetes` `eso` `devsecops`
 
-    "Secrets management with HashiCorp Vault, External Secrets Operator, and cloud KMS: dynamic short-lived credentials, envelope encryption, Kubernetes auth and workload identity, automatic rotation on a schedule instead of manual 90-day resets, and revocation under compromise. Use when a database password or API key sits in a plain Kubernetes Secret or a manifest checked into Git, or when workloads need credential material injected at runtime without storing it."
+    Secrets management with HashiCorp Vault, External Secrets Operator, and cloud KMS: dynamic short-lived credentials, envelope encryption, Kubernetes auth and workload identity, automatic rotation on a schedule instead of manual 90-day resets, and revocation under compromise. Use when a database password or API key sits in a plain Kubernetes Secret or a manifest checked into Git, or when workloads need credential material injected at runtime without storing it.
 
     Source: [`skills/devsecops-and-secops/secrets-management-vault-kms/SKILL.md`](https://github.com/mchittineni/cloud-platform-skills/blob/main/skills/devsecops-and-secops/secrets-management-vault-kms/SKILL.md)
 

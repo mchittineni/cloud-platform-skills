@@ -3,7 +3,7 @@
 !!! info "Skill metadata"
     **Name** `incident-management-and-postmortem` · **Level** `staff` · **Tags** `sre` `incident-response` `postmortem` `ics` `runbooks`
 
-    "SRE incident command: ICS role assignment (IC, Ops, Comms, Scribe), severity matrix, live mitigation and comms protocol, and blameless post-mortem with tracked action items. Use when running or improving incident response, declaring severity, coordinating an active outage, or writing a post-mortem."
+    SRE incident command: ICS role assignment (IC, Ops, Comms, Scribe), severity matrix, live mitigation and comms protocol, and blameless post-mortem with tracked action items. Use when running or improving incident response, declaring severity, coordinating an active outage, or writing a post-mortem.
 
     Source: [`skills/sre-slo-sla-observability/incident-management-and-postmortem/SKILL.md`](https://github.com/mchittineni/cloud-platform-skills/blob/main/skills/sre-slo-sla-observability/incident-management-and-postmortem/SKILL.md)
 

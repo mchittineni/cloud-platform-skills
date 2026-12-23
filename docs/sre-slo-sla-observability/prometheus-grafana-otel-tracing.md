@@ -3,7 +3,7 @@
 !!! info "Skill metadata"
     **Name** `prometheus-grafana-otel-tracing` · **Level** `senior` · **Tags** `observability` `opentelemetry` `prometheus` `grafana` `tracing` `otel`
 
-    "Unified observability: OpenTelemetry Collector pipelines, Prometheus scraping and recording rules, Loki log correlation, Tempo distributed tracing, exemplars, sampling strategy, and cardinality control. Use when instrumenting services so a latency spike can be followed to the exact trace and log line, building the metrics-logs-traces stack, or fixing missing telemetry and cardinality blowups."
+    Unified observability: OpenTelemetry Collector pipelines, Prometheus scraping and recording rules, Loki log correlation, Tempo distributed tracing, exemplars, sampling strategy, and cardinality control. Use when instrumenting services so a latency spike can be followed to the exact trace and log line, building the metrics-logs-traces stack, or fixing missing telemetry and cardinality blowups.
 
     Source: [`skills/sre-slo-sla-observability/prometheus-grafana-otel-tracing/SKILL.md`](https://github.com/mchittineni/cloud-platform-skills/blob/main/skills/sre-slo-sla-observability/prometheus-grafana-otel-tracing/SKILL.md)
 

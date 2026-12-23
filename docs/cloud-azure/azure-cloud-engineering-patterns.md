@@ -3,7 +3,7 @@
 !!! info "Skill metadata"
     **Name** `azure-cloud-engineering-patterns` · **Level** `senior` · **Tags** `azure` `cloud-engineering` `virtual-wan` `private-endpoints` `devops`
 
-    "Azure platform engineering: Cloud Adoption Framework management groups and subscription hierarchy, hub-and-spoke and Virtual WAN networking, Private Endpoints with Private DNS zones, Key Vault, Azure Policy as code, and Entra RBAC. Use when designing an Azure landing zone or network topology, making Storage, SQL or other PaaS unreachable from the internet, or enforcing tagging and allowed regions across every subscription."
+    Azure platform engineering: Cloud Adoption Framework management groups and subscription hierarchy, hub-and-spoke and Virtual WAN networking, Private Endpoints with Private DNS zones, Key Vault, Azure Policy as code, and Entra RBAC. Use when designing an Azure landing zone or network topology, making Storage, SQL or other PaaS unreachable from the internet, or enforcing tagging and allowed regions across every subscription.
 
     Source: [`skills/cloud-azure/azure-cloud-engineering-patterns/SKILL.md`](https://github.com/mchittineni/cloud-platform-skills/blob/main/skills/cloud-azure/azure-cloud-engineering-patterns/SKILL.md)
 

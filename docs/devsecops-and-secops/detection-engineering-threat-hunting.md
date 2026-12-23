@@ -3,7 +3,7 @@
 !!! info "Skill metadata"
     **Name** `detection-engineering-threat-hunting` · **Level** `senior` · **Tags** `detection-engineering` `threat-hunting` `sigma` `mitre-attack` `siem` `detection-as-code` `secops`
 
-    "Detection engineering and threat hunting: detection-as-code with Sigma rules in version control, log pipeline and telemetry source coverage, MITRE ATT&CK coverage mapping, alert precision and tuning to survive analyst trust, validation with Atomic Red Team, and hypothesis-driven hunts for activity that evaded automated controls. Use when security alerts are too noisy to act on, when deciding which detections to write and which telemetry to collect first, or when hunting for attacker activity nothing has alerted on."
+    Detection engineering and threat hunting: detection-as-code with Sigma rules in version control, log pipeline and telemetry source coverage, MITRE ATT&CK coverage mapping, alert precision and tuning to survive analyst trust, validation with Atomic Red Team, and hypothesis-driven hunts for activity that evaded automated controls. Use when security alerts are too noisy to act on, when deciding which detections to write and which telemetry to collect first, or when hunting for attacker activity nothing has alerted on.
 
     Source: [`skills/devsecops-and-secops/detection-engineering-threat-hunting/SKILL.md`](https://github.com/mchittineni/cloud-platform-skills/blob/main/skills/devsecops-and-secops/detection-engineering-threat-hunting/SKILL.md)
 

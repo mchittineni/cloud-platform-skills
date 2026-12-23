@@ -1,6 +1,6 @@
 # Marketplace listing — cloud-platform-skills
 
-> 47 evaluated, compliance-gated engineering skills for Cloud, Platform, SRE, Security and FinOps.
+> A library of <!-- sync:skills -->47<!-- /sync --> evaluated, compliance-gated engineering skills for Cloud, Platform, SRE, Security and FinOps.
 > Portable across Claude Code, Antigravity/Gemini CLI, Codex, Cursor and GitHub Copilot.
 
 ## Install
@@ -45,8 +45,8 @@ npx skills@1.11.0 add mchittineni/cloud-platform-skills --skill terraform-iac-mo
 
 ## What makes these different
 
-- **Evaluated, not asserted.** 240 eval cases; a skill only ships if its own description wins its
-  own trigger prompts against all 46 siblings in an offline word-overlap check. Held-out prompts in
+- **Evaluated, not asserted.** <!-- sync:evals -->240<!-- /sync --> eval cases; a skill only ships if its own description wins its
+  own trigger prompts against all <!-- sync:siblings -->46<!-- /sync --> siblings in an offline word-overlap check. Held-out prompts in
   plain user words are scored separately, so the gate's 100% is not mistaken for real-model routing.
 - **Compliance-gated.** Every skill passes an 8-point inspection covering destructive commands,
   credential leakage, description accuracy, and **agent-directed harm** — the risk that matters
