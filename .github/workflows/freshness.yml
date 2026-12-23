@@ -41,10 +41,14 @@ jobs:
         id: check
         run: |
           set -uo pipefail
-          python3 scripts/check-freshness.py --window-days 90 --out report.md
-          code=$?
+          code=0
+          python3 scripts/check-freshness.py --window-days 90 --out report.md || code=$?
           if [ "$code" -eq 2 ]; then
             echo "::error::endoflife.date could not be reached or answered unexpectedly; nothing was checked"
+            exit 1
+          fi
+          if [ "$code" -ne 0 ] && [ "$code" -ne 1 ]; then
+            echo "::error::The version check exited with unexpected status $code"
             exit 1
           fi
           echo "due=$([ "$code" -eq 1 ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
