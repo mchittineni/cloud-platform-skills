@@ -49,7 +49,8 @@ paste here
 - [ ] **`must_cover` anchors are discriminating.** Pick the terms that make the answer correct
       (`MessageGroupId`, `mutateDigest`), not a single generic word — a one-word anchor can be
       satisfied by an incidental sentence and will certify a topic the skill does not teach
-- [ ] Body is under 400 lines (200 is the comfort budget); depth pushed to `references/`
+- [ ] `SKILL.md` is at most 500 lines, or includes a `<!-- line-budget-justified: reason -->` marker.
+      The comfort budget is 200 lines. Put deeper material in `references/`.
 - [ ] Every recommendation carries its anti-pattern
 - [ ] Bundled scripts are stdlib-only and default to dry-run for destructive operations
 - [ ] Generated targets regenerated (`scripts/sync-all.py`), not hand-edited

@@ -18,9 +18,12 @@ import re
 import shutil
 import sys
 
+from skill_links import link_bundled_references
+
 ROOT = Path(__file__).resolve().parent.parent
 SKILLS = ROOT / "skills"
 DOCS = ROOT / "docs"
+REPO = "https://github.com/mchittineni/cloud-platform-skills"
 
 DOMAIN_TITLES = {
     "devops-core": "DevOps Core",
@@ -59,16 +62,16 @@ def read(path: Path) -> dict:
 
 def page(s: dict) -> str:
     tags = " ".join(f"`{t}`" for t in s["tags"])
+    source = s["src"].relative_to(ROOT).as_posix()
     header = (
         f'!!! info "Skill metadata"\n'
         f"    **Name** `{s['name']}` · **Level** `{s['level']}` · **Tags** {tags}\n\n"
         f"    {s['description']}\n\n"
-        f"    Source: [`{s['src'].relative_to(ROOT)}`](https://github.com/mchittineni/"
-        f"cloud-platform-skills/blob/main/{s['src'].relative_to(ROOT)})\n"
+        f"    Source: [`{source}`]({REPO}/blob/main/{source})\n"
     )
     # drop the H1 (mkdocs renders the page title) and inject the metadata card
     body = re.sub(r"^#\s+.+$", f"# {s['title']}\n\n{header}", s["body"].lstrip(), count=1, flags=re.M)
-    return body.rstrip() + "\n"
+    return link_bundled_references(body, s["src"].parent, ROOT, REPO).rstrip() + "\n"
 
 
 def index(skills: list[dict]) -> str:

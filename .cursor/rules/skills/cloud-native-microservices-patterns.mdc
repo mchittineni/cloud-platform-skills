@@ -94,7 +94,7 @@ spec:
     - name: api
       lifecycle:
         preStop:
-          exec: { command: ["/bin/sh", "-c", "sleep 10"] }
+          sleep: { seconds: 10 }          # runs in the kubelet, including for distroless images
       startupProbe:                       # slow boot must not be read as "wedged"
         httpGet: { path: /healthz, port: 8080 }
         failureThreshold: 30
@@ -102,10 +102,14 @@ spec:
 ```
 
 ```javascript
-process.on('SIGTERM', async () => {
+import { setTimeout as sleep } from 'node:timers/promises';
+
+process.once('SIGTERM', async () => {
   isReady = false;                                    // readiness flips first
+  const drained = new Promise((resolve) => server.close(resolve));
   server.closeIdleConnections?.();
-  await new Promise((r) => server.close(r));          // stop accepting, drain in-flight
+  await Promise.race([drained, sleep(15_000)]);        // bound HTTP draining
+  server.closeAllConnections();                      // close any remaining HTTP connections
   await Promise.race([pool.end(), sleep(10_000)]);    // bounded dependency close
   process.exit(0);
 });

@@ -54,7 +54,7 @@ cp -R templates/skill-template "skills/<domain>/<skill-name>"
 
 ```text
 skills/<domain>/<skill-name>/
-├── SKILL.md            # < 500 lines (target < 200); YAML frontmatter required
+├── SKILL.md            # 500-line ceiling, 200-line comfort budget; YAML frontmatter required
 ├── scripts/            # stdlib-only Python CLI tools
 ├── references/         # expert knowledge, loaded on demand
 ├── assets/             # templates, sample data, expected output
@@ -142,7 +142,7 @@ Deterministic 8-point inspection, **minimum score 85 (POWERFUL)**:
 | 4 | Bundled scripts are stdlib-only | blocker |
 | 5 | YAML frontmatter valid; `name` matches directory | blocker |
 | 6 | Every bundled reference and relative link resolves | major |
-| 7 | `SKILL.md` under 500 lines, or carries `<!-- line-budget-justified: … -->` | major |
+| 7 | `SKILL.md` has at most 500 lines, or carries `<!-- line-budget-justified: … -->` | major |
 | 8 | Evals present with ≥ 2 should-trigger cases, negative cases, assertions, `must_cover` | blocker |
 
 **Point 1 is the one unique to skill libraries.** A skill is an instruction an agent executes with
@@ -284,7 +284,7 @@ make check     # everything below, in order
 ### Required — blocks merge
 
 ```text
-[ ] SKILL.md drafted (< 500 lines, valid frontmatter, trigger-bearing description)
+[ ] SKILL.md drafted (at most 500 lines or justified, valid frontmatter, trigger-bearing description)
 [ ] Routing block present: Triggers + Route elsewhere
 [ ] evals/evals.json: 3 should-trigger + 2 should-not-trigger + assertions + must_cover
 [ ] Bundled scripts stdlib-only, destructive operations default to dry-run
