@@ -241,8 +241,9 @@ because a locally green lint run must mean the same thing CI means.
 These skills are **instructions an agent executes with your credentials**, so the threat model is
 not the usual dependency-CVE one. The highest-severity defect here is a malicious or careless
 instruction — exfiltration, concealment from the operator, confirmation bypass, an unguarded
-destructive command. `scripts/compliance-check.py` scans every skill for exactly that, and CI adds
-gitleaks, CodeQL and dependency review.
+destructive command. `scripts/compliance-check.py` scans skill content in CI. The security workflow
+also audits workflow configuration and reviews dependency changes on public pull requests.
+For a local pass that includes a Git history scan, install Gitleaks and run `make scan`.
 
 Before trusting these skills in an automated pipeline: read [SECURITY.md](SECURITY.md), pin to a
 commit rather than tracking `main`, and run agents with short-lived scoped credentials so a bad
