@@ -33,6 +33,7 @@ import shutil
 import sys
 
 from frontmatter import field
+from skill_links import link_bundled_references
 
 ROOT = Path(__file__).resolve().parent.parent
 SKILLS = ROOT / "skills"
@@ -298,6 +299,7 @@ skill matching the task and read its `## When to Use This Skill` block before an
 """,
     )
     for s in skills:
+        body = s["text"].split("\n---\n", 1)[-1].lstrip()
         w.file(
             rules / "skills" / f"{s['name']}.mdc",
             f"""---
@@ -306,7 +308,7 @@ globs:
 alwaysApply: false
 ---
 
-{s["text"].split(chr(10) + "---" + chr(10), 1)[-1].lstrip()}""",
+{link_bundled_references(body, s["dir"], ROOT, REPO)}""",
         )
 
 

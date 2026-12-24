@@ -69,7 +69,7 @@ jobs:
         run: python scripts/generate-docs.py
 
       - name: Build docs
-        run: mkdocs build
+        run: mkdocs build --strict
 
       - name: Setup Pages
         uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
