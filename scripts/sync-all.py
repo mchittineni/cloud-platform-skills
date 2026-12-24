@@ -366,7 +366,7 @@ def gen_plugins(w: Writer, skills: list[dict]) -> None:
                     "name": domain,
                     "description": desc[:300],
                     "version": VERSION,
-                    "author": AUTHOR,
+                    "author": {"name": AUTHOR},
                     "homepage": REPO,
                     "repository": REPO,
                     "license": "MIT",

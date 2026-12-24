@@ -2,7 +2,9 @@
   "name": "cloud-gcp",
   "description": "GCP Cloud Architecture: 3 production-grade skills (gcp-cloud-engineering-patterns, gcp-gke-autopilot-multi-tenant, gcp-iam-organization-guardrails)",
   "version": "1.2.0",
-  "author": "mchittineni",
+  "author": {
+    "name": "mchittineni"
+  },
   "homepage": "https://github.com/mchittineni/cloud-platform-skills",
   "repository": "https://github.com/mchittineni/cloud-platform-skills",
   "license": "MIT",
