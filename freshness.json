@@ -1,5 +1,6 @@
 {
   "$comment": "Versions the skills tell readers to use. scripts/check-freshness.py compares each entry with endoflife.date (https://endoflife.date/docs/api) once a month and opens or updates one issue. product is the endoflife.date product slug; version is the release cycle as endoflife.date names it. Add an entry whenever a skill pins a version.",
+  "coverage_notes": "The LLM inference skill also cites vLLM and NVIDIA GPU Operator versions. Review these against their upstream release notes because endoflife.date has no matching products for them.",
   "entries": [
     {
       "product": "azure-kubernetes-service",
@@ -12,6 +13,18 @@
       "version": "1.34",
       "skill": "policy-as-code-opa-kyverno",
       "where": "pod-security.kubernetes.io/enforce-version label"
+    },
+    {
+      "product": "kubernetes",
+      "version": "1.38",
+      "skill": "llm-inference-platform-kubernetes",
+      "where": "Kubernetes version used to check the examples"
+    },
+    {
+      "product": "keda",
+      "version": "2.21",
+      "skill": "llm-inference-platform-kubernetes",
+      "where": "KEDA version used to check the autoscaling examples"
     },
     {
       "product": "go",
