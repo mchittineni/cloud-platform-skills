@@ -19,6 +19,7 @@ All notable changes to this repository. Versioning follows `CONTRIBUTING.md`.
 
 ### Fixed
 
+- **sli-slo-error-budget-design**: count good checkout requests from histogram buckets and verify the burn-rate alert with promtool.
 - **scripting-and-automation**: release the Bash template's directory lock when the owner exits.
 
 ## [1.2.0] - 2026-12-18

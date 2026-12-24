@@ -46,6 +46,13 @@ Google SRE recommends alerting on multiple burn rates to balance alert precision
 
 ## 3. Prometheus / PromQL Production Multi-Window Alert
 
+Save this rule as `checkout.rules.yml`. It counts HTTP 200 responses within 500 ms using the
+classic histogram's `_bucket{le="0.5"}` series, and all checkout requests using its `_count`
+series. If the success bucket is absent while requests are still arriving, treat the good
+request rate as zero. The rule requires a good-request ratio below 98.56% in both windows,
+which corresponds to burning a 99.9% SLO budget at more than 14.4×.
+[Prometheus histogram documentation](https://prometheus.io/docs/practices/histograms/)
+
 ```yaml
 groups:
   - name: slo_checkout_latency
@@ -53,13 +60,19 @@ groups:
       - alert: CheckoutLatencySLOBurnRateHigh
         expr: |
           (
-            sum(rate(http_request_duration_seconds_count{service="checkout",le="0.5",status="200"}[5m]))
+            (
+              sum(rate(http_request_duration_seconds_bucket{service="checkout",le="0.5",status="200"}[5m]))
+              or vector(0)
+            )
             /
             sum(rate(http_request_duration_seconds_count{service="checkout"}[5m])) < 0.9856
           )
           and
           (
-            sum(rate(http_request_duration_seconds_count{service="checkout",le="0.5",status="200"}[1h]))
+            (
+              sum(rate(http_request_duration_seconds_bucket{service="checkout",le="0.5",status="200"}[1h]))
+              or vector(0)
+            )
             /
             sum(rate(http_request_duration_seconds_count{service="checkout"}[1h])) < 0.9856
           )
@@ -71,6 +84,37 @@ groups:
           summary: "High 1h SLO burn rate (14.4x) on Checkout service"
           description: "Over 2% of 30-day error budget consumed within the last hour."
           runbook_url: "https://wiki.corp/runbooks/checkout-slo"
+```
+
+To verify that it fires, save the following as `checkout.test.yml` next to the rule.
+The counters increase by 98 good requests and 100 total requests each minute.
+
+```yaml
+rule_files:
+  - checkout.rules.yml
+evaluation_interval: 1m
+tests:
+  - interval: 1m
+    input_series:
+      - series: 'http_request_duration_seconds_bucket{service="checkout",le="0.5",status="200"}'
+        values: '0+98x65'
+      - series: 'http_request_duration_seconds_count{service="checkout",status="200"}'
+        values: '0+100x65'
+    alert_rule_test:
+      - eval_time: 65m
+        alertname: CheckoutLatencySLOBurnRateHigh
+        exp_alerts:
+          - exp_labels:
+              severity: page
+              tier: p1
+            exp_annotations:
+              summary: "High 1h SLO burn rate (14.4x) on Checkout service"
+              description: "Over 2% of 30-day error budget consumed within the last hour."
+              runbook_url: "https://wiki.corp/runbooks/checkout-slo"
+```
+
+```bash
+promtool test rules checkout.test.yml
 ```
 
 ---
