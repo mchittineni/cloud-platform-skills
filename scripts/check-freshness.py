@@ -14,6 +14,7 @@ Exit codes:
   0  every version is supported past the window
   1  at least one version is out of support or within the window (report printed)
   2  usage error, or the API could not be reached or returned something unexpected
+  3  at least one configured release cycle could not be verified
 
 Usage:
   python3 scripts/check-freshness.py
@@ -100,7 +101,7 @@ def report(results: list[dict], today: date, window: int) -> str:
                 f"| {r.get('latest') or 'n/a'} | {r.get('where', '')} |"
             )
         lines += ["", "Update the example in the skill, then the entry in `freshness.json`."]
-    else:
+    elif not unknown:
         lines.append("Every pinned version is supported past the warning window.")
     if unknown:
         lines += ["", "Not found on endoflife.date (check the product slug and version):", ""]
@@ -153,6 +154,8 @@ def main() -> int:
     print(text, end="")
     if args.out:
         args.out.write_text(text, encoding="utf-8")
+    if any(r["status"] == "unknown" for r in results):
+        return 3
     return 1 if any(r["status"] in ("eol", "soon") for r in results) else 0
 
 

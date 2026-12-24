@@ -43,6 +43,11 @@ jobs:
           set -uo pipefail
           code=0
           python3 scripts/check-freshness.py --window-days 90 --out report.md || code=$?
+          if [ "$code" -eq 3 ]; then
+            cat report.md >> "$GITHUB_STEP_SUMMARY"
+            echo "::error::One or more release cycles could not be verified; check freshness.json"
+            exit 1
+          fi
           if [ "$code" -eq 2 ]; then
             echo "::error::endoflife.date could not be reached or answered unexpectedly; nothing was checked"
             exit 1
