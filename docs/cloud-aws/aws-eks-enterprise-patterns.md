@@ -3,7 +3,7 @@
 !!! info "Skill metadata"
     **Name** `aws-eks-enterprise-patterns` · **Level** `senior` · **Tags** `aws` `eks` `karpenter` `irsa` `kubernetes` `cloud`
 
-    "Enterprise AWS EKS architecture: VPC CNI prefix delegation and IP planning, Karpenter NodePool/EC2NodeClass autoscaling, IRSA and EKS Pod Identity, add-on lifecycle, and upgrade strategy. Use when designing, scaling, hardening, or upgrading an EKS cluster, or fixing pod IP exhaustion and node-scaling problems."
+    Enterprise AWS EKS architecture: VPC CNI prefix delegation and IP planning, Karpenter NodePool/EC2NodeClass autoscaling, IRSA and EKS Pod Identity, add-on lifecycle, and upgrade strategy. Use when designing, scaling, hardening, or upgrading an EKS cluster, or fixing pod IP exhaustion and node-scaling problems.
 
     Source: [`skills/cloud-aws/aws-eks-enterprise-patterns/SKILL.md`](https://github.com/mchittineni/cloud-platform-skills/blob/main/skills/cloud-aws/aws-eks-enterprise-patterns/SKILL.md)
 

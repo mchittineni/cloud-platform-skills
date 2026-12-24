@@ -3,7 +3,7 @@
 !!! info "Skill metadata"
     **Name** `scripting-and-automation` · **Level** `mid` · **Tags** `bash` `python` `automation` `scripting` `cli` `devops-core`
 
-    "Production Bash and Python automation: `set -euo pipefail` discipline, lockfile-guarded single execution, idempotent design, structured logging, trap-based cleanup, and CLI ergonomics. Use when writing, reviewing, or hardening an operational script, cron job, or internal CLI tool."
+    Production Bash and Python automation: `set -euo pipefail` discipline, lockfile-guarded single execution, idempotent design, structured logging, trap-based cleanup, and CLI ergonomics. Use when writing, reviewing, or hardening an operational script, cron job, or internal CLI tool.
 
     Source: [`skills/devops-core/scripting-and-automation/SKILL.md`](https://github.com/mchittineni/cloud-platform-skills/blob/main/skills/devops-core/scripting-and-automation/SKILL.md)
 

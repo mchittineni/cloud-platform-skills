@@ -3,7 +3,7 @@
 !!! info "Skill metadata"
     **Name** `ai-agent-security-llm-threats` · **Level** `senior` · **Tags** `ai-security` `llm` `prompt-injection` `agent-security` `owasp` `mitre-atlas` `devsecops`
 
-    "Security for LLM and agent systems: direct and indirect prompt injection, the OWASP Top 10 for LLM Applications, MITRE ATLAS technique mapping, excessive agency and tool-scope containment, egress allowlisting to stop data exfiltration, human confirmation for irreversible actions, and treating third-party skills and MCP servers as untrusted code. Use when an agent is given tools or credentials, when retrieved documents or repository files could carry injected instructions, or when reviewing an AI feature before it reaches production."
+    Security for LLM and agent systems: direct and indirect prompt injection, the OWASP Top 10 for LLM Applications, MITRE ATLAS technique mapping, excessive agency and tool-scope containment, egress allowlisting to stop data exfiltration, human confirmation for irreversible actions, and treating third-party skills and MCP servers as untrusted code. Use when an agent is given tools or credentials, when retrieved documents or repository files could carry injected instructions, or when reviewing an AI feature before it reaches production.
 
     Source: [`skills/devsecops-and-secops/ai-agent-security-llm-threats/SKILL.md`](https://github.com/mchittineni/cloud-platform-skills/blob/main/skills/devsecops-and-secops/ai-agent-security-llm-threats/SKILL.md)
 

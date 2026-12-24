@@ -3,7 +3,7 @@
 !!! info "Skill metadata"
     **Name** `gcp-iam-organization-guardrails` · **Level** `senior` · **Tags** `gcp` `google-cloud` `iam` `deny-policy` `org-policy` `service-accounts` `least-privilege`
 
-    "Google Cloud IAM guardrails beyond allow policies: IAM deny policies, identity Organization Policy constraints (iam.disableServiceAccountKeyCreation, iam.managed.allowedPolicyMembers, iam.automaticIamGrantsForDefaultServiceAccounts), keyless service account impersonation and Token Creator scoping, IAM Conditions, Privileged Access Manager, and IAM Recommender cleanup. Use when someone downloaded a service account JSON key and keys must be blocked everywhere, when even project Owners must be unable to delete production projects or edit custom roles, when gmail.com accounts keep getting roles, or when permanent Owner grants should become time-limited, approved access."
+    Google Cloud IAM guardrails beyond allow policies: IAM deny policies, identity Organization Policy constraints (iam.disableServiceAccountKeyCreation, iam.managed.allowedPolicyMembers, iam.automaticIamGrantsForDefaultServiceAccounts), keyless service account impersonation and Token Creator scoping, IAM Conditions, Privileged Access Manager, and IAM Recommender cleanup. Use when someone downloaded a service account JSON key and keys must be blocked everywhere, when even project Owners must be unable to delete production projects or edit custom roles, when gmail.com accounts keep getting roles, or when permanent Owner grants should become time-limited, approved access.
 
     Source: [`skills/cloud-gcp/gcp-iam-organization-guardrails/SKILL.md`](https://github.com/mchittineni/cloud-platform-skills/blob/main/skills/cloud-gcp/gcp-iam-organization-guardrails/SKILL.md)
 

@@ -3,7 +3,7 @@
 !!! info "Skill metadata"
     **Name** `scalability-high-availability-patterns` · **Level** `senior` · **Tags** `scalability` `high-availability` `ha` `multi-az` `resilience` `cloud`
 
-    "Scalability and high availability: multi-AZ and active-active topology, global load balancing and failover, HPA and KEDA autoscaling on custom or queue-depth metrics, circuit breakers, bulkheads, retries with jitter, and rate limiting. Use when a service must survive an availability zone failure, when it collapses under traffic spikes and drags downstream services with it, or when CPU is the wrong autoscaling signal."
+    Scalability and high availability: multi-AZ and active-active topology, global load balancing and failover, HPA and KEDA autoscaling on custom or queue-depth metrics, circuit breakers, bulkheads, retries with jitter, and rate limiting. Use when a service must survive an availability zone failure, when it collapses under traffic spikes and drags downstream services with it, or when CPU is the wrong autoscaling signal.
 
     Source: [`skills/cloud-aws/scalability-high-availability-patterns/SKILL.md`](https://github.com/mchittineni/cloud-platform-skills/blob/main/skills/cloud-aws/scalability-high-availability-patterns/SKILL.md)
 

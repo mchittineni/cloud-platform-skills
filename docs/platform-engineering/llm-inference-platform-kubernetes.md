@@ -3,7 +3,7 @@
 !!! info "Skill metadata"
     **Name** `llm-inference-platform-kubernetes` · **Level** `senior` · **Tags** `llm-inference` `gpu` `vllm` `kubernetes` `keda` `platform-engineering`
 
-    "Self-hosted LLM inference on Kubernetes: managed model API versus self-hosting with a cost-per-million-tokens calculation, GPU node pools with taints, the NVIDIA GPU Operator and Dynamic Resource Allocation, MIG and time-slicing GPU sharing, a vLLM Deployment with a startupProbe for slow weight loading, KEDA autoscaling on queued requests, and time to first token metrics. Use when GPU nodes sit idle at night or overnight, when model pods keep restarting while weights load, or when deciding whether to host an open-weights model or pay per token."
+    Self-hosted LLM inference on Kubernetes: managed model API versus self-hosting with a cost-per-million-tokens calculation, GPU node pools with taints, the NVIDIA GPU Operator and Dynamic Resource Allocation, MIG and time-slicing GPU sharing, a vLLM Deployment with a startupProbe for slow weight loading, KEDA autoscaling on queued requests, and time to first token metrics. Use when GPU nodes sit idle at night or overnight, when model pods keep restarting while weights load, or when deciding whether to host an open-weights model or pay per token.
 
     Source: [`skills/platform-engineering/llm-inference-platform-kubernetes/SKILL.md`](https://github.com/mchittineni/cloud-platform-skills/blob/main/skills/platform-engineering/llm-inference-platform-kubernetes/SKILL.md)
 

@@ -3,7 +3,7 @@
 !!! info "Skill metadata"
     **Name** `infrastructure-host-monitoring` · **Level** `mid` · **Tags** `monitoring` `node-exporter` `cadvisor` `infrastructure` `prometheus` `sre`
 
-    "Fleet-wide infrastructure telemetry: node_exporter and cAdvisor collection with PromQL alert rules for CPU saturation, memory pressure, I/O wait, and disk-fill prediction using predict_linear. Use when standing up monitoring or dashboards across a fleet of nodes, authoring or tuning infrastructure alert rules, or arranging to be paged before a filesystem fills rather than after it is already full."
+    Fleet-wide infrastructure telemetry: node_exporter and cAdvisor collection with PromQL alert rules for CPU saturation, memory pressure, I/O wait, and disk-fill prediction using predict_linear. Use when standing up monitoring or dashboards across a fleet of nodes, authoring or tuning infrastructure alert rules, or arranging to be paged before a filesystem fills rather than after it is already full.
 
     Source: [`skills/sre-slo-sla-observability/infrastructure-host-monitoring/SKILL.md`](https://github.com/mchittineni/cloud-platform-skills/blob/main/skills/sre-slo-sla-observability/infrastructure-host-monitoring/SKILL.md)
 

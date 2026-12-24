@@ -3,7 +3,7 @@
 !!! info "Skill metadata"
     **Name** `backup-and-disaster-recovery` · **Level** `senior` · **Tags** `backup` `disaster-recovery` `rpo` `rto` `velero` `devops-core`
 
-    "Backup and DR engineering: RPO/RTO tiering (backup-restore, pilot light, warm standby, multi-region active), cross-region replication, Velero Kubernetes backups, immutability/retention, and failover drills. Use when designing a DR strategy, setting RPO/RTO targets, automating backups, or running a restore or failover exercise."
+    Backup and DR engineering: RPO/RTO tiering (backup-restore, pilot light, warm standby, multi-region active), cross-region replication, Velero Kubernetes backups, immutability/retention, and failover drills. Use when designing a DR strategy, setting RPO/RTO targets, automating backups, or running a restore or failover exercise.
 
     Source: [`skills/devops-core/backup-and-disaster-recovery/SKILL.md`](https://github.com/mchittineni/cloud-platform-skills/blob/main/skills/devops-core/backup-and-disaster-recovery/SKILL.md)
 

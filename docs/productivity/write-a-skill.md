@@ -3,7 +3,7 @@
 !!! info "Skill metadata"
     **Name** `write-a-skill` · **Level** `staff` · **Tags** `meta-skill` `skill-authoring` `progressive-disclosure` `standards` `productivity`
 
-    "Agent-skill authoring meta-skill: strict SKILL.md structure, progressive disclosure, description triggers, bundled scripts and references, and a 3-phase Gather/Draft/Review workflow with validation gates. Use when creating, refactoring, auditing, or reviewing an AI agent skill in this repository or any skills library."
+    Agent-skill authoring meta-skill: strict SKILL.md structure, progressive disclosure, description triggers, bundled scripts and references, and a 3-phase Gather/Draft/Review workflow with validation gates. Use when creating, refactoring, auditing, or reviewing an AI agent skill in this repository or any skills library.
 
     Source: [`skills/productivity/write-a-skill/SKILL.md`](https://github.com/mchittineni/cloud-platform-skills/blob/main/skills/productivity/write-a-skill/SKILL.md)
 

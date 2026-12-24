@@ -3,7 +3,7 @@
 !!! info "Skill metadata"
     **Name** `database-devops-lifecycle` · **Level** `senior` · **Tags** `database` `migrations` `flyway` `liquibase` `postgresql` `devops-core`
 
-    "Database DevOps: expand/contract zero-downtime schema migration, migration-as-code with Flyway, Liquibase and Atlas, connection pooling, replication lag, and rollback strategy. Use when adding, renaming or dropping a column on a large Postgres or MySQL table without downtime, running migrations from a deploy pipeline, or diagnosing read replicas lagging behind the primary and serving stale data."
+    Database DevOps: expand/contract zero-downtime schema migration, migration-as-code with Flyway, Liquibase and Atlas, connection pooling, replication lag, and rollback strategy. Use when adding, renaming or dropping a column on a large Postgres or MySQL table without downtime, running migrations from a deploy pipeline, or diagnosing read replicas lagging behind the primary and serving stale data.
 
     Source: [`skills/devops-core/database-devops-lifecycle/SKILL.md`](https://github.com/mchittineni/cloud-platform-skills/blob/main/skills/devops-core/database-devops-lifecycle/SKILL.md)
 
