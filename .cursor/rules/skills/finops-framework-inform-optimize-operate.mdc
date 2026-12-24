@@ -41,7 +41,7 @@ alwaysApply: false
 
 ## 2. Mandatory Enterprise Tagging Strategy (IaC / Terraform)
 
-Enforce default provider tags across all cloud resources to ensure $100\%$ cost attribution:
+Enforce default provider tags across all cloud resources to ensure 100% cost attribution:
 
 ```hcl
 provider "aws" {
@@ -64,7 +64,7 @@ provider "aws" {
 ## 3. High-Impact Cloud Cost Optimization Checklist
 
 - **Orphaned Storage Cleanup**: Delete unattached EBS volumes, unreferenced Azure managed disks, and stale RDS/EBS snapshots.
-- **Commitment Coverage Target**: Maintain $75\%-85\%$ coverage with Compute Savings Plans / Reserved Instances (RIs) for steady-state baselines.
+- **Commitment Coverage Target**: Maintain 75–85% coverage with Compute Savings Plans / Reserved Instances (RIs) for steady-state baselines.
 - **Kubernetes Cost Allocation**: Deploy Kubecost / OpenCost to slice cluster costs down to namespaces, labels, and individual Pods.
 - **Storage Lifecycle Policies**: Transition S3 / GCS buckets to Infrequent Access (IA) after 30 days and Glacier / Archive after 90 days.
 

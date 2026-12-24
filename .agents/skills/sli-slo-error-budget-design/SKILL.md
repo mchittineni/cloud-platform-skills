@@ -24,11 +24,11 @@ compatible_runtimes: [antigravity, claude, codex, cursor]
 
 ## 1. Core Terminology & Formula Matrix
 
-$$\text{Error Budget} = 100\% - \text{SLO Target}$$
+**Error budget = 100% − SLO target.**
 
 For a **99.9% SLO** over a 30-day rolling window:
 
-- Total Allowable Downtime / Bad Requests = $0.1\%$ ($43.2$ minutes over $30$ days).
+- Total allowable downtime or bad requests = 0.1% (43.2 minutes over 30 days).
 
 ---
 
@@ -38,9 +38,9 @@ Google SRE recommends alerting on multiple burn rates to balance alert precision
 
 | Alert Severity | Burn Rate | % Budget Consumed | Short Window | Long Window | Notification Target |
 | --- | --- | --- | --- | --- | --- |
-| **Page (P1)** | $14.4\times$ | $2\%$ in 1h (100% in 2 days) | 5 mins | 1 hour | PagerDuty / On-call |
-| **Page (P2)** | $6\times$ | $5\%$ in 6h (100% in 5 days) | 30 mins | 6 hours | PagerDuty / On-call |
-| **Ticket (P3)** | $1\times$ | $10\%$ in 3 days (100% in 30d) | 6 hours | 3 days | Jira / Slack Channel |
+| **Page (P1)** | 14.4× | 2% in 1h (100% in 2 days) | 5 mins | 1 hour | PagerDuty / On-call |
+| **Page (P2)** | 6× | 5% in 6h (100% in 5 days) | 30 mins | 6 hours | PagerDuty / On-call |
+| **Ticket (P3)** | 1× | 10% in 3 days (100% in 30d) | 6 hours | 3 days | Jira / Slack Channel |
 
 ---
 
