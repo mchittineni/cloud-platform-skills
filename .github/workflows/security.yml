@@ -6,7 +6,7 @@ on:
   pull_request:
     branches: [main, dev]
   schedule:
-    # Weekly full-history scan: catches anything a shallow PR scan misses.
+    # Weekly check of the default branch's skill content and workflows.
     - cron: "17 4 * * 1"
   workflow_dispatch:
 
