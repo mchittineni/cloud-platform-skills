@@ -65,7 +65,9 @@ def page(s: dict) -> str:
         f"cloud-platform-skills/blob/main/{s['src'].relative_to(ROOT)})\n"
     )
     # drop the H1 (mkdocs renders the page title) and inject the metadata card
-    body = re.sub(r"^#\s+.+$", lambda _: f"# {s['title']}\n\n{header}", s["body"].lstrip(), count=1, flags=re.M)
+    body = re.sub(
+        r"^#\s+.+$", lambda _: f"# {s['title']}\n\n{header}", s["body"].lstrip(), count=1, flags=re.M
+    )
     return body.rstrip() + "\n"
 
 

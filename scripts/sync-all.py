@@ -379,18 +379,13 @@ DOC_VALUE = re.compile(r"(<!-- sync:([\w-]+) -->).*?(<!-- /sync -->)")
 
 def gen_project_metadata(w: Writer, skills: list[dict]) -> None:
     eval_files = [skill["dir"] / "evals" / "evals.json" for skill in skills]
-    eval_count = sum(len(json.loads(path.read_text(encoding="utf-8"))["cases"]) for path in eval_files if path.is_file())
-    package = json.loads((ROOT / "package.json").read_text(encoding="utf-8"))["devDependencies"]
-    mkdocs = (ROOT / "requirements-dev.txt").read_text(encoding="utf-8")
-    makefile = (ROOT / "Makefile").read_text(encoding="utf-8")
+    eval_count = sum(
+        len(json.loads(path.read_text(encoding="utf-8"))["cases"]) for path in eval_files if path.is_file()
+    )
     values = {
         "skills": str(len(skills)),
         "siblings": str(len(skills) - 1),
         "evals": str(eval_count),
-        "markdownlint-cli2": package["markdownlint-cli2"],
-        "prettier": package["prettier"],
-        "mkdocs-material": re.search(r"^mkdocs-material==([^\s]+)", mkdocs, re.M).group(1),
-        "ruff": re.search(r"^RUFF_VERSION[ \t]*\?=[ \t]*(\S+)", makefile, re.M).group(1),
     }
     for name in ("README.md", "STORE.md"):
         path = ROOT / name

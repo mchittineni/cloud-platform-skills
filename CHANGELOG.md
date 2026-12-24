@@ -2,6 +2,12 @@
 
 All notable changes to this repository. Versioning follows `CONTRIBUTING.md`.
 
+## [Unreleased]
+
+### Fixed
+
+- **scripting-and-automation**: release the Bash template's directory lock when the owner exits.
+
 ## [1.2.0] - 2026-12-18
 
 ### Added

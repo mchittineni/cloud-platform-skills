@@ -227,22 +227,23 @@ because a locally green lint run must mean the same thing CI means.
 
 ### Toolchain
 
-| Tool | Version | Pinned in |
-| --- | --- | --- |
-| Python | 3.10+ (CI matrix: 3.10, 3.13) | `pyproject.toml`, workflow matrix |
-| Node.js | 24+ | `package.json` `engines`, `NODE_VERSION` |
-| `markdownlint-cli2` | <!-- sync:markdownlint-cli2 -->0.25.0<!-- /sync --> | `package.json` |
-| `prettier` | <!-- sync:prettier -->3.10.3<!-- /sync --> | `package.json` |
-| `ruff` | <!-- sync:ruff -->0.16.3<!-- /sync --> | `RUFF_VERSION` in the `Makefile` |
-| `mkdocs-material` | <!-- sync:mkdocs-material -->9.8.3<!-- /sync --> | `requirements-dev.txt` |
+| Tool | Version defined in |
+| --- | --- |
+| Python | `pyproject.toml`, workflow matrix |
+| Node.js | `package.json` `engines`, `NODE_VERSION` |
+| `markdownlint-cli2` | `package.json` |
+| `prettier` | `package.json` |
+| `ruff` | `RUFF_VERSION` in the `Makefile` |
+| `mkdocs-material` | `requirements-dev.txt` |
 
 ## Security
 
 These skills are **instructions an agent executes with your credentials**, so the threat model is
 not the usual dependency-CVE one. The highest-severity defect here is a malicious or careless
 instruction — exfiltration, concealment from the operator, confirmation bypass, an unguarded
-destructive command. `scripts/compliance-check.py` scans every skill for exactly that, and CI adds
-gitleaks, CodeQL and dependency review.
+destructive command. `scripts/compliance-check.py` scans skill content in CI. The security workflow
+also audits workflow configuration and reviews dependency changes on public pull requests.
+For a local pass that includes a Git history scan, install Gitleaks and run `make scan`.
 
 Before trusting these skills in an automated pipeline: read [SECURITY.md](SECURITY.md), pin to a
 commit rather than tracking `main`, and run agents with short-lived scoped credentials so a bad

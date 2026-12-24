@@ -79,6 +79,16 @@ class MainTest(unittest.TestCase):
         self.assertEqual(code, 0)
         self.assertIn("supported past the warning window", out)
 
+    def test_unknown_cycle_exits_with_distinct_status(self):
+        for versions in (["v1.26"], ["v1.26", "1.22"]):
+            with self.subTest(versions=versions):
+                code, out, _ = self.run_main([entry("go", version) for version in versions], RELEASES)
+                self.assertEqual(code, 3)
+                self.assertIn("go v1.26", out)
+                self.assertNotIn("supported past the warning window", out)
+                if "1.22" in versions:
+                    self.assertIn("| go | 1.22 | out of support |", out)
+
     def test_missing_product_data_is_a_clear_error(self):
         code, _, err = self.run_main([entry("python", "3.11")], RELEASES)
         self.assertEqual(code, 2)
