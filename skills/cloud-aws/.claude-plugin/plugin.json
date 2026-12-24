@@ -1,7 +1,7 @@
 {
   "name": "cloud-aws",
   "description": "AWS Cloud Architecture: 5 production-grade skills (aws-cloud-migration-strategies, aws-eks-enterprise-patterns, aws-iam-zero-trust-policies...)",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "author": {
     "name": "mchittineni"
   },
