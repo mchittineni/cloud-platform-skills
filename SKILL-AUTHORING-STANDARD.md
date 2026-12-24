@@ -120,8 +120,7 @@ Numbered `## N. Title` sections, ordered so the most-needed artifact is first:
 | Budget | Value |
 | --- | --- |
 | Hard ceiling | 500 lines (or `<!-- line-budget-justified: reason -->`) |
-| Comfort budget | 200 lines |
-| Current library maximum | 170 lines |
+| Comfort budget | 200 lines, advisory |
 
 Over budget means content moves to `references/`, not that prose gets compressed into
 unreadability.

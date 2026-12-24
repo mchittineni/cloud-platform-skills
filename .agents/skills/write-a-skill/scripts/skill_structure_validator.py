@@ -61,7 +61,7 @@ def strip_fences(body: str) -> str:
     return "\n".join(out)
 
 
-def validate_structure(folder: Path) -> list[str]:
+def validate_structure(folder: Path, *, advisories: list[str] | None = None) -> list[str]:
     issues: list[str] = []
     if not folder.is_dir():
         return [f"{folder} is not a directory"]
@@ -111,9 +111,8 @@ def validate_structure(folder: Path) -> list[str]:
             "into references/ or add <!-- line-budget-justified: reason -->"
         )
     elif len(lines) > COMFORT_LINES:
-        issues.append(
-            f"SKILL.md is {len(lines)} lines, past the {COMFORT_LINES}-line comfort budget "
-            "(advisory) — consider references/"
+        (issues if advisories is None else advisories).append(
+            f"SKILL.md is {len(lines)} lines, past the {COMFORT_LINES}-line comfort budget — consider references/"
         )
 
     for ref in sorted(set(re.findall(r"(?:\]\(|`)((?:\./)?(?:scripts|references|assets|evals)/[\w./-]+)", prose))):
@@ -168,7 +167,15 @@ def main() -> int:
         print(f"error: no SKILL.md found under {target}", file=sys.stderr)
         return 2
 
-    results = [{"skill": f.name, "path": str(f), "issues": validate_structure(f)} for f in folders]
+    results = []
+    for folder in folders:
+        advisories: list[str] = []
+        results.append({
+            "skill": folder.name,
+            "path": str(folder),
+            "issues": validate_structure(folder, advisories=advisories),
+            "advisories": advisories,
+        })
     failed = [r for r in results if r["issues"]]
 
     if args.json:
@@ -181,6 +188,8 @@ def main() -> int:
                 print(f"FAIL  {r['path']}")
                 for i in r["issues"]:
                     print(f"      x {i}")
+            for advice in r["advisories"]:
+                print(f"      Advisory: {advice}")
         print(f"\n{len(results) - len(failed)}/{len(results)} valid")
 
     return 1 if failed else 0
