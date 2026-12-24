@@ -3,7 +3,7 @@
 !!! info "Skill metadata"
     **Name** `cloud-native-microservices-patterns` · **Level** `senior` · **Tags** `cloud-native` `microservices` `12-factor` `kubernetes` `architecture` `platform-engineering`
 
-    "Cloud-native service design: 12-factor compliance, liveness, readiness and startup probes, graceful shutdown with SIGTERM handling and connection draining, structured logging with correlation IDs, and idempotency. Use when pods are killed during a deploy and drop in-flight requests, when Kubernetes restarts a container that is merely slow to start, or when refactoring a service to run correctly on Kubernetes."
+    Cloud-native service design: 12-factor compliance, liveness, readiness and startup probes, graceful shutdown with SIGTERM handling and connection draining, structured logging with correlation IDs, and idempotency. Use when pods are killed during a deploy and drop in-flight requests, when Kubernetes restarts a container that is merely slow to start, or when refactoring a service to run correctly on Kubernetes.
 
     Source: [`skills/platform-engineering/cloud-native-microservices-patterns/SKILL.md`](https://github.com/mchittineni/cloud-platform-skills/blob/main/skills/platform-engineering/cloud-native-microservices-patterns/SKILL.md)
 

@@ -32,6 +32,7 @@ import re
 import shutil
 import sys
 
+from frontmatter import field
 from skill_links import link_bundled_references
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -86,32 +87,13 @@ def read_skill(path: Path) -> dict:
     fm = text[4:end]
     body = text[end + 4 :]
 
-    def field(k: str) -> str:
-        """Return a frontmatter scalar with its YAML quoting removed.
-
-        Descriptions are double-quoted in source because they contain ': ', which a strict YAML
-        parser would otherwise read as a mapping. Those quotes are syntax, not content: leaving
-        them in leaked a stray `"` into the end of every generated index row.
-        """
-        m = re.search(rf"^{k}:\s*(.+)$", fm, re.M)
-        if not m:
-            return ""
-        value = m.group(1).strip()
-        for q in ('"', "'"):
-            if len(value) >= 2 and value.startswith(q) and value.endswith(q):
-                value = value[1:-1]
-                if q == '"':
-                    value = value.replace('\\"', '"').replace("\\\\", "\\")
-                break
-        return value
-
     rel = path.parent.relative_to(ROOT)
     domain = rel.parts[1]
-    tags = field("tags").strip("[]")
+    tags = field(fm, "tags").strip("[]")
     return {
-        "name": field("name"),
-        "description": field("description"),
-        "level": field("level"),
+        "name": field(fm, "name"),
+        "description": field(fm, "description"),
+        "level": field(fm, "level"),
         "tags": [t.strip() for t in tags.split(",") if t.strip()],
         "title": (re.search(r"^#\s+(.+)$", body, re.M) or [None, ""])[1]
         if re.search(r"^#\s+(.+)$", body, re.M)
@@ -369,7 +351,7 @@ def gen_plugins(w: Writer, skills: list[dict]) -> None:
                     "name": domain,
                     "description": desc[:300],
                     "version": VERSION,
-                    "author": AUTHOR,
+                    "author": {"name": AUTHOR},
                     "homepage": REPO,
                     "repository": REPO,
                     "license": "MIT",
@@ -394,12 +376,34 @@ def gen_plugins(w: Writer, skills: list[dict]) -> None:
     )
 
 
+DOC_VALUE = re.compile(r"(<!-- sync:([\w-]+) -->).*?(<!-- /sync -->)")
+
+
+def gen_project_metadata(w: Writer, skills: list[dict]) -> None:
+    eval_files = [skill["dir"] / "evals" / "evals.json" for skill in skills]
+    eval_count = sum(
+        len(json.loads(path.read_text(encoding="utf-8"))["cases"]) for path in eval_files if path.is_file()
+    )
+    values = {
+        "skills": str(len(skills)),
+        "siblings": str(len(skills) - 1),
+        "evals": str(eval_count),
+    }
+    for name in ("README.md", "STORE.md"):
+        path = ROOT / name
+        content = DOC_VALUE.sub(lambda m: m[1] + values[m[2]] + m[3], path.read_text(encoding="utf-8"))
+        if name == "README.md":
+            content = re.sub(r"(?<=/badge/Skills-)\d+(?=-blue\.svg)", values["skills"], content)
+        w.file(path, content)
+
+
 TARGETS = {
     "claude": gen_claude,
     "agents": gen_agents,
     "cursor": gen_cursor,
     "copilot": gen_copilot,
     "plugins": gen_plugins,
+    "metadata": gen_project_metadata,
 }
 
 

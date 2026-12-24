@@ -3,7 +3,7 @@
 !!! info "Skill metadata"
     **Name** `aws-iam-zero-trust-policies` · **Level** `senior` · **Tags** `aws` `iam` `scp` `zero-trust` `security` `cloud`
 
-    "AWS identity governance: Service Control Policies (SCPs) that deny actions organization-wide such as disabling CloudTrail or creating public S3 buckets, permission boundaries, ABAC tag-based access, condition keys, and cross-account role trust with ExternalId and OIDC. Use when writing or reviewing an SCP or IAM policy, scoping down a role that has AdministratorAccess, or designing multi-account guardrails and federated access."
+    AWS identity governance: Service Control Policies (SCPs) that deny actions organization-wide such as disabling CloudTrail or creating public S3 buckets, permission boundaries, ABAC tag-based access, condition keys, and cross-account role trust with ExternalId and OIDC. Use when writing or reviewing an SCP or IAM policy, scoping down a role that has AdministratorAccess, or designing multi-account guardrails and federated access.
 
     Source: [`skills/cloud-aws/aws-iam-zero-trust-policies/SKILL.md`](https://github.com/mchittineni/cloud-platform-skills/blob/main/skills/cloud-aws/aws-iam-zero-trust-policies/SKILL.md)
 

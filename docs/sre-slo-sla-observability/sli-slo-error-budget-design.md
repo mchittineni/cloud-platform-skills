@@ -3,7 +3,7 @@
 !!! info "Skill metadata"
     **Name** `sli-slo-error-budget-design` · **Level** `senior` · **Tags** `sre` `slo` `sli` `sla` `error-budget` `observability` `prometheus`
 
-    "SLI, SLO and SLA design: indicator selection with explicit good-events and valid-events definitions, availability and latency target setting, error-budget accounting and freeze policy, and multi-window multi-burn-rate alerting. Use when defining reliability targets or an SLO target for a user-facing API or service, replacing noisy threshold alerts with burn-rate alerts, or governing releases against a spent budget."
+    SLI, SLO and SLA design: indicator selection with explicit good-events and valid-events definitions, availability and latency target setting, error-budget accounting and freeze policy, and multi-window multi-burn-rate alerting. Use when defining reliability targets or an SLO target for a user-facing API or service, replacing noisy threshold alerts with burn-rate alerts, or governing releases against a spent budget.
 
     Source: [`skills/sre-slo-sla-observability/sli-slo-error-budget-design/SKILL.md`](https://github.com/mchittineni/cloud-platform-skills/blob/main/skills/sre-slo-sla-observability/sli-slo-error-budget-design/SKILL.md)
 

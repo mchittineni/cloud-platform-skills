@@ -3,7 +3,7 @@
 !!! info "Skill metadata"
     **Name** `policy-as-code-opa-kyverno` · **Level** `senior` · **Tags** `policy-as-code` `kyverno` `opa` `gatekeeper` `conftest` `governance` `kubernetes`
 
-    "Policy as code for Kubernetes and infrastructure: authoring Kyverno ClusterPolicy rules, OPA Rego in a Gatekeeper ConstraintTemplate, and Conftest checks, plus Pod Security Standards enforcement, policy unit testing, and an owned exception register with expiry dates. Use when privileged containers or pods without resource limits must be rejected at admission rather than reported, when admission policies need tests so a rule cannot silently stop matching, or when choosing between Kyverno and OPA Gatekeeper."
+    Policy as code for Kubernetes and infrastructure: authoring Kyverno ClusterPolicy rules, OPA Rego in a Gatekeeper ConstraintTemplate, and Conftest checks, plus Pod Security Standards enforcement, policy unit testing, and an owned exception register with expiry dates. Use when privileged containers or pods without resource limits must be rejected at admission rather than reported, when admission policies need tests so a rule cannot silently stop matching, or when choosing between Kyverno and OPA Gatekeeper.
 
     Source: [`skills/devsecops-and-secops/policy-as-code-opa-kyverno/SKILL.md`](https://github.com/mchittineni/cloud-platform-skills/blob/main/skills/devsecops-and-secops/policy-as-code-opa-kyverno/SKILL.md)
 

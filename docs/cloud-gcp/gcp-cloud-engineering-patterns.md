@@ -3,7 +3,7 @@
 !!! info "Skill metadata"
     **Name** `gcp-cloud-engineering-patterns` · **Level** `senior` · **Tags** `gcp` `google-cloud` `shared-vpc` `iam` `cloud-engineering`
 
-    "GCP platform engineering: organization, folder and project hierarchy, Organization Policy constraints, Shared VPC, VPC Service Controls, IAM Workload Identity Federation, and BigQuery operations. Use when designing a Google Cloud resource hierarchy or network, letting GitHub Actions or another external CI deploy to GCP without a service account key, or building a data perimeter."
+    GCP platform engineering: organization, folder and project hierarchy, Organization Policy constraints, Shared VPC, VPC Service Controls, IAM Workload Identity Federation, and BigQuery operations. Use when designing a Google Cloud resource hierarchy or network, letting GitHub Actions or another external CI deploy to GCP without a service account key, or building a data perimeter.
 
     Source: [`skills/cloud-gcp/gcp-cloud-engineering-patterns/SKILL.md`](https://github.com/mchittineni/cloud-platform-skills/blob/main/skills/cloud-gcp/gcp-cloud-engineering-patterns/SKILL.md)
 

@@ -3,7 +3,7 @@
 !!! info "Skill metadata"
     **Name** `secops-incident-triage-forensics` · **Level** `staff` · **Tags** `secops` `incident-response` `forensics` `threat-hunting` `soc`
 
-    "Security incident response: compromise triage, cloud instance and credential containment, forensic disk and memory capture with chain of custody, IAM session and key revocation, and SIEM correlation for threat hunting. Use when a host, container or cloud credential is suspected compromised, when a leaked access key found in a public repository has already been used, or when capturing evidence."
+    Security incident response: compromise triage, cloud instance and credential containment, forensic disk and memory capture with chain of custody, IAM session and key revocation, and SIEM correlation for threat hunting. Use when a host, container or cloud credential is suspected compromised, when a leaked access key found in a public repository has already been used, or when capturing evidence.
 
     Source: [`skills/devsecops-and-secops/secops-incident-triage-forensics/SKILL.md`](https://github.com/mchittineni/cloud-platform-skills/blob/main/skills/devsecops-and-secops/secops-incident-triage-forensics/SKILL.md)
 

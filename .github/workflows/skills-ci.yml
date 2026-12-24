@@ -197,28 +197,10 @@ jobs:
       - name: Unpack each plugin zip and run claude plugin validate
         run: |
           set -euo pipefail
-          known_23=0
           for zip in dist/*.zip; do
             dir="$(mktemp -d)"
             unzip -q "$zip" -d "$dir"
             plugin="$(find "$dir" -mindepth 1 -maxdepth 1 -type d)"
-            if out="$(npx --yes "@anthropic-ai/claude-code@${CLAUDE_CODE_VERSION}" plugin validate "$plugin" 2>&1)"; then
-              echo "ok: $(basename "$zip")"
-              continue
-            fi
-            echo "$out"
-            # Issue #23: every manifest still has "author" as a string. Until it is fixed that one
-            # error is reported as a warning; any other validation error fails the job.
-            # Only the validation section counts: the "Plugin directory checks" that newer CLIs print
-            # after it (README, icon) are advisory and do not change the result.
-            errors="$(printf '%s\n' "$out" | sed '/Plugin directory checks/,$d' | grep -E '^ *❯ ' || true)"
-            if [ -n "$errors" ] && ! printf '%s\n' "$errors" | grep -qv 'author: Invalid input: expected object, received string'; then
-              known_23=$((known_23 + 1))
-              continue
-            fi
-            echo "::error::$(basename "$zip") failed claude plugin validate"
-            exit 1
+            echo "Validating $(basename "$zip")"
+            npx --yes "@anthropic-ai/claude-code@${CLAUDE_CODE_VERSION}" plugin validate "$plugin"
           done
-          if [ "$known_23" -gt 0 ]; then
-            echo "::warning::${known_23} plugin(s) fail validation only on the string 'author' field (issue #23)"
-          fi

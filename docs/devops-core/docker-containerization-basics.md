@@ -3,7 +3,7 @@
 !!! info "Skill metadata"
     **Name** `docker-containerization-basics` · **Level** `junior` · **Tags** `docker` `containers` `multi-stage` `security` `devops-core`
 
-    "Container image engineering: multi-stage builds, layer-cache ordering, non-root users, distroless and minimal base images, and image-size/attack-surface reduction. Use when writing or reviewing a Dockerfile, shrinking image size, fixing slow builds, or hardening containers before they reach a registry."
+    Container image engineering: multi-stage builds, layer-cache ordering, non-root users, distroless and minimal base images, and image-size/attack-surface reduction. Use when writing or reviewing a Dockerfile, shrinking image size, fixing slow builds, or hardening containers before they reach a registry.
 
     Source: [`skills/devops-core/junior-foundation/docker-containerization-basics/SKILL.md`](https://github.com/mchittineni/cloud-platform-skills/blob/main/skills/devops-core/junior-foundation/docker-containerization-basics/SKILL.md)
 

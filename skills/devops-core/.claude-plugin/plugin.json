@@ -2,7 +2,9 @@
   "name": "devops-core",
   "description": "DevOps Core Progression: 15 production-grade skills (backup-and-disaster-recovery, cicd-pipeline-design, configuration-management-ansible...)",
   "version": "1.2.0",
-  "author": "mchittineni",
+  "author": {
+    "name": "mchittineni"
+  },
   "homepage": "https://github.com/mchittineni/cloud-platform-skills",
   "repository": "https://github.com/mchittineni/cloud-platform-skills",
   "license": "MIT",

@@ -3,7 +3,7 @@
 !!! info "Skill metadata"
     **Name** `container-runtime-security-falco` · **Level** `senior` · **Tags** `falco` `runtime-security` `ebpf` `kubernetes` `secops` `devsecops`
 
-    "Runtime threat detection with Falco and eBPF: custom rule authoring, syscall and Kubernetes audit sources, macros, lists and exceptions for tuning, alert routing, and response playbooks. Use when alerting on attacker behaviour inside a running container such as an interactive shell being opened in production, writing or tuning a noisy Falco rule, or triaging a runtime alert."
+    Runtime threat detection with Falco and eBPF: custom rule authoring, syscall and Kubernetes audit sources, macros, lists and exceptions for tuning, alert routing, and response playbooks. Use when alerting on attacker behaviour inside a running container such as an interactive shell being opened in production, writing or tuning a noisy Falco rule, or triaging a runtime alert.
 
     Source: [`skills/devsecops-and-secops/container-runtime-security-falco/SKILL.md`](https://github.com/mchittineni/cloud-platform-skills/blob/main/skills/devsecops-and-secops/container-runtime-security-falco/SKILL.md)
 

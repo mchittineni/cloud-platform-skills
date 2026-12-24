@@ -3,7 +3,7 @@
 !!! info "Skill metadata"
     **Name** `gcp-gke-autopilot-multi-tenant` · **Level** `senior` · **Tags** `gcp` `gke` `autopilot` `workload-identity` `vpc` `cloud`
 
-    "GKE Autopilot and Standard multi-tenancy: namespace and node isolation, Workload Identity, network policy, Shared VPC topology, VPC Service Controls, and Autopilot vs Standard trade-offs. Use when designing a multi-tenant GKE platform, isolating tenant workloads, or choosing between Autopilot and Standard."
+    GKE Autopilot and Standard multi-tenancy: namespace and node isolation, Workload Identity, network policy, Shared VPC topology, VPC Service Controls, and Autopilot vs Standard trade-offs. Use when designing a multi-tenant GKE platform, isolating tenant workloads, or choosing between Autopilot and Standard.
 
     Source: [`skills/cloud-gcp/gcp-gke-autopilot-multi-tenant/SKILL.md`](https://github.com/mchittineni/cloud-platform-skills/blob/main/skills/cloud-gcp/gcp-gke-autopilot-multi-tenant/SKILL.md)
 

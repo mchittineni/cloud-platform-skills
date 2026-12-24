@@ -3,7 +3,7 @@
 !!! info "Skill metadata"
     **Name** `api-gateway-service-mesh` · **Level** `senior` · **Tags** `api-gateway` `service-mesh` `istio` `envoy` `kong` `platform-engineering`
 
-    "API gateway and service mesh architecture: Istio strict mTLS and authorization policy, VirtualService traffic shifting, Envoy Gateway and Kong ingress, retries/timeouts/outlier detection, and rate limiting. Use when configuring ingress routing, enforcing zero-trust service-to-service traffic, or debugging mesh routing and mTLS failures."
+    API gateway and service mesh architecture: Istio strict mTLS and authorization policy, VirtualService traffic shifting, Envoy Gateway and Kong ingress, retries/timeouts/outlier detection, and rate limiting. Use when configuring ingress routing, enforcing zero-trust service-to-service traffic, or debugging mesh routing and mTLS failures.
 
     Source: [`skills/platform-engineering/api-gateway-service-mesh/SKILL.md`](https://github.com/mchittineni/cloud-platform-skills/blob/main/skills/platform-engineering/api-gateway-service-mesh/SKILL.md)
 

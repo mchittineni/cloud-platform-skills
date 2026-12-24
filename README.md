@@ -11,7 +11,7 @@
 [![Buy me a coffee](https://img.shields.io/badge/Buy%20me%20a%20coffee-FFDD00?style=for-the-badge&logo=buymeacoffee&logoColor=000000)](https://buymeacoffee.com/mchittineni)
 [![GitHub Sponsors](https://img.shields.io/badge/Sponsor-24292F?style=for-the-badge&logo=githubsponsors&logoColor=EA4AAA)](https://github.com/sponsors/mchittineni)
 
-47 production-grade, evaluated engineering skills for **Cloud, Platform, SRE, Security and
+This library contains <!-- sync:skills -->47<!-- /sync --> production-grade, evaluated engineering skills for **Cloud, Platform, SRE, Security and
 FinOps** work — portable across every major AI coding agent, and usable by humans as runbooks,
 ADRs and SOPs.
 
@@ -21,7 +21,7 @@ the anti-patterns that cause incidents.
 
 ## Why this library is different
 
-- **Every skill is evaluated, not just written.** 240 eval cases (at least 3 should-trigger and
+- **Every skill is evaluated, not just written.** <!-- sync:evals -->240<!-- /sync --> eval cases (at least 3 should-trigger and
   2 should-not-trigger per skill) gate CI through an offline harness. It is a quick check of word
   overlap between a prompt and each skill's description, not a model of how an agent picks a skill:
   gated routing is **100%**, with two near-ties between sibling security skills recorded as
@@ -31,8 +31,8 @@ the anti-patterns that cause incidents.
   live in [`evals/model/`](evals/model/).
 - **Every skill is compliance-gated.** A deterministic 8-point inspection covers destructive
   commands, credential leaks, description accuracy, stdlib-only scripts, frontmatter validity,
-  reference resolution, line budget, and eval completeness. Average score: **100/100**, all
-  47 at POWERFUL tier.
+  reference resolution, line budget, and eval completeness. Average score: **100/100**.
+  All <!-- sync:skills -->47<!-- /sync --> skills reached POWERFUL tier.
 - **Progressive disclosure is enforced.** Generated context files carry an index, never full skill
   bodies. Every `SKILL.md` is at most 200 lines. A few skills (`write-a-skill`,
   `policy-as-code-opa-kyverno`) move extra depth into a `references/` folder; most fit in one file.
@@ -205,8 +205,8 @@ python3 scripts/check-release.py --version X.Y.Z           # release consistency
 
 | Gate | Current result |
 | --- | --- |
-| Structure, frontmatter, mirror sync | 47 passed, 0 failed, 0 warnings |
-| Compliance (8-point) | 47/47 POWERFUL, average **100.0**, 0 blockers |
+| Structure, frontmatter, mirror sync | <!-- sync:skills -->47<!-- /sync --> passed, 0 failed, 0 warnings |
+| Compliance (8-point) | <!-- sync:skills -->47<!-- /sync -->/<!-- sync:skills -->47<!-- /sync --> POWERFUL, average **100.0**, 0 blockers |
 | Routing + coverage evals | overall **100.0%** POWERFUL, 2 documented residuals |
 | Held-out routing (reported, not gated) | 42.6% of 94 plain-words prompts reach their skill; 5 of 10 no-skill prompts match nothing |
 | Code examples | 92 blocks checked (JSON, YAML, Bash, Python), 0 findings |
@@ -227,14 +227,14 @@ because a locally green lint run must mean the same thing CI means.
 
 ### Toolchain
 
-| Tool | Version | Pinned in |
-| --- | --- | --- |
-| Python | 3.10+ (CI matrix: 3.10, 3.13) | `pyproject.toml`, workflow matrix |
-| Node.js | 24+ | `package.json` `engines`, `NODE_VERSION` |
-| `markdownlint-cli2` | 0.23.2 | `package.json` |
-| `prettier` | 3.9.6 | `package.json` |
-| `ruff` | 0.16.3 | `RUFF_VERSION` in the `Makefile` |
-| `mkdocs-material` | 9.7.7 | `requirements-dev.txt` |
+| Tool | Version defined in |
+| --- | --- |
+| Python | `pyproject.toml`, workflow matrix |
+| Node.js | `package.json` `engines`, `NODE_VERSION` |
+| `markdownlint-cli2` | `package.json` |
+| `prettier` | `package.json` |
+| `ruff` | `RUFF_VERSION` in the `Makefile` |
+| `mkdocs-material` | `requirements-dev.txt` |
 
 ## Security
 

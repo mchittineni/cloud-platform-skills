@@ -3,7 +3,7 @@
 !!! info "Skill metadata"
     **Name** `gitops-multi-cluster-argo-flux` · **Level** `senior` · **Tags** `gitops` `argocd` `flux` `multi-cluster` `kubernetes` `devops-core`
 
-    "Multi-cluster GitOps with ArgoCD ApplicationSets, app-of-apps topology, and Flux v2: fleet reconciliation, sync waves, prune and self-heal semantics, drift detection. Use when managing many clusters or environments declaratively, deciding how to structure repositories, branches and overlays to promote a release from staging to production, or debugging an Application stuck OutOfSync."
+    Multi-cluster GitOps with ArgoCD ApplicationSets, app-of-apps topology, and Flux v2: fleet reconciliation, sync waves, prune and self-heal semantics, drift detection. Use when managing many clusters or environments declaratively, deciding how to structure repositories, branches and overlays to promote a release from staging to production, or debugging an Application stuck OutOfSync.
 
     Source: [`skills/devops-core/senior-staff-architect/gitops-multi-cluster-argo-flux/SKILL.md`](https://github.com/mchittineni/cloud-platform-skills/blob/main/skills/devops-core/senior-staff-architect/gitops-multi-cluster-argo-flux/SKILL.md)
 

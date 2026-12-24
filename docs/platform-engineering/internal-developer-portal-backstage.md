@@ -3,7 +3,7 @@
 !!! info "Skill metadata"
     **Name** `internal-developer-portal-backstage` · **Level** `staff` · **Tags** `platform-engineering` `backstage` `idp` `golden-paths` `devex`
 
-    "Internal Developer Platform engineering: Backstage software catalog and entity model, Golden Path scaffolder templates, TechDocs, and platform-as-product adoption and DevEx metrics. Use when building self-service so developers can create a new production-ready service in one click, defining golden paths, onboarding services into a catalog, or measuring platform adoption."
+    Internal Developer Platform engineering: Backstage software catalog and entity model, Golden Path scaffolder templates, TechDocs, and platform-as-product adoption and DevEx metrics. Use when building self-service so developers can create a new production-ready service in one click, defining golden paths, onboarding services into a catalog, or measuring platform adoption.
 
     Source: [`skills/platform-engineering/internal-developer-portal-backstage/SKILL.md`](https://github.com/mchittineni/cloud-platform-skills/blob/main/skills/platform-engineering/internal-developer-portal-backstage/SKILL.md)
 

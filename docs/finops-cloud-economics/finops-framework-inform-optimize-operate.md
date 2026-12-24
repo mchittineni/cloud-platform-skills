@@ -3,7 +3,7 @@
 !!! info "Skill metadata"
     **Name** `finops-framework-inform-optimize-operate` · **Level** `senior` · **Tags** `finops` `cost-optimization` `tagging` `kubecost` `cloud-economics`
 
-    "Cloud FinOps: the Inform, Optimize and Operate lifecycle, allocation tagging, showback and chargeback, unit economics, Kubernetes cost attribution with Kubecost and OpenCost, Savings Plans, Reserved Instances and CUD commitment modelling, and waste detection. Use when a cloud bill has jumped unexpectedly and the driver is unknown, when deciding whether to buy commitments, or when charging shared spend back to teams."
+    Cloud FinOps: the Inform, Optimize and Operate lifecycle, allocation tagging, showback and chargeback, unit economics, Kubernetes cost attribution with Kubecost and OpenCost, Savings Plans, Reserved Instances and CUD commitment modelling, and waste detection. Use when a cloud bill has jumped unexpectedly and the driver is unknown, when deciding whether to buy commitments, or when charging shared spend back to teams.
 
     Source: [`skills/finops-cloud-economics/finops-framework-inform-optimize-operate/SKILL.md`](https://github.com/mchittineni/cloud-platform-skills/blob/main/skills/finops-cloud-economics/finops-framework-inform-optimize-operate/SKILL.md)
 
