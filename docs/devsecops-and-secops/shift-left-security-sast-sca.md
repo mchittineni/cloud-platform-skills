@@ -3,7 +3,7 @@
 !!! info "Skill metadata"
     **Name** `shift-left-security-sast-sca` · **Level** `mid` · **Tags** `devsecops` `sast` `sca` `sbom` `semgrep` `trivy` `security`
 
-    "Shift-left security automation: Semgrep SAST, Trivy and Snyk dependency and image scanning, Gitleaks repository scans for committed credentials, and SBOM generation in CycloneDX or SPDX format. Use when adding code, dependency or image scanning to a CI pipeline, when a scanner reports hundreds of findings that developers now ignore and gates need tuning for false positives, or when a customer or auditor asks for an SBOM produced by the build."
+    Shift-left security automation: Semgrep SAST, Trivy and Snyk dependency and image scanning, Gitleaks repository scans for committed credentials, and SBOM generation in CycloneDX or SPDX format. Use when adding code, dependency or image scanning to a CI pipeline, when a scanner reports hundreds of findings that developers now ignore and gates need tuning for false positives, or when a customer or auditor asks for an SBOM produced by the build.
 
     Source: [`skills/devsecops-and-secops/shift-left-security-sast-sca/SKILL.md`](https://github.com/mchittineni/cloud-platform-skills/blob/main/skills/devsecops-and-secops/shift-left-security-sast-sca/SKILL.md)
 

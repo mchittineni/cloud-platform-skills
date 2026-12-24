@@ -18,6 +18,8 @@ import re
 import shutil
 import sys
 
+from frontmatter import field
+
 ROOT = Path(__file__).resolve().parent.parent
 SKILLS = ROOT / "skills"
 DOCS = ROOT / "docs"
@@ -40,17 +42,13 @@ def read(path: Path) -> dict:
     end = text.find("\n---", 4)
     fm, body = text[4:end], text[end + 4 :]
 
-    def field(k: str) -> str:
-        m = re.search(rf"^{k}:\s*(.+)$", fm, re.M)
-        return m.group(1).strip() if m else ""
-
     title_m = re.search(r"^#\s+(.+)$", body, re.M)
     return {
-        "name": field("name"),
-        "description": field("description"),
-        "level": field("level"),
-        "tags": [t.strip() for t in field("tags").strip("[]").split(",") if t.strip()],
-        "title": title_m.group(1) if title_m else field("name"),
+        "name": field(fm, "name"),
+        "description": field(fm, "description"),
+        "level": field(fm, "level"),
+        "tags": [t.strip() for t in field(fm, "tags").strip("[]").split(",") if t.strip()],
+        "title": title_m.group(1) if title_m else field(fm, "name"),
         "domain": path.parent.relative_to(SKILLS).parts[0],
         "body": body,
         "src": path,
@@ -67,7 +65,9 @@ def page(s: dict) -> str:
         f"cloud-platform-skills/blob/main/{s['src'].relative_to(ROOT)})\n"
     )
     # drop the H1 (mkdocs renders the page title) and inject the metadata card
-    body = re.sub(r"^#\s+.+$", f"# {s['title']}\n\n{header}", s["body"].lstrip(), count=1, flags=re.M)
+    body = re.sub(
+        r"^#\s+.+$", lambda _: f"# {s['title']}\n\n{header}", s["body"].lstrip(), count=1, flags=re.M
+    )
     return body.rstrip() + "\n"
 
 

@@ -3,7 +3,7 @@
 !!! info "Skill metadata"
     **Name** `enterprise-iac-governance-terragrunt` · **Level** `staff` · **Tags** `terragrunt` `terraform` `opa` `governance` `devops-core`
 
-    "Enterprise IaC governance: Terragrunt DRY multi-account layouts, generated backends and providers, dependency graphs, and policy-as-code gates with OPA and Conftest. Use when Terraform has been copy-pasted across many accounts or environments, or when non-compliant resources such as S3 buckets that are not encrypted or tagged must be blocked in CI before apply rather than found afterwards."
+    Enterprise IaC governance: Terragrunt DRY multi-account layouts, generated backends and providers, dependency graphs, and policy-as-code gates with OPA and Conftest. Use when Terraform has been copy-pasted across many accounts or environments, or when non-compliant resources such as S3 buckets that are not encrypted or tagged must be blocked in CI before apply rather than found afterwards.
 
     Source: [`skills/devops-core/senior-staff-architect/enterprise-iac-governance-terragrunt/SKILL.md`](https://github.com/mchittineni/cloud-platform-skills/blob/main/skills/devops-core/senior-staff-architect/enterprise-iac-governance-terragrunt/SKILL.md)
 

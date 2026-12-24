@@ -3,7 +3,7 @@
 !!! info "Skill metadata"
     **Name** `azure-aks-enterprise-landing-zones` · **Level** `senior` · **Tags** `azure` `aks` `cni` `workload-identity` `policy` `cloud`
 
-    "Azure AKS enterprise landing zones: Azure CNI Overlay networking and IP planning, private clusters, Entra Workload Identity federation, Azure Policy for Kubernetes, and node-pool topology. Use when building or hardening AKS to an enterprise baseline, when AKS pods must authenticate to Key Vault or other Azure services without any stored secret, or when enforcing Kubernetes governance on Azure."
+    Azure AKS enterprise landing zones: Azure CNI Overlay networking and IP planning, private clusters, Entra Workload Identity federation, Azure Policy for Kubernetes, and node-pool topology. Use when building or hardening AKS to an enterprise baseline, when AKS pods must authenticate to Key Vault or other Azure services without any stored secret, or when enforcing Kubernetes governance on Azure.
 
     Source: [`skills/cloud-azure/azure-aks-enterprise-landing-zones/SKILL.md`](https://github.com/mchittineni/cloud-platform-skills/blob/main/skills/cloud-azure/azure-aks-enterprise-landing-zones/SKILL.md)
 

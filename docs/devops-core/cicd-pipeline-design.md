@@ -3,7 +3,7 @@
 !!! info "Skill metadata"
     **Name** `cicd-pipeline-design` · **Level** `mid` · **Tags** `cicd` `github-actions` `gitlab-ci` `automation` `devops-core`
 
-    "CI/CD pipeline architecture for GitHub Actions and GitLab CI: matrix testing, dependency caching, OIDC keyless cloud authentication, security gating, and concurrency control. Use when a pipeline is slow because every job reinstalls dependencies, when long-lived AWS or cloud access keys stored as CI secrets must be removed, or when building, gating and speeding up a build-test-deploy workflow."
+    CI/CD pipeline architecture for GitHub Actions and GitLab CI: matrix testing, dependency caching, OIDC keyless cloud authentication, security gating, and concurrency control. Use when a pipeline is slow because every job reinstalls dependencies, when long-lived AWS or cloud access keys stored as CI secrets must be removed, or when building, gating and speeding up a build-test-deploy workflow.
 
     Source: [`skills/devops-core/mid-level-automation/cicd-pipeline-design/SKILL.md`](https://github.com/mchittineni/cloud-platform-skills/blob/main/skills/devops-core/mid-level-automation/cicd-pipeline-design/SKILL.md)
 

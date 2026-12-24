@@ -3,7 +3,7 @@
 !!! info "Skill metadata"
     **Name** `supply-chain-security-slsa-sigstore` · **Level** `senior` · **Tags** `supply-chain` `sigstore` `cosign` `slsa` `provenance` `sbom-attestation` `devsecops`
 
-    "Software supply chain security: keyless Sigstore/cosign signing with OIDC, SLSA build levels, in-toto provenance attestations, SBOM attestation, and signature plus identity verification enforced at Kubernetes admission with Kyverno or the sigstore policy-controller. Use when release artifacts or container images need signing, provenance or attestation, when a customer or auditor asks which SLSA level a build meets, or when only trusted and verified images should be allowed to run in a cluster."
+    Software supply chain security: keyless Sigstore/cosign signing with OIDC, SLSA build levels, in-toto provenance attestations, SBOM attestation, and signature plus identity verification enforced at Kubernetes admission with Kyverno or the sigstore policy-controller. Use when release artifacts or container images need signing, provenance or attestation, when a customer or auditor asks which SLSA level a build meets, or when only trusted and verified images should be allowed to run in a cluster.
 
     Source: [`skills/devsecops-and-secops/supply-chain-security-slsa-sigstore/SKILL.md`](https://github.com/mchittineni/cloud-platform-skills/blob/main/skills/devsecops-and-secops/supply-chain-security-slsa-sigstore/SKILL.md)
 

@@ -3,7 +3,7 @@
 !!! info "Skill metadata"
     **Name** `aws-landing-zone-networking` · **Level** `staff` · **Tags** `aws` `landing-zone` `control-tower` `organizations` `transit-gateway` `ipam` `networking` `cloud`
 
-    "AWS multi-account landing zone and network foundation: AWS Organizations OU and account structure, Control Tower landing zone, Account Factory and controls, a Log Archive and Security Tooling account pair, VPC IPAM address space and CIDR planning, Transit Gateway vs Cloud WAN, and centralized egress through NAT gateways and AWS Network Firewall. Use when an AWS estate has sprawled into dozens of unmanaged member account IDs with no OU structure, when VPCs reuse overlapping CIDRs and cannot be connected, or when every account pays for its own NAT gateways and outbound internet traffic is not inspected."
+    AWS multi-account landing zone and network foundation: AWS Organizations OU and account structure, Control Tower landing zone, Account Factory and controls, a Log Archive and Security Tooling account pair, VPC IPAM address space and CIDR planning, Transit Gateway vs Cloud WAN, and centralized egress through NAT gateways and AWS Network Firewall. Use when an AWS estate has sprawled into dozens of unmanaged member account IDs with no OU structure, when VPCs reuse overlapping CIDRs and cannot be connected, or when every account pays for its own NAT gateways and outbound internet traffic is not inspected.
 
     Source: [`skills/cloud-aws/aws-landing-zone-networking/SKILL.md`](https://github.com/mchittineni/cloud-platform-skills/blob/main/skills/cloud-aws/aws-landing-zone-networking/SKILL.md)
 

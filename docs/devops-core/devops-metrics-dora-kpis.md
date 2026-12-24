@@ -3,7 +3,7 @@
 !!! info "Skill metadata"
     **Name** `devops-metrics-dora-kpis` · **Level** `senior` · **Tags** `dora` `metrics` `kpis` `devops-core` `continuous-delivery` `analytics`
 
-    "DORA metrics instrumentation: deployment frequency, lead time for changes, change failure rate, and time to restore, with PromQL dashboards, benchmark bands, and anti-gaming guidance. Use when measuring delivery performance, building an engineering-metrics dashboard, or diagnosing why throughput or stability is poor."
+    DORA metrics instrumentation: deployment frequency, lead time for changes, change failure rate, and time to restore, with PromQL dashboards, benchmark bands, and anti-gaming guidance. Use when measuring delivery performance, building an engineering-metrics dashboard, or diagnosing why throughput or stability is poor.
 
     Source: [`skills/devops-core/devops-metrics-dora-kpis/SKILL.md`](https://github.com/mchittineni/cloud-platform-skills/blob/main/skills/devops-core/devops-metrics-dora-kpis/SKILL.md)
 

@@ -3,7 +3,7 @@
 !!! info "Skill metadata"
     **Name** `cloud-security-posture-cspm-cis` · **Level** `senior` · **Tags** `cspm` `prowler` `cis-benchmark` `cloud-security` `iam` `secops`
 
-    "Cloud Security Posture Management: Prowler and ScoutSuite multi-cloud audits, CIS Benchmark baselines for AWS, Azure and GCP, over-permissive IAM discovery, and exception workflow. Use when auditing an account or organization's security posture, finding unused and over-permissive permissions across hundreds of roles, preparing for a CIS or compliance review, or triaging misconfiguration findings."
+    Cloud Security Posture Management: Prowler and ScoutSuite multi-cloud audits, CIS Benchmark baselines for AWS, Azure and GCP, over-permissive IAM discovery, and exception workflow. Use when auditing an account or organization's security posture, finding unused and over-permissive permissions across hundreds of roles, preparing for a CIS or compliance review, or triaging misconfiguration findings.
 
     Source: [`skills/devsecops-and-secops/cloud-security-posture-cspm-cis/SKILL.md`](https://github.com/mchittineni/cloud-platform-skills/blob/main/skills/devsecops-and-secops/cloud-security-posture-cspm-cis/SKILL.md)
 

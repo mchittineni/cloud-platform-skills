@@ -3,7 +3,7 @@
 !!! info "Skill metadata"
     **Name** `linux-sysadmin-troubleshooting` · **Level** `junior` · **Tags** `linux` `sysadmin` `bash` `networking` `troubleshooting` `devops-core`
 
-    "Linux host troubleshooting with the USE method (Utilization, Saturation, Errors): high load average, memory pressure and OOM kills, disk and inode exhaustion, I/O wait, processes hung in D state, socket and DNS failures. Use when a server or VM is degraded, crawling, or unresponsive and needs live hands-on diagnosis, when writes fail with 'No space left on device' despite free space, or when a stuck process must be traced."
+    Linux host troubleshooting with the USE method (Utilization, Saturation, Errors): high load average, memory pressure and OOM kills, disk and inode exhaustion, I/O wait, processes hung in D state, socket and DNS failures. Use when a server or VM is degraded, crawling, or unresponsive and needs live hands-on diagnosis, when writes fail with 'No space left on device' despite free space, or when a stuck process must be traced.
 
     Source: [`skills/devops-core/junior-foundation/linux-sysadmin-troubleshooting/SKILL.md`](https://github.com/mchittineni/cloud-platform-skills/blob/main/skills/devops-core/junior-foundation/linux-sysadmin-troubleshooting/SKILL.md)
 

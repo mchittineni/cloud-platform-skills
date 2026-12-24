@@ -3,7 +3,7 @@
 !!! info "Skill metadata"
     **Name** `aws-cloud-migration-strategies` · **Level** `senior` · **Tags** `aws` `migration` `6rs` `dms` `mgn` `cloud-migration`
 
-    "AWS migration planning: the 6Rs framework (rehost, replatform, refactor, repurchase, retain, retire), discovery and wave planning, MGN server migration, DMS data cutover with CDC, and rollback criteria. Use when planning a datacenter exit or lease expiry, deciding whether a legacy monolith should be rehosted or refactored, or moving a large Oracle, SQL Server or Postgres database with minimal downtime."
+    AWS migration planning: the 6Rs framework (rehost, replatform, refactor, repurchase, retain, retire), discovery and wave planning, MGN server migration, DMS data cutover with CDC, and rollback criteria. Use when planning a datacenter exit or lease expiry, deciding whether a legacy monolith should be rehosted or refactored, or moving a large Oracle, SQL Server or Postgres database with minimal downtime.
 
     Source: [`skills/cloud-aws/aws-cloud-migration-strategies/SKILL.md`](https://github.com/mchittineni/cloud-platform-skills/blob/main/skills/cloud-aws/aws-cloud-migration-strategies/SKILL.md)
 

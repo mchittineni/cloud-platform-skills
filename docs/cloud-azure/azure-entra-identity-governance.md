@@ -3,7 +3,7 @@
 !!! info "Skill metadata"
     **Name** `azure-entra-identity-governance` · **Level** `senior` · **Tags** `azure` `entra-id` `rbac` `pim` `conditional-access` `workload-identity` `identity-governance`
 
-    "Microsoft Entra ID and Azure RBAC governance: custom roles and management-group role assignments, Privileged Identity Management eligible vs active assignments with approval and expiry, Conditional Access MFA and legacy-auth blocking with break-glass exclusions, managed identities, workload identity federation, and access reviews. Use when engineers hold permanent Owner on production subscriptions and need just-in-time elevation with an approver, when GitHub Actions deploys to Azure with a stored service principal secret, when every user must be forced onto MFA and old IMAP/POP clients blocked without locking admins out, or when auditors ask who still has access."
+    Microsoft Entra ID and Azure RBAC governance: custom roles and management-group role assignments, Privileged Identity Management eligible vs active assignments with approval and expiry, Conditional Access MFA and legacy-auth blocking with break-glass exclusions, managed identities, workload identity federation, and access reviews. Use when engineers hold permanent Owner on production subscriptions and need just-in-time elevation with an approver, when GitHub Actions deploys to Azure with a stored service principal secret, when every user must be forced onto MFA and old IMAP/POP clients blocked without locking admins out, or when auditors ask who still has access.
 
     Source: [`skills/cloud-azure/azure-entra-identity-governance/SKILL.md`](https://github.com/mchittineni/cloud-platform-skills/blob/main/skills/cloud-azure/azure-entra-identity-governance/SKILL.md)
 

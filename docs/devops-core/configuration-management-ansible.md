@@ -3,7 +3,7 @@
 !!! info "Skill metadata"
     **Name** `configuration-management-ansible` · **Level** `mid` · **Tags** `ansible` `configuration-management` `yaml` `automation` `devops-core`
 
-    "Ansible configuration management: idempotent playbooks, role architecture, group_vars and host_vars layout, Jinja2 templating, Vault-encrypted variables, and check-mode verification. Use when applying a hardening or CIS baseline repeatably across many Ubuntu or RHEL hosts, refactoring a monolithic playbook into roles, or fixing a playbook that reports 'changed' on every run."
+    Ansible configuration management: idempotent playbooks, role architecture, group_vars and host_vars layout, Jinja2 templating, Vault-encrypted variables, and check-mode verification. Use when applying a hardening or CIS baseline repeatably across many Ubuntu or RHEL hosts, refactoring a monolithic playbook into roles, or fixing a playbook that reports 'changed' on every run.
 
     Source: [`skills/devops-core/configuration-management-ansible/SKILL.md`](https://github.com/mchittineni/cloud-platform-skills/blob/main/skills/devops-core/configuration-management-ansible/SKILL.md)
 

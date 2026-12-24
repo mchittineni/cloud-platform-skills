@@ -3,7 +3,7 @@
 !!! info "Skill metadata"
     **Name** `helm-kubernetes-deployment` · **Level** `mid` · **Tags** `helm` `kubernetes` `k8s` `packaging` `devops-core`
 
-    "Helm chart engineering: chart/subchart layout, values schema validation, hardened Deployment templates (probes, resources, securityContext, PDB), and release lifecycle with rollback. Use when authoring or reviewing a Helm chart, templating Kubernetes manifests, or debugging a failed or stuck Helm release."
+    Helm chart engineering: chart/subchart layout, values schema validation, hardened Deployment templates (probes, resources, securityContext, PDB), and release lifecycle with rollback. Use when authoring or reviewing a Helm chart, templating Kubernetes manifests, or debugging a failed or stuck Helm release.
 
     Source: [`skills/devops-core/mid-level-automation/helm-kubernetes-deployment/SKILL.md`](https://github.com/mchittineni/cloud-platform-skills/blob/main/skills/devops-core/mid-level-automation/helm-kubernetes-deployment/SKILL.md)
 

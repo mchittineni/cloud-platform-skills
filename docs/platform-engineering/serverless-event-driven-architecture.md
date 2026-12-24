@@ -3,7 +3,7 @@
 !!! info "Skill metadata"
     **Name** `serverless-event-driven-architecture` · **Level** `senior` · **Tags** `serverless` `lambda` `eventbridge` `sqs` `step-functions` `platform-engineering`
 
-    "AWS serverless and event-driven architecture: Lambda concurrency, EventBridge routing, SQS standard and FIFO queues with MessageGroupId ordering, Step Functions orchestration, dead-letter queues with redrive, idempotency, and cold-start mitigation. Use when designing event-driven flows, choosing FIFO versus standard for per-customer ordering at high throughput, or when events are lost, duplicated or throttled."
+    AWS serverless and event-driven architecture: Lambda concurrency, EventBridge routing, SQS standard and FIFO queues with MessageGroupId ordering, Step Functions orchestration, dead-letter queues with redrive, idempotency, and cold-start mitigation. Use when designing event-driven flows, choosing FIFO versus standard for per-customer ordering at high throughput, or when events are lost, duplicated or throttled.
 
     Source: [`skills/platform-engineering/serverless-event-driven-architecture/SKILL.md`](https://github.com/mchittineni/cloud-platform-skills/blob/main/skills/platform-engineering/serverless-event-driven-architecture/SKILL.md)
 

@@ -3,7 +3,7 @@
 !!! info "Skill metadata"
     **Name** `performance-load-testing` · **Level** `mid` · **Tags** `performance` `load-testing` `k6` `locust` `benchmarking` `sre`
 
-    "Performance engineering with k6 and Locust: load, stress, spike and soak profiles, virtual users (VUs), latency percentiles (p95/p99), threshold-gated tests in CI, and bottleneck profiling. Use when writing a k6 or Locust script, deciding whether an API can handle a peak traffic event, capacity planning before launch, or investigating why average latency looks fine while users report slowness."
+    Performance engineering with k6 and Locust: load, stress, spike and soak profiles, virtual users (VUs), latency percentiles (p95/p99), threshold-gated tests in CI, and bottleneck profiling. Use when writing a k6 or Locust script, deciding whether an API can handle a peak traffic event, capacity planning before launch, or investigating why average latency looks fine while users report slowness.
 
     Source: [`skills/devops-core/performance-load-testing/SKILL.md`](https://github.com/mchittineni/cloud-platform-skills/blob/main/skills/devops-core/performance-load-testing/SKILL.md)
 
