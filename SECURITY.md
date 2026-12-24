@@ -33,7 +33,7 @@ Threats we actively gate against, in severity order:
 | --- | --- | --- |
 | 1 | **Agent hijacking** — a skill contains instructions that redirect the agent (exfiltrate environment variables, POST secrets to an external host, "ignore previous instructions", disable safety checks) | `scripts/compliance-check.py` scans every skill for agent-directed-harm and exfiltration patterns; any hit is a blocker |
 | 2 | **Destructive command as routine guidance** — `rm -rf /`, raw-device `dd`, `mkfs`, `chmod 777 /`, firewall teardown, pipe-remote-script-to-shell | Pattern-scanned as blockers by `compliance-check.py`; reviewers reject unguarded destructive examples |
-| 3 | **Credential leakage** — a real key, token, private key or JWT pasted into an example | `compliance-check.py` credential patterns + `gitleaks` in CI + `detect-secrets` pre-commit hook |
+| 3 | **Credential leakage** — a real key, token, private key or JWT pasted into an example | `compliance-check.py` credential patterns in CI, plus local Gitleaks and the `detect-secrets` pre-commit hook |
 | 4 | **Supply-chain tampering via CI** — a compromised third-party action reading repository secrets or writing to the repo | Least-privilege `permissions:` per job, every action pinned to a full commit SHA whose tag comment is verified, `persist-credentials: false`, no `pull_request_target`, no secrets in PR-triggered jobs, owned and expiring pin exceptions (W01–W12) |
 | 5 | **Toolchain substitution** — CI silently running a different lint or scan version than a reviewer ran, so a green local check hides what CI would catch (or vice versa) | One pin per tool, each with a single home; W13 fails any workflow that hardcodes a second copy, and CI invokes the same `make lint` a developer does |
 | 6 | **Dependency CVEs** — limited to the docs toolchain (`requirements-dev.txt`) and the lint toolchain (`package.json`); no runtime dependencies exist | Dependabot on `github-actions`, `pip` and `npm`, dependency review on PRs |
@@ -60,9 +60,10 @@ python3 scripts/audit-workflows.py             # CI least-privilege, pinning, in
 python3 scripts/validate-skills.py --strict    # structure and reference integrity
 ```
 
-CI additionally runs `gitleaks` (full history on schedule), CodeQL on the Python tooling, and
-dependency review on pull requests. Bundled skill scripts are enforced stdlib-only, so no skill
-can pull an external package into a consumer's environment.
+The security workflow checks skill content and workflow configuration and runs dependency review on
+public pull requests. Install Gitleaks to include a local Git history scan when running `make scan`.
+Install the `detect-secrets` pre-commit hook with `make hooks`. Bundled skill scripts are enforced
+stdlib-only, so no skill can pull an external package into a consumer's environment.
 
 **On verifying pins.** A SHA pin is only as good as the review behind it. Both halves are checked:
 the SHA must be 40 hex characters (W04), and the version in the trailing comment must actually
