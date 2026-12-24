@@ -19,6 +19,7 @@ All notable changes to this repository. Versioning follows `CONTRIBUTING.md`.
 
 ### Fixed
 
+- **CI/CD examples**: authenticate GitHub Container Registry pushes and run every Jest shard on Node.js 22 and 24.
 - **scripting-and-automation**: release the Bash template's directory lock when the owner exits.
 
 ## [1.2.0] - 2026-12-18

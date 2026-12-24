@@ -77,7 +77,7 @@ jobs:
           ignore-unfixed: true
 
   build-and-push:
-    name: Build & Push Container (OIDC)
+    name: Build & Push Container
     needs: [lint-and-test, security-scan]
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
@@ -85,6 +85,13 @@ jobs:
       - uses: actions/checkout@v7
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v4
+
+      - name: Log in to GitHub Container Registry
+        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
       
       - name: Build & Push Image
         uses: docker/build-push-action@v7
@@ -108,6 +115,9 @@ jobs:
 
 ## 3. Matrix Testing & Cache Strategy
 
+For a Jest test script, run both shards on each supported Node.js version. Jest counts shards
+from 1. [Jest CLI options](https://jestjs.io/docs/cli#--shard)
+
 ```yaml
 jobs:
   test:
@@ -115,13 +125,9 @@ jobs:
       fail-fast: false          # one shard failing must not hide the others
       max-parallel: 6
       matrix:
-        node: ["20", "22"]
-        os: [ubuntu-latest]
-        include:
-          - node: "22"
-            os: ubuntu-latest
-            coverage: true      # collect coverage once, not per cell
-    runs-on: ${{ matrix.os }}
+        node: ["22", "24"]
+        shard: [1, 2]
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -129,7 +135,7 @@ jobs:
           node-version: ${{ matrix.node }}
           cache: npm           # keyed on package-lock.json hash
       - run: npm ci            # never `npm install` in CI
-      - run: npm test -- --shard=${{ strategy.job-index }}/${{ strategy.job-total }}
+      - run: npm test -- --shard=${{ matrix.shard }}/2
 ```
 
 Cache rules that actually cut minutes:
@@ -157,8 +163,8 @@ variables:
     paths: [.npm/]
   script: [npm ci --cache .npm --prefer-offline, npm test]
 
-test:node20: { <<: *test, image: node:20 }
 test:node22: { <<: *test, image: node:22 }
+test:node24: { <<: *test, image: node:24 }
 
 deploy:prod:
   stage: deploy
