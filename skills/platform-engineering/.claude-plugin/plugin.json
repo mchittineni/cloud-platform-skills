@@ -1,7 +1,7 @@
 {
   "name": "platform-engineering",
   "description": "Platform Engineering: 5 production-grade skills (api-gateway-service-mesh, cloud-native-microservices-patterns, internal-developer-portal-backstage...)",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "author": {
     "name": "mchittineni"
   },

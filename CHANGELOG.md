@@ -2,6 +2,19 @@
 
 All notable changes to this repository. Versioning follows `CONTRIBUTING.md`.
 
+## [1.2.1] - 2026-12-24
+
+### Fixed
+
+- **ci**: preserve expected workflow exit statuses
+- report unverified release cycles as an error
+- document actual CI and local security checks
+- **scripting**: release the Bash directory lock on exit
+- align the skill line budget across validators (#64)
+- generate current documentation metadata (#69)
+- generate valid Claude plugin author metadata (#73)
+- render documentation formulas and reference links (#67)
+
 ## [Unreleased]
 
 ### Fixed
