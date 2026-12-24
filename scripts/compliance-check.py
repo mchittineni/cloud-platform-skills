@@ -35,6 +35,7 @@ ROOT = Path(__file__).resolve().parent.parent
 SKILLS = ROOT / "skills"
 
 LINE_CEILING = 500
+LINE_BUDGET_JUSTIFIED = re.compile(r"<!--\s*line-budget-justified:")
 STDLIB_OK = {
     "argparse",
     "ast",
@@ -328,7 +329,7 @@ def check_skill(path: Path) -> dict:
 
     # 7 — line ceiling
     lines = len(text.splitlines())
-    if lines > LINE_CEILING and "<!-- line-budget-justified:" not in text:
+    if lines > LINE_CEILING and not LINE_BUDGET_JUSTIFIED.search(text):
         add(7, "major", f"{lines} lines exceeds the {LINE_CEILING}-line ceiling without justification")
 
     # 8 — evals present and meaningful
