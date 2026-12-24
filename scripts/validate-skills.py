@@ -435,8 +435,13 @@ def main() -> int:
     for sf in skill_files:
         errs, warns, advisories = validate(sf, known_names)
         report.append(
-            {"skill": sf.parent.name, "path": str(sf.relative_to(ROOT)), "errors": errs, "warnings": warns,
-             "advisories": advisories}
+            {
+                "skill": sf.parent.name,
+                "path": str(sf.relative_to(ROOT)),
+                "errors": errs,
+                "warnings": warns,
+                "advisories": advisories,
+            }
         )
         if errs:
             failed += 1

@@ -11,7 +11,6 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-
 SCRIPTS = Path(__file__).resolve().parent
 AUTHOR_SKILL = SCRIPTS.parent / "skills" / "productivity" / "write-a-skill"
 
@@ -46,7 +45,9 @@ class LineBudgetTests(unittest.TestCase):
                 base = path.read_text(encoding="utf-8").splitlines()
                 if justified:
                     base.append("<!-- line-budget-justified: Extended reference example. -->")
-                path.write_text("\n".join(base + ["Extra fixture text."] * (lines - len(base))) + "\n", encoding="utf-8")
+                path.write_text(
+                    "\n".join(base + ["Extra fixture text."] * (lines - len(base))) + "\n", encoding="utf-8"
+                )
 
                 output = io.StringIO()
                 with (
@@ -58,9 +59,17 @@ class LineBudgetTests(unittest.TestCase):
                     self.assertEqual(validation.main(), int(rejected), output.getvalue())
                 self.assertEqual("comfort budget" in output.getvalue(), advisory)
 
-                author = subprocess.run(
-                    [sys.executable, str(AUTHOR_SKILL / "scripts" / "skill_structure_validator.py"), str(skill)],
-                    capture_output=True, encoding="utf-8", errors="replace", check=False,
+                # The test runs a fixed repository validator with a temporary fixture.
+                author = subprocess.run(  # noqa: S603
+                    [
+                        sys.executable,
+                        str(AUTHOR_SKILL / "scripts" / "skill_structure_validator.py"),
+                        str(skill),
+                    ],
+                    capture_output=True,
+                    encoding="utf-8",
+                    errors="replace",
+                    check=False,
                 )
                 self.assertEqual(author.returncode, int(rejected), author.stdout + author.stderr)
                 self.assertEqual("comfort budget" in author.stdout, advisory)
