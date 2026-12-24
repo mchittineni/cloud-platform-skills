@@ -36,7 +36,8 @@ VALID_LEVELS = ["junior", "mid", "senior", "staff", "principal", "all"]
 VALID_RUNTIMES = ["antigravity", "claude", "codex", "copilot", "cursor", "gemini"]
 
 DESC_MIN, DESC_MAX = 120, 700  # hard bounds; Claude truncates ~1024 chars
-BODY_WARN_LINES, BODY_FAIL_LINES = 200, 400
+BODY_COMFORT_LINES, BODY_FAIL_LINES = 200, 500
+LINE_BUDGET_JUSTIFIED = re.compile(r"<!--\s*line-budget-justified:")
 TAGS_MIN, TAGS_MAX = 3, 8
 
 TRIGGER_RE = re.compile(r"\buse (when|for|while)\b", re.I)
@@ -119,10 +120,11 @@ def strip_code_fences(body: str) -> str:
 def validate(path: Path, known_names: set[str]):
     errors: list[str] = []
     warnings: list[str] = []
+    advisories: list[str] = []
     text = path.read_text(encoding="utf-8")
     meta, body = parse_frontmatter(text)
     if meta is None:
-        return [f"Frontmatter: {body}"], []
+        return [f"Frontmatter: {body}"], [], []
 
     for unsafe_key in meta.pop("__yaml_unsafe__", []):
         errors.append(
@@ -222,14 +224,14 @@ def validate(path: Path, known_names: set[str]):
             )
 
     line_count = len(text.splitlines())
-    if line_count > BODY_FAIL_LINES:
+    if line_count > BODY_FAIL_LINES and not LINE_BUDGET_JUSTIFIED.search(text):
         errors.append(
             f"body: {line_count} lines exceeds the {BODY_FAIL_LINES}-line ceiling; "
-            "move depth into references/ (progressive disclosure)"
+            "move depth into references/ or add <!-- line-budget-justified: reason -->"
         )
-    elif line_count > BODY_WARN_LINES:
-        warnings.append(
-            f"body: {line_count} lines is past the {BODY_WARN_LINES}-line comfort budget; "
+    elif line_count > BODY_COMFORT_LINES:
+        advisories.append(
+            f"body: {line_count} lines is past the {BODY_COMFORT_LINES}-line comfort budget; "
             "consider references/"
         )
 
@@ -264,7 +266,7 @@ def validate(path: Path, known_names: set[str]):
         if ref.count("-") >= 2 and ref not in known_names and f"-> `{ref}`" in prose:
             errors.append(f"cross-reference: `{ref}` does not match any skill in this library")
 
-    return errors, warnings
+    return errors, warnings, advisories
 
 
 def check_sync(skill_files: list[Path]) -> list[str]:
@@ -431,9 +433,15 @@ def main() -> int:
     no_sources: list[str] = []
 
     for sf in skill_files:
-        errs, warns = validate(sf, known_names)
+        errs, warns, advisories = validate(sf, known_names)
         report.append(
-            {"skill": sf.parent.name, "path": str(sf.relative_to(ROOT)), "errors": errs, "warnings": warns}
+            {
+                "skill": sf.parent.name,
+                "path": str(sf.relative_to(ROOT)),
+                "errors": errs,
+                "warnings": warns,
+                "advisories": advisories,
+            }
         )
         if errs:
             failed += 1
@@ -478,6 +486,8 @@ def main() -> int:
                 print(f"PASS  {r['path']}")
             for w in r["warnings"]:
                 print(f"      ! {w}")
+            for advice in r["advisories"]:
+                print(f"      Advisory: {advice}")
         if dupes:
             print("\nDuplicate skill names (must be unique across the library):")
             for d in dupes:
