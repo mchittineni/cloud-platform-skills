@@ -31,6 +31,8 @@ IFS=$'\n\t'
 
 readonly SCRIPT_NAME="$(basename "${0}")"
 readonly LOG_FILE="/tmp/${SCRIPT_NAME}.log"
+readonly LOCK_DIR="${TMPDIR:-/tmp}/${SCRIPT_NAME}.lock"
+LOCK_HELD=0
 
 log() {
     local level="${1}"
@@ -43,19 +45,26 @@ log() {
 
 cleanup() {
     local exit_code=$?
-    log "INFO" "Cleaning up temporary resources (exit code: ${exit_code})..."
-    rm -f /tmp/lock.$$ 2>/dev/null || true
+    if (( LOCK_HELD )); then
+        rmdir -- "${LOCK_DIR}" 2>/dev/null || true
+    fi
+    log "INFO" "Cleaning up temporary resources (exit code: ${exit_code})..." || true
     exit "${exit_code}"
 }
-trap cleanup EXIT INT TERM
+trap cleanup EXIT
+trap 'exit 130' INT
+trap 'exit 143' TERM
 
-# Ensure single execution with lockfile
+# Ensure single execution with an atomic directory lock.
 lock() {
-    if ! mkdir /tmp/script.lock 2>/dev/null; then
+    if mkdir -- "${LOCK_DIR}" 2>/dev/null; then
+        LOCK_HELD=1
+    else
         log "ERROR" "Another instance of ${SCRIPT_NAME} is already running."
         exit 1
     fi
 }
+lock
 ```
 
 ---
