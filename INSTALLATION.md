@@ -44,10 +44,10 @@ carry the FinOps or Azure catalogue in context.
 | `finops-cloud-economics` | 1 |
 | `productivity` | 1 |
 
-After changing a skill locally, reload without restarting the session:
+After installing or updating a plugin, reload it in the current session:
 
 ```text
-/plugin reload
+/reload-plugins
 ```
 
 ### Option B — clone
@@ -58,13 +58,20 @@ cd cloud-platform-skills
 ```
 
 `.claude/skills/` is already committed and current, so the clone is ready to use as a project.
-Claude Code also reads `~/.claude/skills`, so for a machine-wide install copy or symlink the
-generated tree there:
+Claude Code also reads individual skill folders under `~/.claude/skills`. From the clone, copy
+the skill you want to use across projects:
 
 ```bash
-python3 scripts/sync-all.py --only claude    # or: bash scripts/export-to-claude.sh
-ln -s "$PWD/.claude/skills" ~/.claude/skills # machine-wide; symlink tracks later edits
+skill=terraform-iac-modules
+mkdir -p "$HOME/.claude/skills"
+destination="$HOME/.claude/skills/$skill"
+if [ ! -e "$destination" ] && [ ! -L "$destination" ]; then
+  cp -R "$PWD/.claude/skills/$skill" "$destination"
+fi
 ```
+
+Repeat with each skill name you want. The command skips existing folders and links with that name.
+If your system supports directory symlinks, use `ln -s` in place of `cp -R` to follow edits in the clone.
 
 ## Use the skills in your own project
 
@@ -212,8 +219,8 @@ make hooks     # install the same gates as pre-commit hooks
 | Runtime | Remove |
 | --- | --- |
 | Claude Code (marketplace) | `/plugin uninstall <domain>@cloud-platform-skills` |
-| Claude Code (clone) | remove the `~/.claude/skills` symlink, then delete the clone |
-| Gemini / Antigravity | delete `~/.gemini/skills/` (and the clone for `.agents/`) |
+| Claude Code (clone) | Remove only the individual copies or links you added under `~/.claude/skills/`. If you linked the whole directory with an older guide, verify it points to this clone before removing that symlink. |
+| Gemini / Antigravity | For a global install, remove only the individual copies or links from this library under `~/.gemini/skills/`. For a workspace install, remove the clone when you no longer need it. |
 | Cursor | delete `.cursor/rules/00-index.mdc` and `.cursor/rules/skills/` |
 | Codex / Copilot | delete the cloned repository |
 | Your own project | delete the skill's folder from `.agents/skills/`, `.claude/skills/` or `.github/skills/` |
