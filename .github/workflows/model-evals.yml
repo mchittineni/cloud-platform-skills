@@ -52,15 +52,16 @@ jobs:
           [[ "$MAX_COST_USD" =~ ^[0-9]+(\.[0-9]+)?$ ]] || { echo "::error::max_cost_usd must be a number"; exit 1; }
           [[ "$MODEL" =~ ^[a-z0-9.-]+$ ]] || { echo "::error::model must be a model id"; exit 1; }
           mkdir -p model-eval-results
+          shopt -s nullglob
           status=0
           for dir in evals/model/*/; do
             plugin="$(basename "$dir")"
             echo "::group::${plugin}"
+            rc=0
             npx --yes "@anthropic-ai/claude-code@${CLAUDE_CODE_VERSION}" plugin eval "skills/${plugin}" \
               --eval-dir "${GITHUB_WORKSPACE}/${dir}" --ablation with-without --trust-plugin --no-publish \
               --model "$MODEL" --judge-model "$JUDGE_MODEL" --max-cost-usd "$MAX_COST_USD" \
-              --threshold 0 --output-dir "model-eval-results/${plugin}" --json "model-eval-results/${plugin}.json"
-            rc=$?
+              --threshold 0 --output-dir "model-eval-results/${plugin}" --json "model-eval-results/${plugin}.json" || rc=$?
             echo "::endgroup::"
             if [ "$rc" -ne 0 ]; then status=$rc; echo "::warning::${plugin}: claude plugin eval exited ${rc}"; fi
           done

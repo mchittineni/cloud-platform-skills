@@ -121,9 +121,11 @@ bump: ## Set every plugin.json to VERSION=x.y.z
 ## ---------------------------------------------------------------- security
 
 scan: compliance workflows ## Local security pass (skill content + CI posture)
-	@command -v gitleaks >/dev/null 2>&1 \
-	  && gitleaks detect --config .gitleaks.toml --redact --verbose \
-	  || echo "note: gitleaks not installed locally — CI runs it (see .github/workflows/security.yml)"
+	@if command -v gitleaks >/dev/null 2>&1; then \
+	  gitleaks detect --config .gitleaks.toml --redact --verbose; \
+	else \
+	  echo "note: install gitleaks to include a local Git history scan"; \
+	fi
 
 secrets-baseline: ## Create/refresh the detect-secrets baseline for pre-commit
 	@command -v detect-secrets >/dev/null 2>&1 || (echo "pip install detect-secrets"; exit 2)
