@@ -171,9 +171,25 @@ deploy:prod:
   environment: { name: production, url: https://app.example.com }
   rules: [{ if: '$CI_COMMIT_BRANCH == "main"', when: manual }]
   script:
-    - aws sts assume-role-with-web-identity --role-arn "$AWS_ROLE_ARN"
-        --web-identity-token "$AWS_ID_TOKEN" --role-session-name gitlab-$CI_JOB_ID
+    - |
+      set +x
+      set -eu
+      : "${AWS_ROLE_ARN:?Set AWS_ROLE_ARN for this job}"
+      : "${AWS_ID_TOKEN:?GitLab did not supply an OIDC token}"
+      AWS_WEB_IDENTITY_TOKEN_FILE=$(mktemp)
+      trap 'rm -f "$AWS_WEB_IDENTITY_TOKEN_FILE"' EXIT
+      printf '%s' "$AWS_ID_TOKEN" > "$AWS_WEB_IDENTITY_TOKEN_FILE"
+      unset AWS_ID_TOKEN
+      export AWS_WEB_IDENTITY_TOKEN_FILE AWS_ROLE_ARN
+      export AWS_ROLE_SESSION_NAME="gitlab-$CI_JOB_ID"
+      aws sts get-caller-identity
 ```
+
+Set `AWS_ROLE_ARN` to the deployment role and configure its trust policy for the GitLab
+project, branch, and token audience. The runner needs the AWS CLI. The CLI reads the token
+file and obtains temporary credentials for subsequent AWS commands in this job. Keep static
+AWS credentials and `CI_DEBUG_TRACE` off for the deploy job. A bare `aws sts assume-role*`
+command can put temporary credentials in the job log unless its output is captured.
 
 The portable pattern across both platforms: lockfile-keyed caches, a job matrix, OIDC for cloud
 auth, a manual gate on production, and an environment record so deployments are auditable.
