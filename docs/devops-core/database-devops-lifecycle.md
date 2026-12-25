@@ -33,17 +33,45 @@ Phase 3 (Contract) : Switch app read/write traffic to new column only. Drop old 
 
 ---
 
-## 2. Liquibase Declarative Migration Example (`db.changelog-1.0.sql`)
+## 2. Liquibase Declarative Migration Example
+
+Add the nullable column first, then set the default for future inserts. Adding the column with
+the volatile `gen_random_uuid()` default in the same statement would rewrite the table. These
+two catalog changes still take a table lock, so keep their transaction short.
+[PostgreSQL ALTER TABLE](https://www.postgresql.org/docs/current/sql-altertable.html)
 
 ```sql
 --liquibase formatted sql
 
 --changeset data-platform:20260819-01-add-user-uuid dbms:postgresql
 --preconditions onFail:HALT onError:HALT
---precondition-sql-check expectedResult:0 SELECT COUNT(*) FROM information_schema.columns WHERE table_name = 'users' AND column_name = 'user_uuid';
-ALTER TABLE users ADD COLUMN user_uuid UUID DEFAULT gen_random_uuid();
-CREATE INDEX CONCURRENTLY idx_users_user_uuid ON users (user_uuid);
+--precondition-sql-check expectedResult:0 SELECT COUNT(*) FROM pg_attribute WHERE attrelid = 'users'::regclass AND attname = 'user_uuid' AND NOT attisdropped;
+ALTER TABLE users ADD COLUMN user_uuid UUID;
+ALTER TABLE users ALTER COLUMN user_uuid SET DEFAULT gen_random_uuid();
 --rollback ALTER TABLE users DROP COLUMN user_uuid;
+```
+
+Backfill in a separate job. Bind `$1` and `$2` to the lower and upper bounds of a small primary
+key range, commit after each range, and verify that zero rows still have `user_uuid IS NULL`.
+The filter lets a retried batch preserve UUIDs that were already assigned.
+
+```sql
+UPDATE users
+SET user_uuid = gen_random_uuid()
+WHERE id >= $1 AND id < $2 AND user_uuid IS NULL;
+```
+
+Ship the index in a later changelog after backfill. PostgreSQL requires
+`CREATE INDEX CONCURRENTLY` to run outside a transaction block. Set `runInTransaction:false`
+on its own single-statement changeset. [PostgreSQL CREATE INDEX](https://www.postgresql.org/docs/current/sql-createindex.html),
+[Liquibase runInTransaction](https://docs.liquibase.com/oss/reference-guide-4-33/changelog-attributes/runintransaction)
+
+```sql
+--liquibase formatted sql
+
+--changeset data-platform:20260819-02-index-user-uuid dbms:postgresql runInTransaction:false
+CREATE INDEX CONCURRENTLY idx_users_user_uuid ON users (user_uuid);
+--rollback DROP INDEX CONCURRENTLY idx_users_user_uuid;
 ```
 
 ---
