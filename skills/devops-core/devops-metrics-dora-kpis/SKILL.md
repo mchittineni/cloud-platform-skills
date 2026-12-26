@@ -1,6 +1,6 @@
 ---
 name: devops-metrics-dora-kpis
-description: "DORA metrics instrumentation: deployment frequency, lead time for changes, change failure rate, and time to restore, with PromQL dashboards, benchmark bands, and anti-gaming guidance. Use when measuring delivery performance, building an engineering-metrics dashboard, or diagnosing why throughput or stability is poor."
+description: "DORA metrics instrumentation: deployment frequency, lead time for changes, change failure rate, time to restore, and deployment rework rate, with PromQL dashboards, benchmark bands, and anti-gaming guidance. Use when measuring delivery performance, building an engineering-metrics dashboard, or diagnosing why throughput or stability is poor."
 level: senior
 tags: [dora, metrics, kpis, devops-core, continuous-delivery, analytics]
 compatible_runtimes: [antigravity, claude, codex, cursor]
@@ -21,7 +21,7 @@ compatible_runtimes: [antigravity, claude, codex, cursor]
 - Reliability targets and error budgets -> `sli-slo-error-budget-design`
 - Cost-per-unit and efficiency metrics -> `finops-framework-inform-optimize-operate`
 
-## 1. The 4 Core DORA Metrics
+## 1. The 5 Core DORA Metrics
 
 | DORA Metric | Elite Performer | High Performer | Medium Performer | Low Performer |
 | --- | --- | --- | --- | --- |
@@ -29,6 +29,7 @@ compatible_runtimes: [antigravity, claude, codex, cursor]
 | **Lead Time for Changes** | < 1 hour | 1 day - 1 week | 1 week - 1 month | > 1 month |
 | **Change Failure Rate** | 0% - 15% | 16% - 30% | 16% - 30% | 46% - 60% |
 | **Time to Restore (MTTR)** | < 1 hour | < 1 day | 1 day - 1 week | > 1 week |
+| **Deployment Rework Rate** | Lower is better | Lower is better | Track the trend | Track the trend |
 
 ---
 
