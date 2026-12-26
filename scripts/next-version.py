@@ -16,6 +16,7 @@ Modes:
   --current         print the version recorded in the domain plugin.json manifests
   --next            print the next version, or "none" when nothing is releasable
   --notes VERSION   print a CHANGELOG section for VERSION built from those commits
+  --roll-changelog VERSION   add that section to CHANGELOG.md and carry over Unreleased notes
 
 Usage:
   python3 scripts/next-version.py --next
@@ -148,12 +149,41 @@ def notes(version: str) -> str:
     return "\n".join(lines).rstrip() + "\n"
 
 
+def roll_changelog(text: str, version: str, generated: str) -> str:
+    """Insert a release and move any manually written Unreleased notes into it."""
+    headings = list(re.finditer(r"^## \[([^\]\n]+)\][^\n]*\n?", text, re.M))
+    if any(heading[1] == version for heading in headings):
+        return text
+
+    manual = ""
+    for i, heading in enumerate(headings):
+        if heading[1] == "Unreleased":
+            end = headings[i + 1].start() if i + 1 < len(headings) else len(text)
+            manual = text[heading.end() : end].strip()
+            before = text[: heading.start()]
+            text = before + text[end:] if end < len(text) else before.rstrip() + "\n"
+            break
+
+    first_release = re.search(r"^## \[", text, re.M)
+    split = first_release.start() if first_release else len(text)
+    section = generated.strip()
+    if manual:
+        title, _, commit_notes = section.partition("\n")
+        section = f"{title}\n\n{manual}"
+        if commit_notes.strip():
+            commits = re.sub(r"^### ", "#### ", commit_notes.strip(), flags=re.M)
+            section += f"\n\n### Commit summaries\n\n{commits}"
+    prefix = text[:split].rstrip()
+    return f"{prefix}\n\n## [Unreleased]\n\n{section}\n" + (f"\n{text[split:]}" if split < len(text) else "")
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     g = ap.add_mutually_exclusive_group(required=True)
     g.add_argument("--current", action="store_true")
     g.add_argument("--next", action="store_true")
     g.add_argument("--notes", metavar="VERSION")
+    g.add_argument("--roll-changelog", metavar="VERSION")
     args = ap.parse_args()
 
     if args.current:
@@ -162,6 +192,13 @@ def main() -> int:
     if args.next:
         _, nxt = decide()
         print(nxt or "none")
+        return 0
+    if args.roll_changelog:
+        path = ROOT / "CHANGELOG.md"
+        text = path.read_text(encoding="utf-8")
+        updated = roll_changelog(text, args.roll_changelog, notes(args.roll_changelog))
+        if updated != text:
+            path.write_text(updated, encoding="utf-8")
         return 0
     print(notes(args.notes), end="")
     return 0
