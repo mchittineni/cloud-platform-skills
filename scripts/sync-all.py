@@ -37,7 +37,7 @@ from skill_links import link_bundled_references
 
 ROOT = Path(__file__).resolve().parent.parent
 SKILLS = ROOT / "skills"
-VERSION = "1.2.1"
+VERSION = "1.2.2"
 AUTHOR = "mchittineni"
 REPO = "https://github.com/mchittineni/cloud-platform-skills"
 

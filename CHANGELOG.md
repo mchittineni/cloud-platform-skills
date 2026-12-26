@@ -4,6 +4,8 @@ All notable changes to this repository. Versioning follows `CONTRIBUTING.md`.
 
 ## [Unreleased]
 
+## [1.2.2] - 2026-12-26
+
 ### Fixed
 
 - **CI/CD examples**: authenticate GitHub Container Registry pushes and run every Jest shard on Node.js 22 and 24.
@@ -13,6 +15,12 @@ All notable changes to this repository. Versioning follows `CONTRIBUTING.md`.
 ### Not verified
 
 - GitLab deployment against a live AWS role. The example was tested offline with a stubbed STS response.
+
+### Commit summaries
+
+#### Fixed
+
+- **release**: carry unreleased notes into the changelog release (#84)
 
 ## [1.2.1] - 2026-12-24
 

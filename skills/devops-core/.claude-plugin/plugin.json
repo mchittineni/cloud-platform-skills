@@ -1,7 +1,7 @@
 {
   "name": "devops-core",
   "description": "DevOps Core Progression: 15 production-grade skills (backup-and-disaster-recovery, cicd-pipeline-design, configuration-management-ansible...)",
-  "version": "1.2.1",
+  "version": "1.2.2",
   "author": {
     "name": "mchittineni"
   },
