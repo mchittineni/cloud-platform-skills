@@ -199,7 +199,7 @@ degrades the agent it was meant to help. `plugin.json` carries only the strict f
 
 ## Phase 8 — Deploy
 
-Feature branch → PR to `dev` → merge → PR to `main`. Conventional commits:
+Feature branch → PR to `main`. Conventional commits:
 `feat(cloud-aws): add aws-network-firewall skill`.
 
 Version bumps are mechanical — never hand-edit a manifest:
@@ -241,7 +241,7 @@ Silence about an unverified step reads as a passed step.
 
 ## Rollback
 
-1. `git revert <commit>` on `dev`, fast-merge to `main`.
+1. Open a pull request to `main` with `git revert <commit>`.
 2. Consumers re-install from `main`; the marketplace resolves automatically.
 3. `clawhub unpublish <skill>@<broken-version>` if it was published there.
 4. Add a `### Reverted` section to `CHANGELOG.md`.
