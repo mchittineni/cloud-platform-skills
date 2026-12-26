@@ -58,3 +58,37 @@ compatible_runtimes: [antigravity, claude, codex, cursor]
 1. **Alert Routing**: Forward Falco alerts via Falcosidekick directly to Slack, PagerDuty, and SIEM (Splunk / Datadog).
 2. **Automated Containment**: Integrate Falco with Kubernetes webhook responders to isolate or terminate compromised pods immediately on CRITICAL alert.
 3. **Read-Only Root Filesystems**: Combine runtime monitoring with `readOnlyRootFilesystem: true` in Pod Security Standards to block unauthorized file modification.
+
+## 3. Tuning Falco Rules (Macros, Lists & Exceptions)
+
+Never disable a noisy rule outright — scope it down so the detection survives. The three tuning primitives, in order of preference:
+
+| Primitive | What it does | Use it when |
+| --- | --- | --- |
+| **Exception** | Rule-level allowlist (`exceptions:` with `fields` + `comps`) | One known-good process, image, or namespace trips an otherwise good rule |
+| **List** | Named value set (`- list: trusted_images`) | The same allowlist values recur across several rules |
+| **Macro** | Named reusable condition fragment (`- macro: user_known_package_manager`) | The same condition logic recurs across several rules |
+
+```yaml
+- list: trusted_base_images
+  items: ["docker.io/library/debian", "docker.io/library/alpine"]
+
+- macro: user_known_package_manager
+  condition: proc.name in (dpkg, apt, apt-get, apk, yum, dnf)
+
+- rule: Terminal Shell Spawned Inside Production Container
+  append: true
+  exceptions:
+    - name: break_glass_debug_pod
+      fields: [k8s.ns.name, k8s.pod.name]
+      comps: [=, startswith]
+      values:
+        - [production, debug-shell-]
+```
+
+Rules of thumb:
+
+- **Append, do not fork.** Override a shipped rule with `append: true` in `falco_rules.local.yaml`; a copy-pasted full rule silently misses upstream detection updates.
+- **Scope exceptions narrowly.** Match on namespace + workload name, not on image alone — an attacker who runs the trusted image name inherits the exception.
+- **Every exception needs an owner and a reason.** Record who asked for it and why in a comment above it, and review exceptions quarterly; stale ones are silent detection holes.
+- **Validate before rollout.** `falco --validate falco_rules.local.yaml` in CI, then deploy to one node pool and watch alert volume for a day before fleet-wide rollout.
