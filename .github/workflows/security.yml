@@ -2,9 +2,9 @@ name: Security Checks
 
 on:
   push:
-    branches: [main, dev]
+    branches: [main]
   pull_request:
-    branches: [main, dev]
+    branches: [main]
   schedule:
     # Weekly check of the default branch's skill content and workflows.
     - cron: "17 4 * * 1"
