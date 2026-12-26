@@ -100,22 +100,7 @@ jobs:
           python3 scripts/generate-docs.py
 
       - name: Insert CHANGELOG section
-        run: |
-          set -euo pipefail
-          python3 scripts/next-version.py --notes "$VERSION" > /tmp/section.md
-          python3 - "$VERSION" <<'PY'
-          import sys
-          from pathlib import Path
-          version = sys.argv[1]
-          p = Path("CHANGELOG.md")
-          text = p.read_text(encoding="utf-8")
-          if f"## [{version}]" in text:
-              sys.exit(0)
-          section = Path("/tmp/section.md").read_text(encoding="utf-8")
-          marker = "\n## ["
-          i = text.index(marker) + 1
-          p.write_text(text[:i] + section + "\n" + text[i:], encoding="utf-8")
-          PY
+        run: python3 scripts/next-version.py --roll-changelog "$VERSION"
 
       - name: All quality gates
         run: |

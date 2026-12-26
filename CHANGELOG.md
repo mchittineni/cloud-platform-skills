@@ -2,19 +2,6 @@
 
 All notable changes to this repository. Versioning follows `CONTRIBUTING.md`.
 
-## [1.2.1] - 2026-12-24
-
-### Fixed
-
-- **ci**: preserve expected workflow exit statuses
-- report unverified release cycles as an error
-- document actual CI and local security checks
-- **scripting**: release the Bash directory lock on exit
-- align the skill line budget across validators (#64)
-- generate current documentation metadata (#69)
-- generate valid Claude plugin author metadata (#73)
-- render documentation formulas and reference links (#67)
-
 ## [Unreleased]
 
 ### Fixed
@@ -22,11 +9,23 @@ All notable changes to this repository. Versioning follows `CONTRIBUTING.md`.
 - **CI/CD examples**: authenticate GitHub Container Registry pushes and run every Jest shard on Node.js 22 and 24.
 - **CI/CD examples**: use the AWS web identity credential provider in GitLab deploy jobs to keep temporary credentials out of job output.
 - **sli-slo-error-budget-design**: count good checkout requests from histogram buckets and verify the burn-rate alert with promtool.
-- **scripting-and-automation**: release the Bash template's directory lock when the owner exits.
 
 ### Not verified
 
 - GitLab deployment against a live AWS role. The example was tested offline with a stubbed STS response.
+
+## [1.2.1] - 2026-12-24
+
+### Fixed
+
+- **ci**: preserve expected workflow exit statuses
+- report unverified release cycles as an error
+- document actual CI and local security checks
+- **scripting-and-automation**: release the Bash template's directory lock when the owner exits.
+- align the skill line budget across validators (#64)
+- generate current documentation metadata (#69)
+- generate valid Claude plugin author metadata (#73)
+- render documentation formulas and reference links (#67)
 
 ## [1.2.0] - 2026-12-18
 
