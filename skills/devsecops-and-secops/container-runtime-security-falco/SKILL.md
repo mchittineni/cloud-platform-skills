@@ -84,6 +84,8 @@ Never disable a noisy rule outright — scope it down so the detection survives.
       comps: [=, startswith]
       values:
         - [production, debug-shell-]
+      - name: ci_test_runner
+        fields: [proc.name, k8s.pod.name, k8s.ns.name]
 ```
 
 Rules of thumb:
