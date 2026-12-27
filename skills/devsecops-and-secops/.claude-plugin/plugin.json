@@ -1,7 +1,7 @@
 {
   "name": "devsecops-and-secops",
   "description": "DevSecOps & SecOps: 9 production-grade skills (ai-agent-security-llm-threats, cloud-security-posture-cspm-cis, container-runtime-security-falco...)",
-  "version": "1.2.1",
+  "version": "1.2.2",
   "author": {
     "name": "mchittineni"
   },

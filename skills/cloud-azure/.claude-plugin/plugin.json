@@ -1,7 +1,7 @@
 {
   "name": "cloud-azure",
   "description": "Azure Cloud Architecture: 3 production-grade skills (azure-aks-enterprise-landing-zones, azure-cloud-engineering-patterns, azure-entra-identity-governance)",
-  "version": "1.2.1",
+  "version": "1.2.2",
   "author": {
     "name": "mchittineni"
   },
