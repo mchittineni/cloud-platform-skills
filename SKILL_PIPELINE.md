@@ -292,7 +292,7 @@ make check     # everything below, in order
 [ ] Eval pass rate ≥ 95%, every residual justified in writing
 [ ] Generated targets regenerated, not hand-edited
 [ ] CHANGELOG.md updated, including a "Not verified" entry for anything unproven
-[ ] PR opened against dev with a conventional commit title
+[ ] PR opened against main with a conventional commit title
 ```
 
 ### Recommended
