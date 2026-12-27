@@ -88,7 +88,7 @@ spec:
     requests.memory: 160Gi
     limits.cpu: "80"
     persistentvolumeclaims: "20"
-    count/services.loadbalancers: "2"
+    services.loadbalancers: "2"
 ---
 apiVersion: v1
 kind: LimitRange             # 2. defaults: no unbounded pod inside the quota
