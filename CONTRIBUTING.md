@@ -155,7 +155,7 @@ strict field set: `name`, `description`, `version`, `author`, `homepage`, `repos
 
 ## Phase 8 — Deploy
 
-Feature branch → PR to `dev` → merge → PR to `main`, conventional commits
+Feature branch → PR to `main`, conventional commits
 (`feat(cloud-aws): add aws-network-firewall skill`).
 
 Version bumps are automatic — never hand-edit a manifest, and never pick a version yourself.
@@ -204,7 +204,7 @@ install check are re-run.
 | New skills, scripts, agents, commands | minor |
 | Restructure, removed skills, changed frontmatter contract | major |
 
-Rollback: `git revert <commit>` on `dev`, fast-merge to `main`, add a `### Reverted` section to
+Rollback: open a pull request to `main` with `git revert <commit>`, add a `### Reverted` section to
 `CHANGELOG.md`, and record the post-mortem in the affected skill's `evals/`.
 
 ## Quality tiers
