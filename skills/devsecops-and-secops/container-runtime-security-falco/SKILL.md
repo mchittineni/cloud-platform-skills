@@ -61,36 +61,16 @@ compatible_runtimes: [antigravity, claude, codex, cursor]
 
 ## 3. Tuning Falco Rules (Macros, Lists & Exceptions)
 
-Never disable a noisy rule outright — scope it down so the detection survives. The three tuning primitives, in order of preference:
-
-| Primitive | What it does | Use it when |
-| --- | --- | --- |
-| **Exception** | Rule-level allowlist (`exceptions:` with `fields` + `comps`) | One known-good process, image, or namespace trips an otherwise good rule |
-| **List** | Named value set (`- list: trusted_images`) | The same allowlist values recur across several rules |
-| **Macro** | Named reusable condition fragment (`- macro: user_known_package_manager`) | The same condition logic recurs across several rules |
+Tune noise with exceptions, not by disabling rules. An exception on the rule keeps the detection alive everywhere else:
 
 ```yaml
-- list: trusted_base_images
-  items: ["docker.io/library/debian", "docker.io/library/alpine"]
-
-- macro: user_known_package_manager
-  condition: proc.name in (dpkg, apt, apt-get, apk, yum, dnf)
-
 - rule: Terminal Shell Spawned Inside Production Container
-  append: true
   exceptions:
-    - name: break_glass_debug_pod
-      fields: [k8s.ns.name, k8s.pod.name]
-      comps: [=, startswith]
+    - name: ci_test_runner
+      fields: [proc.name, k8s.pod.name, k8s.ns.name]
+      comps: [in, startswith, =]
       values:
-        - [production, debug-shell-]
-      - name: ci_test_runner
-        fields: [proc.name, k8s.pod.name, k8s.ns.name]
+        - [[bash, sh], ci-runner-, ci]
 ```
 
-Rules of thumb:
-
-- **Append, do not fork.** Override a shipped rule with `append: true` in `falco_rules.local.yaml`; a copy-pasted full rule silently misses upstream detection updates.
-- **Scope exceptions narrowly.** Match on namespace + workload name, not on image alone — an attacker who runs the trusted image name inherits the exception.
-- **Every exception needs an owner and a reason.** Record who asked for it and why in a comment above it, and review exceptions quarterly; stale ones are silent detection holes.
-- **Validate before rollout.** `falco --validate falco_rules.local.yaml` in CI, then deploy to one node pool and watch alert volume for a day before fleet-wide rollout.
+- **Discipline**: every exception is narrow (exact pod prefix + namespace), reviewed like code, and carries an expiry note in the PR that adds it. Broad namespace-wide exceptions silently blind the rule.
