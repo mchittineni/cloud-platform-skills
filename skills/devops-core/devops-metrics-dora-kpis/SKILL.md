@@ -29,7 +29,8 @@ compatible_runtimes: [antigravity, claude, codex, cursor]
 | **Lead Time for Changes** | < 1 hour | 1 day - 1 week | 1 week - 1 month | > 1 month |
 | **Change Failure Rate** | 0% - 15% | 16% - 30% | 16% - 30% | 46% - 60% |
 | **Time to Restore (MTTR)** | < 1 hour | < 1 day | 1 day - 1 week | > 1 week |
-| **Deployment Rework Rate** | Lower is better | Lower is better | Track the trend | Track the trend |
+
+Deployment rework rate is the fifth DORA metric. It measures the share of deployments that are unplanned fixes for user facing issues, and lower is better. See the [DORA definition](https://dora.dev/guides/dora-metrics/).
 
 ---
 
