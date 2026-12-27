@@ -110,7 +110,11 @@ def index(skills: list[dict]) -> str:
 
 
 def mkdocs_yml(skills: list[dict]) -> str:
-    nav = ["nav:", "  - Home: index.md", "  - Support FAQ and Troubleshooting: support-faq-troubleshooting.md"]
+    nav = [
+        "nav:",
+        "  - Home: index.md",
+        "  - Support FAQ and Troubleshooting: support-faq-troubleshooting.md",
+    ]
     for domain, title in DOMAIN_TITLES.items():
         group = [s for s in skills if s["domain"] == domain]
         if not group:
@@ -184,7 +188,7 @@ def main() -> int:
     if support.exists():
         wanted[Path(support.name)] = support.read_text(encoding="utf-8")
     for s in skills:
-      wanted[Path(s["domain"]) / f"{s['name']}.md"] = page(s)
+        wanted[Path(s["domain"]) / f"{s['name']}.md"] = page(s)
 
     if args.check:
         stale = [
