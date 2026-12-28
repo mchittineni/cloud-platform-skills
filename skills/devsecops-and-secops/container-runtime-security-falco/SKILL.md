@@ -53,24 +53,47 @@ compatible_runtimes: [antigravity, claude, codex, cursor]
   tags: [filesystem, mitre_persistence]
 ```
 
+---
+
 ## 2. Runtime Security Operational Playbook
 
-1. **Alert Routing**: Forward Falco alerts via Falcosidekick directly to Slack, PagerDuty, and SIEM (Splunk / Datadog).
-2. **Automated Containment**: Integrate Falco with Kubernetes webhook responders to isolate or terminate compromised pods immediately on CRITICAL alert.
-3. **Read-Only Root Filesystems**: Combine runtime monitoring with `readOnlyRootFilesystem: true` in Pod Security Standards to block unauthorized file modification.
+1. **Alert Routing**: Forward Falco alerts via Falcosidekick directly to Slack, PagerDuty, and SIEM (Elasticsearch/Splunk).
+2. **Automated Containment**: Integrate Falco with Kubernetes webhook responders to isolate or terminate compromised pods automatically.
+3. **Read-Only Root Filesystems**: Combine runtime monitoring with `readOnlyRootFilesystem: true` in Pod Security Standards.
 
-## 3. Tuning Falco Rules (Macros, Lists & Exceptions)
+---
 
-Tune noise with exceptions, not by disabling rules. An exception on the rule keeps the detection alive everywhere else:
+## 3. Tuning: Macros, Lists & Exceptions
+
+Noise is a security failure, not an inconvenience: a muted channel detects nothing. Tune by
+narrowing the rule, never by disabling it.
 
 ```yaml
-- rule: Terminal Shell Spawned Inside Production Container
+- list: trusted_debug_images
+  items: ["company/debug-toolbox", "company/netshoot"]
+
+- macro: from_trusted_debug
+  condition: container.image.repository in (trusted_debug_images)
+
+- rule: Terminal shell in container
+  desc: A shell was spawned in a container outside the sanctioned debug path
+  condition: >
+    spawned_process and container and shell_procs
+    and not from_trusted_debug
+    and not k8s.ns.name in (kube-system, falco)
+  output: "Shell in container (user=%user.name ns=%k8s.ns.name pod=%k8s.pod.name cmd=%proc.cmdline)"
+  priority: WARNING
+  tags: [container, shell, mitre_execution]
   exceptions:
     - name: ci_test_runner
-      fields: [proc.name, k8s.pod.name, k8s.ns.name]
-      comps: [in, startswith, =]
-      values:
-        - [[bash, sh], ci-runner-, ci]
+      fields: [k8s.ns.name, proc.name]
+      comps: ["=", "="]
+      values: [[ci-runners, sh]]
 ```
 
-- **Discipline**: every exception is narrow (exact pod prefix + namespace), reviewed like code, and carries an expiry note in the PR that adds it. Broad namespace-wide exceptions silently blind the rule.
+Discipline that keeps the signal alive:
+
+- Prefer `exceptions:` (structured, reviewable, per-field) over appending `and not ...` chains.
+- Set `priority` so paging maps to CRITICAL/ERROR only; WARNING goes to a queue, not a pager.
+- Review the top five noisiest rules weekly; a rule firing hundreds of times a day is either
+  mis-scoped or describes normal behaviour that should be fixed at the source.
