@@ -123,7 +123,7 @@ constant:
 | | Standard | FIFO |
 | --- | --- | --- |
 | Order | Best-effort | Strict **per MessageGroupId** |
-| Throughput | Effectively unlimited | 300 msg/s per group (3,000 batched; high-throughput mode raises the ceiling) |
+| Throughput | Effectively unlimited | 300 msg/s per partition and API action (3,000 batched; high-throughput mode raises the ceiling) |
 | Duplicates | Possible | Deduplicated within a 5-minute window |
 | Parallelism | Unbounded | One in-flight batch per group |
 

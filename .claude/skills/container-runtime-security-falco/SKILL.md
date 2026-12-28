@@ -25,6 +25,9 @@ compatible_runtimes: [antigravity, claude, codex, cursor]
 ## 1. Custom Falco Security Rules (`falco_rules.local.yaml`)
 
 ```yaml
+- macro: user_expected_debug_shell
+  condition: k8s.pod.label[debug-shell] = "true"
+
 - rule: Terminal Shell Spawned Inside Production Container
   desc: Detect interactive shell execution (bash/sh) within production pods
   condition: >
