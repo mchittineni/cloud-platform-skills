@@ -4,10 +4,19 @@ All notable changes to this repository. Versioning follows `CONTRIBUTING.md`.
 
 ## [Unreleased]
 
+## [1.2.3] - 2026-12-28
+
 ### Fixed
 
 - **api-gateway-service-mesh**: define the `v1` and `v2` subsets that the Istio traffic-shifting example routes to.
 - **scripting-and-automation**: build the Bash and Python log lines with `jq` and `json.dumps`, so quotes, backslashes and line breaks no longer break the JSON.
+
+### Commit summaries
+
+#### Fixed
+
+- **api-gateway-service-mesh**: define the subsets the Istio example routes to (#99)
+- **scripting-and-automation**: write valid JSON log lines (#101)
 
 ## [1.2.2] - 2026-12-26
 
