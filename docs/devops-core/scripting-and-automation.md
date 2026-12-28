@@ -23,6 +23,8 @@
 
 ## 1. Idempotent & Resilient Bash Scripting Template
 
+The `log` function needs `jq`, which escapes quotes, backslashes and line breaks in the message.
+
 ```bash
 #!/usr/bin/env bash
 # Strict error handling: exit on error, unset variables, and pipeline failures
@@ -40,7 +42,8 @@ log() {
     local msg="${*}"
     local timestamp
     timestamp="$(date -u +"%Y-%m-%dT%H:%M:%SZ")"
-    echo "{\"timestamp\":\"${timestamp}\",\"level\":\"${level}\",\"message\":\"${msg}\"}" | tee -a "${LOG_FILE}"
+    jq -nc --arg timestamp "${timestamp}" --arg level "${level}" --arg message "${msg}" \
+        '{timestamp: $timestamp, level: $level, message: $message}' | tee -a "${LOG_FILE}"
 }
 
 cleanup() {
@@ -122,7 +125,18 @@ safe under pressure:
 
 ```python
 #!/usr/bin/env python3
-import argparse, logging, sys
+import argparse, json, logging, sys
+
+class JsonFormatter(logging.Formatter):
+    def format(self, record: logging.LogRecord) -> str:
+        entry = {
+            "ts": self.formatTime(record),
+            "level": record.levelname,
+            "msg": record.getMessage(),
+        }
+        if record.exc_info:
+            entry["exc"] = self.formatException(record.exc_info)
+        return json.dumps(entry)
 
 def main() -> int:
     p = argparse.ArgumentParser(description="Reconcile orphaned EBS volumes.")
@@ -133,10 +147,11 @@ def main() -> int:
     p.add_argument("-v", "--verbose", action="count", default=0)
     args = p.parse_args()
 
+    handler = logging.StreamHandler(sys.stderr)     # logs to stderr, data to stdout
+    handler.setFormatter(JsonFormatter())
     logging.basicConfig(
         level=[logging.WARNING, logging.INFO, logging.DEBUG][min(args.verbose, 2)],
-        format='{"ts":"%(asctime)s","level":"%(levelname)s","msg":"%(message)s"}',
-        stream=sys.stderr,          # logs to stderr, data to stdout
+        handlers=[handler],
     )
     return 0
 
