@@ -46,6 +46,7 @@ plugins:
 
 nav:
   - Home: index.md
+  - Support FAQ and Troubleshooting: support-faq-troubleshooting.md
   - DevOps Core:
       - backup-and-disaster-recovery: devops-core/backup-and-disaster-recovery.md
       - cicd-pipeline-design: devops-core/cicd-pipeline-design.md
