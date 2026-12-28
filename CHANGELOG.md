@@ -4,6 +4,10 @@ All notable changes to this repository. Versioning follows `CONTRIBUTING.md`.
 
 ## [Unreleased]
 
+### Fixed
+
+- **api-gateway-service-mesh**: define the `v1` and `v2` subsets that the Istio traffic-shifting example routes to.
+
 ## [1.2.2] - 2026-12-26
 
 ### Fixed
