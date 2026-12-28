@@ -34,6 +34,19 @@ spec:
   mtls:
     mode: STRICT # Enforce encrypted mTLS across all service-to-service traffic
 ---
+apiVersion: networking.istio.io/v1
+kind: DestinationRule
+metadata:
+  name: user-service
+  namespace: production
+spec:
+  host: user-service.production.svc.cluster.local
+  subsets:
+    - name: v1
+      labels: { version: v1 }
+    - name: v2
+      labels: { version: v2 }
+---
 apiVersion: networking.istio.io/v1alpha3
 kind: VirtualService
 metadata:
@@ -57,6 +70,10 @@ spec:
         perTryTimeout: 2s
         retryOn: "5xx,connect-failure,refused-stream"
 ```
+
+A subset selects pods by label, so the pods of each version need the matching `version: v1` or
+`version: v2` label. A route to a subset without a `DestinationRule` or without matching pods
+returns `503`.
 
 ---
 
