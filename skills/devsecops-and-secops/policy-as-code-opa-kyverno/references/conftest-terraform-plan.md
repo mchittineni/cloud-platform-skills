@@ -9,13 +9,19 @@ Blocking at admission is too late for infrastructure: by then the bucket exists.
 # policy/terraform/s3.rego
 package main
 
-deny[msg] {
-  r := input.resource_changes[_]
+deny contains msg if {
+  some r in input.resource_changes
   r.type == "aws_s3_bucket"
-  not r.change.after.tags.owner
-  msg := sprintf("%s: missing required tag 'owner'", [r.address])
+  r.change.after != null
+  not r.change.after.tags_all.Owner
+  not r.change.after.tags.Owner
+  msg := sprintf("%s: missing required tag 'Owner'", [r.address])
 }
 ```
+
+Use the same case-sensitive `Owner` key as the FinOps example. The AWS provider merges
+`default_tags` into `tags_all`. Check `tags` too for an explicit owner when the merged map
+is unknown at plan time. A delete has no final state to tag.
 
 Inspect `r.change.actions` the same way to block _removals_ — a rule that only checks the final
 state will happily allow encryption to be deleted.
