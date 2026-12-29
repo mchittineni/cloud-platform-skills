@@ -156,7 +156,15 @@ spec:
   scaleTargetRef: { name: vllm-llama }
   minReplicaCount: 1                 # 0 means every first request waits for a full model load
   maxReplicaCount: 8
-  cooldownPeriod: 600                # slow scale-in; a replica costs minutes to bring back
+  advanced:
+    horizontalPodAutoscalerConfig:
+      behavior:
+        scaleDown:
+          stabilizationWindowSeconds: 600  # keep the highest recommendation from the last 10 minutes
+          policies:
+            - type: Pods
+              value: 1                     # remove at most one warm replica per five minutes
+              periodSeconds: 300
   triggers:
     - type: prometheus
       metadata:
@@ -165,7 +173,7 @@ spec:
         threshold: "5"               # waiting requests per replica before adding one
 ```
 
-**Scale-to-zero caveats.** It is the fix for GPU nodes idling at night, but cold start equals node provisioning plus model load — often minutes. At zero replicas no vLLM pod exists to report `vllm:num_requests_waiting`, so the wake-up signal must come from outside the pods (gateway request rate, a queue length). Use it for internal batch or business-hours workloads, or schedule `minReplicaCount` down overnight; keep one warm replica for user-facing chat.
+**Scale-to-zero caveats.** KEDA’s `cooldownPeriod` applies only to the final step down to zero. With a minimum of one replica, the HPA controls scale-in as shown above. Scaling to zero is the fix for GPU nodes idling at night, but cold start equals node provisioning plus model load — often minutes. At zero replicas no vLLM pod exists to report `vllm:num_requests_waiting`, so the wake-up signal must come from outside the pods (gateway request rate, a queue length). Use it for internal batch or business-hours workloads, or schedule `minReplicaCount` down overnight; keep one warm replica for user-facing chat.
 
 ## 5. What to Measure
 
