@@ -34,15 +34,15 @@
     },
     {
       "product": "nodejs",
-      "version": "20",
-      "skill": "cicd-pipeline-design",
-      "where": "GitLab CI test:node20 job image"
-    },
-    {
-      "product": "nodejs",
       "version": "22",
       "skill": "cicd-pipeline-design",
       "where": "GitLab CI test:node22 job image"
+    },
+    {
+      "product": "nodejs",
+      "version": "24",
+      "skill": "cicd-pipeline-design",
+      "where": "GitLab CI test:node24 job image"
     },
     {
       "product": "python",
