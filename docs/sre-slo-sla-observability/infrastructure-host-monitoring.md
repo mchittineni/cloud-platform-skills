@@ -44,7 +44,15 @@ groups:
         annotations:
           summary: "Host disk space on {{ $labels.instance }} will fill within 8 hours"
 
-      - alert: ContainerMemoryThrottling
+      - alert: HostMemoryPressure
+        expr: node_memory_MemAvailable_bytes / node_memory_MemTotal_bytes < 0.10
+        for: 10m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Host {{ $labels.instance }} has less than 10% memory available"
+
+      - alert: ContainerCpuThrottling
         expr: rate(container_cpu_cfs_throttled_periods_total[5m]) / rate(container_cpu_cfs_periods_total[5m]) > 0.25
         for: 5m
         labels:
@@ -87,7 +95,11 @@ saturated; cAdvisor shows which container caused it.
   labels: { severity: warning }
   annotations:
     summary: "{{ $labels.instance }} spends >20% of CPU time in iowait"
-    description: "Storage is the bottleneck, not CPU. Check device await via node_disk_io_time_weighted_seconds_total."
+    description: >-
+      Check per-device latency in seconds per operation. For reads use
+      rate(node_disk_read_time_seconds_total[5m]) / rate(node_disk_reads_completed_total[5m]).
+      For writes use rate(node_disk_write_time_seconds_total[5m]) /
+      rate(node_disk_writes_completed_total[5m]). Only compare devices with completed operations.
 
 - alert: NodeDiskWillFillIn4Hours
   expr: predict_linear(node_filesystem_avail_bytes{fstype!~"tmpfs|overlay"}[6h], 4*3600) < 0
