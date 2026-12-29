@@ -4,12 +4,13 @@ next-version.py — derive the next semver from Conventional Commits. Stdlib onl
 
 A version chosen by hand drifts from what the commits actually said, and the drift is only
 visible to consumers after they have installed the wrong thing. This makes the version a
-function of the change set: the commit subjects since the last tag decide the bump.
+function of the change set: the commits since the last tag decide the bump.
 
 Bump rules (Conventional Commits):
   `type!:` subject or `BREAKING CHANGE:` in the body -> major
   `feat`                                             -> minor
   `fix`, `perf`                                      -> patch
+  `docs` touching skills/                            -> patch
   anything else (chore, docs, ci, refactor, test)    -> no release
 
 Modes:
@@ -44,7 +45,7 @@ MINOR_TYPES = {"feat"}
 PATCH_TYPES = {"fix", "perf"}
 
 # Section heading each releasable type is filed under in the CHANGELOG.
-SECTIONS = [("feat", "Added"), ("fix", "Fixed"), ("perf", "Changed")]
+SECTIONS = {"feat": "Added", "fix": "Fixed", "perf": "Changed", "docs": "Changed"}
 
 RECORD, UNIT = "\x1e", "\x1f"
 
@@ -75,21 +76,22 @@ def current_version() -> str | None:
     return versions.pop() if len(versions) == 1 else None
 
 
-def commits_since(tag: str | None) -> list[tuple[str, str]]:
-    """(subject, body) for each commit after `tag`, oldest first."""
+def commits_since(tag: str | None) -> list[tuple[str, str, bool]]:
+    """(subject, body, touches_skills) for each commit after `tag`, oldest first."""
     rng = f"{tag}..HEAD" if tag else "HEAD"
-    raw = git("log", rng, f"--format=%s{UNIT}%b{RECORD}", "--reverse")
+    raw = git("log", rng, "--name-only", f"--format={RECORD}%s{UNIT}%b{UNIT}", "--reverse")
     out = []
     for rec in raw.split(RECORD):
         rec = rec.strip("\n")
         if not rec.strip():
             continue
-        subject, _, body = rec.partition(UNIT)
-        out.append((subject.strip(), body.strip()))
+        subject, body, paths = rec.split(UNIT, 2)
+        touches_skills = any(path.startswith("skills/") for path in paths.splitlines())
+        out.append((subject.strip(), body.strip(), touches_skills))
     return out
 
 
-def bump_of(subject: str, body: str) -> str | None:
+def bump_of(subject: str, body: str, touches_skills: bool = False) -> str | None:
     m = SUBJECT.match(subject)
     if not m:
         return None
@@ -98,7 +100,7 @@ def bump_of(subject: str, body: str) -> str | None:
     ctype = m.group("type")
     if ctype in MINOR_TYPES:
         return "minor"
-    if ctype in PATCH_TYPES:
+    if ctype in PATCH_TYPES or (ctype == "docs" and touches_skills):
         return "patch"
     return None
 
@@ -128,8 +130,8 @@ def decide() -> tuple[str, str | None]:
 def notes(version: str) -> str:
     buckets: dict[str, list[str]] = {}
     breaking: list[str] = []
-    for subject, body in commits_since(last_tag()):
-        level = bump_of(subject, body)
+    for subject, body, touches_skills in commits_since(last_tag()):
+        level = bump_of(subject, body, touches_skills)
         if not level:
             continue
         m = SUBJECT.match(subject)
@@ -137,15 +139,17 @@ def notes(version: str) -> str:
         entry = f"- {'**' + scope + '**: ' if scope else ''}{desc}"
         if level == "major":
             breaking.append(entry)
-        buckets.setdefault(m.group("type"), []).append(entry)
+        heading = SECTIONS.get(m.group("type"))
+        if heading:
+            buckets.setdefault(heading, []).append(entry)
 
     today = dt.date.today().isoformat()
     lines = [f"## [{version}] - {today}", ""]
     if breaking:
         lines += ["### Breaking changes", "", *breaking, ""]
-    for ctype, heading in SECTIONS:
-        if buckets.get(ctype):
-            lines += [f"### {heading}", "", *buckets[ctype], ""]
+    for heading in dict.fromkeys(SECTIONS.values()):
+        if buckets.get(heading):
+            lines += [f"### {heading}", "", *buckets[heading], ""]
     return "\n".join(lines).rstrip() + "\n"
 
 
