@@ -159,14 +159,15 @@ Feature branch → PR to `main`, conventional commits
 (`feat(cloud-aws): add aws-network-firewall skill`).
 
 Version bumps are automatic — never hand-edit a manifest, and never pick a version yourself.
-The commit subject decides the bump, so write it accordingly:
+The commit type determines the bump. For `docs`, the changed paths also matter.
 
 | Commit type | Bump |
 | --- | --- |
 | `type!:` or `BREAKING CHANGE:` in the body | major |
 | `feat` | minor |
 | `fix`, `perf` | patch |
-| `chore`, `docs`, `ci`, `refactor`, `test` | no release |
+| `docs` changing files under `skills/` | patch (listed under Changed) |
+| Other `docs`, `chore`, `ci`, `refactor`, `test` | no release |
 
 Merging to `main` triggers `.github/workflows/auto-release.yml`, which opens a
 `chore(release): X.Y.Z` pull request bumping every domain manifest and the `VERSION` constant in
