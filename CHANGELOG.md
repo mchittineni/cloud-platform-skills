@@ -4,6 +4,15 @@ All notable changes to this repository. Versioning follows `CONTRIBUTING.md`.
 
 ## [Unreleased]
 
+## [1.2.4] - 2026-12-29
+
+### Fixed
+
+- **release**: publish docs changes under skills as patches (#105)
+- **policy-as-code**: check effective S3 Owner tags and allow deletes (#106)
+- **infrastructure-host-monitoring**: add host memory pressure alerting and correct CPU and disk guidance (#104)
+- **llm-inference-platform-kubernetes**: use HPA scale-down behavior for vLLM with a warm replica (#103)
+
 ## [1.2.3] - 2026-12-28
 
 ### Fixed
