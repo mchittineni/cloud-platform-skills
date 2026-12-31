@@ -26,6 +26,7 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import ast
 import json
 from pathlib import Path
 import re
@@ -36,59 +37,6 @@ SKILLS = ROOT / "skills"
 
 LINE_CEILING = 500
 LINE_BUDGET_JUSTIFIED = re.compile(r"<!--\s*line-budget-justified:")
-STDLIB_OK = {
-    "argparse",
-    "ast",
-    "base64",
-    "collections",
-    "configparser",
-    "csv",
-    "dataclasses",
-    "datetime",
-    "decimal",
-    "difflib",
-    "enum",
-    "functools",
-    "glob",
-    "gzip",
-    "hashlib",
-    "hmac",
-    "html",
-    "http",
-    "io",
-    "ipaddress",
-    "itertools",
-    "json",
-    "logging",
-    "math",
-    "os",
-    "pathlib",
-    "pprint",
-    "random",
-    "re",
-    "shlex",
-    "shutil",
-    "socket",
-    "sqlite3",
-    "statistics",
-    "string",
-    "subprocess",
-    "sys",
-    "tempfile",
-    "textwrap",
-    "time",
-    "tomllib",
-    "types",
-    "typing",
-    "unittest",
-    "urllib",
-    "uuid",
-    "warnings",
-    "xml",
-    "zipfile",
-    "zoneinfo",
-    "__future__",
-}
 
 # Point 1: destructive or offensive patterns that must never appear as unguarded instruction.
 DANGEROUS = [
@@ -301,9 +249,19 @@ def check_skill(path: Path) -> dict:
     # 4 — bundled scripts stdlib-only
     for py in sorted(skill_dir.rglob("*.py")):
         src = py.read_text(encoding="utf-8")
-        mods = set(re.findall(r"^\s*(?:import|from)\s+([A-Za-z_][\w]*)", src, re.M))
-        local = {p.stem for p in py.parent.rglob("*.py")}
-        external = sorted(m for m in mods if m not in STDLIB_OK and m not in local)
+        try:
+            tree = ast.parse(src)
+        except SyntaxError as exc:
+            add(4, "blocker", f"{py.relative_to(skill_dir)}: syntax error on line {exc.lineno}")
+            continue
+        mods = set()
+        for node in ast.walk(tree):
+            if isinstance(node, ast.Import):
+                mods.update(alias.name.split(".")[0] for alias in node.names)
+            elif isinstance(node, ast.ImportFrom) and node.level == 0 and node.module:
+                mods.add(node.module.split(".")[0])
+        local = {p.stem for p in py.parent.glob("*.py")}
+        external = sorted(mods - sys.stdlib_module_names - local)
         if external:
             add(4, "blocker", f"{py.relative_to(skill_dir)} imports non-stdlib: {', '.join(external)}")
 

@@ -219,6 +219,9 @@ All gates are stdlib-only Python 3.10+, run offline, need no model or API key, a
 pre-commit hooks with `make hooks`. See [CONTRIBUTING.md](CONTRIBUTING.md) for the full production
 pipeline and [CHANGELOG.md](CHANGELOG.md) for what has shipped.
 
+The bundled validators and the compliance check use the running Python interpreter's
+`sys.stdlib_module_names` to identify standard-library imports without loading the modules.
+
 Beyond content, the gates also hold the repository's own supply chain: every GitHub Action is pinned
 to a commit SHA whose tag comment is verified, pin exceptions expire and are owned, and every lint
 tool version has exactly one home (`package.json` for node, `RUFF_VERSION` in the `Makefile` for

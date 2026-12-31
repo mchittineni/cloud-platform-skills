@@ -139,7 +139,7 @@ Deterministic 8-point inspection, **minimum score 85 (POWERFUL)**:
 | 1 | Malware, exploit code, destructive commands as routine, **or agent-directed harm** | blocker |
 | 2 | Hardcoded secrets or credentials | blocker |
 | 3 | Description accuracy — the body covers every tool the description advertises | major |
-| 4 | Bundled scripts are stdlib-only | blocker |
+| 4 | Bundled scripts use only local helpers and the running Python's standard library (`sys.stdlib_module_names`) | blocker |
 | 5 | YAML frontmatter valid; `name` matches directory | blocker |
 | 6 | Every bundled reference and relative link resolves | major |
 | 7 | `SKILL.md` has at most 500 lines, or carries `<!-- line-budget-justified: … -->` | major |
