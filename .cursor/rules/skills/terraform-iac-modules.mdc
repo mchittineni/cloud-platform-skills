@@ -44,7 +44,7 @@ terraform/
 
 ```hcl
 terraform {
-  required_version = ">= 1.6.0"
+  required_version = ">= 1.11.0"
 
   required_providers {
     aws = {
@@ -54,14 +54,18 @@ terraform {
   }
 
   backend "s3" {
-    bucket         = "company-tfstate-production"
-    key            = "networking/vpc/terraform.tfstate"
-    region         = "us-east-1"
-    encrypt        = true
-    dynamodb_table = "terraform-state-lock"
+    bucket       = "company-tfstate-production"
+    key          = "networking/vpc/terraform.tfstate"
+    region       = "us-east-1"
+    encrypt      = true
+    use_lockfile = true # lock file in the same bucket; no DynamoDB table needed
   }
 }
 ```
+
+The role that runs Terraform also needs `s3:GetObject`, `s3:PutObject` and `s3:DeleteObject` on
+`<key>.tflock`. Terraform has deprecated locking with `dynamodb_table`. To move an existing backend,
+set both arguments until every user and pipeline runs the new configuration, then remove the table.
 
 ---
 
