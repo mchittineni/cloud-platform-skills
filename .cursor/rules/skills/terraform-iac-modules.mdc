@@ -82,12 +82,16 @@ few post-fork features (OpenTofu state encryption, early variable evaluation).
 
 ```hcl
 terraform {
-  required_version = "~> 1.9"            # honoured by both binaries
+  required_version = "~> 1.17"           # Terraform; for OpenTofu use "~> 1.13"
   required_providers {
     aws = { source = "hashicorp/aws", version = "~> 5.60" }
   }
 }
 ```
+
+Both binaries check `required_version` against their own version number, and the two projects
+number their releases separately. A pin written for a current Terraform release therefore stops
+OpenTofu, so change it when you switch.
 
 Migration is mechanical (`tofu init` against existing state), but pick one binary per repository
 and pin it in CI — running `terraform` locally and `tofu` in the pipeline against shared state

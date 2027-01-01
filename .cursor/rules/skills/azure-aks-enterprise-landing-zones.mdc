@@ -29,7 +29,7 @@ resource "azurerm_kubernetes_cluster" "aks" {
   location            = "eastus2"
   resource_group_name = "rg-production-compute"
   dns_prefix          = "aks-prod"
-  kubernetes_version  = "1.29"
+  kubernetes_version  = "1.37"
 
   default_node_pool {
     name                = "system"
