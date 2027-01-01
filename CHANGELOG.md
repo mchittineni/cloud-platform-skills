@@ -4,6 +4,8 @@ All notable changes to this repository. Versioning follows `CONTRIBUTING.md`.
 
 ## [Unreleased]
 
+## [1.2.5] - 2027-01-01
+
 ### Fixed
 
 - **Out-of-support versions** (#114). The examples now use AKS 1.37, Go 1.27, Kubernetes 1.37 and
@@ -17,6 +19,14 @@ All notable changes to this repository. Versioning follows `CONTRIBUTING.md`.
 - **write-a-skill** — Resolve local paths when running validators from the skill directory.
   Both the structure and compliance checks now recognize Python's standard library and check
   every name in grouped imports (#108).
+
+### Commit summaries
+
+#### Fixed
+
+- **aws-iam**: let PlatformAdmin through the S3 guardrail deny (#112)
+- **skills**: replace out-of-support versions in four examples (#116)
+- **skills**: use current AKS and S3 state locking settings (#117)
 
 ## [1.2.4] - 2026-12-29
 
