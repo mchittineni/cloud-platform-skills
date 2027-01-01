@@ -4,13 +4,13 @@
   "entries": [
     {
       "product": "azure-kubernetes-service",
-      "version": "1.29",
+      "version": "1.37",
       "skill": "azure-aks-enterprise-landing-zones",
       "where": "kubernetes_version in the AKS Terraform example"
     },
     {
       "product": "kubernetes",
-      "version": "1.34",
+      "version": "1.37",
       "skill": "policy-as-code-opa-kyverno",
       "where": "pod-security.kubernetes.io/enforce-version label"
     },
@@ -28,9 +28,9 @@
     },
     {
       "product": "go",
-      "version": "1.22",
+      "version": "1.27",
       "skill": "docker-containerization-basics",
-      "where": "golang:1.22-alpine build stage"
+      "where": "golang:1.27-alpine build stage"
     },
     {
       "product": "nodejs",
@@ -52,9 +52,15 @@
     },
     {
       "product": "terraform",
-      "version": "1.9",
+      "version": "1.17",
       "skill": "terraform-iac-modules",
-      "where": "required_version ~> 1.9"
+      "where": "required_version ~> 1.17 for Terraform"
+    },
+    {
+      "product": "opentofu",
+      "version": "1.13",
+      "skill": "terraform-iac-modules",
+      "where": "required_version ~> 1.13 for OpenTofu"
     }
   ]
 }

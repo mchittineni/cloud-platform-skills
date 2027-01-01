@@ -6,6 +6,10 @@ All notable changes to this repository. Versioning follows `CONTRIBUTING.md`.
 
 ### Fixed
 
+- **Out-of-support versions** (#114). The examples now use AKS 1.37, Go 1.27, Kubernetes 1.37 and
+  Terraform 1.17.
+- **terraform-iac-modules** — Give Terraform and OpenTofu their own `required_version`. The two
+  number their releases separately, so one pin cannot follow both.
 - **write-a-skill** — Resolve local paths when running validators from the skill directory.
   Both the structure and compliance checks now recognize Python's standard library and check
   every name in grouped imports (#108).

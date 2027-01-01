@@ -25,7 +25,7 @@ alwaysApply: false
 ```dockerfile
 # syntax=docker/dockerfile:1.4
 # Stage 1: Build stage with full compiler toolchain
-FROM golang:1.22-alpine AS builder
+FROM golang:1.27-alpine AS builder
 
 WORKDIR /app
 RUN apk add --no-cache git ca-certificates
