@@ -3,7 +3,7 @@
   "skill": "terraform-iac-modules",
   "version": "1.0.0",
   "must_cover": [
-    "dynamodb_table",
+    "use_lockfile",
     "encrypt",
     "drift",
     "version"
