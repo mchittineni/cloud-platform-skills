@@ -269,7 +269,7 @@ Homebrew and Debian interpreters, and a lint target has no business passing
 This is not tidiness. A second copy of a version inside a workflow's `run:` block means a locally
 green lint run proves nothing about CI — a newer release ships rules the pinned one lacks, so "lint
 is clean" becomes meaningless. Check **W13** in `audit-workflows.py` fails any workflow that does
-this. Dependabot keeps all four ecosystems current (github-actions, pip, npm) on a weekly schedule.
+this. Dependabot keeps all three ecosystems current: pip and npm monthly, github-actions twice a year.
 
 When bumping an action pin, verify the SHA actually resolves to the tag in the comment. A comment
 claiming a version the SHA does not match is worse than no comment.
