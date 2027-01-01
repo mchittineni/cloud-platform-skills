@@ -51,8 +51,12 @@ resource "azurerm_kubernetes_cluster" "aks" {
   network_profile {
     network_plugin      = "azure"
     network_plugin_mode = "overlay"
-    ebpf_data_plane     = "cilium"
+    network_data_plane  = "cilium"
     load_balancer_sku   = "standard"
+  }
+
+  node_provisioning_profile {
+    mode = "Manual" # required by azurerm 5; "Auto" lets AKS create node pools for you
   }
 
   oidc_issuer_enabled       = true
@@ -88,6 +92,7 @@ network_profile {
   network_plugin      = "azure"
   network_plugin_mode = "overlay"
   network_policy      = "cilium"
+  network_data_plane  = "cilium"          # required when network_policy is cilium
   pod_cidr            = "10.244.0.0/16"   # overlay, not from the VNet
   service_cidr        = "10.0.32.0/20"
   dns_service_ip      = "10.0.32.10"
