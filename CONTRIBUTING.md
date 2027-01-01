@@ -107,6 +107,10 @@ unavailable, and a cheap pre-filter when it is not:
 7. `SKILL.md` under 500 lines (or carries `<!-- line-budget-justified: … -->`);
 8. evals present, with ≥ 2 should-trigger cases, negative cases, assertions and `must_cover`.
 
+From inside `skills/productivity/write-a-skill/`, run `python3 scripts/skill_structure_validator.py .`
+or `python3 scripts/skill_review_checklist_runner.py SKILL.md`. The validators and point 4 check
+each import against the running interpreter's standard library, including names in grouped imports.
+
 **Minimum score 85 (POWERFUL).** Where Tessl is available, also run `tessl skill review
 <skill-path>` and require ≥ 85%.
 

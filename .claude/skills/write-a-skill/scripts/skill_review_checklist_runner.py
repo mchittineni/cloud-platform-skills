@@ -61,6 +61,7 @@ def opening_fences(text: str) -> list[str]:
 
 
 def run_checklist(skill_md: Path) -> dict:
+    skill_md = skill_md.resolve()
     folder = skill_md.parent
     text = skill_md.read_text(encoding="utf-8")
     prose = strip_fences(text)

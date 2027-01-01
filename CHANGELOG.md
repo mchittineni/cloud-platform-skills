@@ -4,6 +4,12 @@ All notable changes to this repository. Versioning follows `CONTRIBUTING.md`.
 
 ## [Unreleased]
 
+### Fixed
+
+- **write-a-skill** — Resolve local paths when running validators from the skill directory.
+  Both the structure and compliance checks now recognize Python's standard library and check
+  every name in grouped imports (#108).
+
 ## [1.2.4] - 2026-12-29
 
 ### Fixed
