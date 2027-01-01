@@ -137,11 +137,12 @@ Guardrail example — deny public buckets and CloudTrail tampering organization-
 
 ```json
 {
+  "Version": "2012-10-17",
   "Statement": [
     { "Sid": "DenyPublicS3", "Effect": "Deny",
       "Action": ["s3:PutBucketPublicAccessBlock", "s3:PutBucketAcl", "s3:PutBucketPolicy"],
       "Resource": "*",
-      "Condition": { "StringNotEquals": { "aws:PrincipalArn": "arn:aws:iam::*:role/PlatformAdmin" } } },
+      "Condition": { "ArnNotLike": { "aws:PrincipalArn": "arn:aws:iam::*:role/PlatformAdmin" } } },
     { "Sid": "ProtectTrail", "Effect": "Deny",
       "Action": ["cloudtrail:StopLogging", "cloudtrail:DeleteTrail", "cloudtrail:UpdateTrail"],
       "Resource": "*" }
