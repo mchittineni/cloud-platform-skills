@@ -10,6 +10,10 @@ All notable changes to this repository. Versioning follows `CONTRIBUTING.md`.
   Terraform 1.17.
 - **terraform-iac-modules** — Give Terraform and OpenTofu their own `required_version`. The two
   number their releases separately, so one pin cannot follow both.
+- **azure-aks-enterprise-landing-zones** — Use `network_data_plane`. The Azure provider removed
+  `ebpf_data_plane` in version 4. Add `node_provisioning_profile`, which version 5 requires.
+- **terraform-iac-modules, enterprise-iac-governance-terragrunt** — Lock state with S3 (`use_lockfile`)
+  instead of the deprecated `dynamodb_table`.
 - **write-a-skill** — Resolve local paths when running validators from the skill directory.
   Both the structure and compliance checks now recognize Python's standard library and check
   every name in grouped imports (#108).
